@@ -14,10 +14,11 @@ using PSDStudioPro.VfxAi;
 
 namespace PSDStudioPro.Desktop;
 
-/// <summary>Application bootstrapper wiring all 15 locked studio services and Portable Mode.</summary>
+/// <summary>Application bootstrapper wiring all 15 locked studio services, preferences, and Portable Mode.</summary>
 public partial class App : Application
 {
     public static PortablePathResolver PathResolver { get; private set; } = null!;
+    public static StudioPreferences Preferences { get; private set; } = null!;
     public static IExperienceModeService ExperienceModes { get; } = new ExperienceModeService();
     public static IThemeRegistry Themes { get; } = new ThemeRegistry();
     public static LocalizationService Localization { get; } = new LocalizationService();
@@ -31,7 +32,7 @@ public partial class App : Application
     public static IAudioDspGraph AudioDsp { get; } = new AudioDspGraph();
     public static ISpatialRenderer Spatial { get; } = new SpatialRenderer();
     public static IDubbingEngine Dubbing { get; } = new DubbingEngine();
-    public static IImageCanvas ImageCanvas { get; } = new ImageCanvas();
+    public static IImageCanvas ImageCanvas { get; } = new ImageCanvas(640, 360);
     public static ICaptureService Capture { get; } = new CaptureService(MediaEngine);
     public static IBatchTranscoder Transcoder { get; } = new BatchTranscoder(MediaEngine);
 
@@ -41,10 +42,17 @@ public partial class App : Application
 
         PathResolver = new PortablePathResolver(AppContext.BaseDirectory, e.Args);
         PathResolver.EnsureDirectoriesCreated();
+        Preferences = StudioPreferences.Load(PathResolver.SettingsDirectory);
 
         string themeIndex = FindSharedFile("themes", "themes.index.json");
         if (File.Exists(themeIndex))
             Themes.LoadFromFile(themeIndex);
+
+        if (!string.IsNullOrWhiteSpace(Preferences.SelectedThemeId))
+            Themes.SelectTheme(Preferences.SelectedThemeId);
+
+        ExperienceModes.SetMode(Preferences.DefaultExperienceMode);
+        Timeline.CurrentAspectMode = Preferences.DefaultAspectMode;
 
         string locFile = FindSharedFile("localization", "en-US.json");
         if (File.Exists(locFile))

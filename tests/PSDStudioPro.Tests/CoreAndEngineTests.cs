@@ -173,4 +173,30 @@ public class CoreAndEngineTests
         Assert.Equal(255, output[0]);
         Assert.Equal(255, output[3]);
     }
+
+    [Fact]
+    public void StudioPreferences_SavesAndLoadsInPortableDirectory()
+    {
+        string tempDir = Path.Combine(Path.GetTempPath(), "psd_prefs_" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var prefs = new StudioPreferences
+            {
+                DefaultExperienceMode = ExperienceMode.Advanced,
+                PreferredEncoder = HardwareEncoderBackend.Nvenc,
+                AudioSampleRate = 192000
+            };
+            prefs.Save(tempDir);
+
+            StudioPreferences loaded = StudioPreferences.Load(tempDir);
+            Assert.Equal(ExperienceMode.Advanced, loaded.DefaultExperienceMode);
+            Assert.Equal(HardwareEncoderBackend.Nvenc, loaded.PreferredEncoder);
+            Assert.Equal(192000, loaded.AudioSampleRate);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir))
+                Directory.Delete(tempDir, recursive: true);
+        }
+    }
 }

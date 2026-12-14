@@ -2,160 +2,387 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="PSD Studio Pro - IMAX, Animation, AI and Hollywood Post-Production Suite"
-        Height="860" Width="1440" MinWidth="1024" MinHeight="680"
+        Height="900" Width="1520" MinWidth="1100" MinHeight="720"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource StudioBgBrush}"
         Foreground="{DynamicResource StudioTextPrimaryBrush}"
         KeyDown="MainWindow_KeyDown">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="52"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="28"/>
         </Grid.RowDefinitions>
 
-        <!-- Top Studio Bar -->
-        <Border Grid.Row="0" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="0,0,0,1" Padding="12,0">
-            <DockPanel LastChildFill="False">
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
-                    <TextBlock Text="PSD STUDIO PRO" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource StudioAccentBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                    <TextBlock Text="Mode:" VerticalAlignment="Center" Foreground="{DynamicResource StudioTextSecondaryBrush}" Margin="0,0,6,0"/>
-                    <ComboBox x:Name="ExperienceModeCombo" Width="130" SelectionChanged="ExperienceModeCombo_SelectionChanged" VerticalAlignment="Center" Margin="0,0,14,0">
-                        <ComboBoxItem Content="Basic"/>
-                        <ComboBoxItem Content="Moderate"/>
-                        <ComboBoxItem Content="Recommended" IsSelected="True"/>
-                        <ComboBoxItem Content="Advanced"/>
-                    </ComboBox>
-                    <TextBlock Text="Aspect:" VerticalAlignment="Center" Foreground="{DynamicResource StudioTextSecondaryBrush}" Margin="0,0,6,0"/>
-                    <ComboBox x:Name="AspectCombo" Width="135" SelectionChanged="AspectCombo_SelectionChanged" VerticalAlignment="Center" Margin="0,0,14,0">
-                        <ComboBoxItem Content="IMAX 1.90:1" Tag="Imax190" IsSelected="True"/>
-                        <ComboBoxItem Content="IMAX 1.43:1" Tag="Imax143"/>
-                        <ComboBoxItem Content="Scope 2.39:1" Tag="Scope239"/>
-                        <ComboBoxItem Content="YouTube 16:9" Tag="Landscape169"/>
-                        <ComboBoxItem Content="Reels/Shorts 9:16" Tag="Vertical916"/>
-                        <ComboBoxItem Content="Social 4:5" Tag="Portrait45"/>
-                        <ComboBoxItem Content="Square 1:1" Tag="Square11"/>
-                    </ComboBox>
-                    <Button x:Name="CommandPaletteBtn" Content="Command Palette (Ctrl+Shift+P)" Padding="10,4" Click="CommandPaletteBtn_Click" Margin="0,0,8,0"/>
-                </StackPanel>
+        <!-- Row 0: Full Top Menu Bar (Microsoft / Adobe / Top-50 Desktop Standard) -->
+        <Menu Grid.Row="0" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}" Padding="4,2">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New Project" InputGestureText="Ctrl+N" Click="NewProject_Click"/>
+                <MenuItem Header="_Open Project (.psdproj)..." InputGestureText="Ctrl+O" Click="OpenProject_Click"/>
+                <MenuItem Header="_Save Project (.psdproj)..." InputGestureText="Ctrl+S" Click="SaveProject_Click"/>
+                <Separator/>
+                <MenuItem Header="_Import Media..." InputGestureText="Ctrl+I" Click="ImportMedia_Click"/>
+                <MenuItem Header="Import 3D Mesh (.obj/.fbx/.gltf/.usd)..." Click="Import3DMesh_Click"/>
+                <MenuItem Header="Import .cube 3D LUT..." Click="ImportCubeLut_Click"/>
+                <Separator/>
+                <MenuItem Header="_Export Master Video..." InputGestureText="Ctrl+E" Click="ExportMaster_Click"/>
+                <MenuItem Header="Export Spatial ADM BWF (.wav)..." Click="ExportAdmBwf_Click"/>
+                <Separator/>
+                <MenuItem Header="E_xit" InputGestureText="Alt+F4" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" InputGestureText="Ctrl+Z" Click="Undo_Click"/>
+                <MenuItem Header="_Redo" InputGestureText="Ctrl+Y" Click="Redo_Click"/>
+                <Separator/>
+                <MenuItem Header="Razor / Cut at Playhead" InputGestureText="C" Click="RazorCut_Click"/>
+                <MenuItem Header="Ripple Delete Selected Clip" InputGestureText="Del" Click="RippleDelete_Click"/>
+                <Separator/>
+                <MenuItem Header="_Preferences and Settings..." InputGestureText="Ctrl+," Click="Preferences_Click"/>
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="Experience Mode">
+                    <MenuItem Header="Basic (Beginner)" Click="SetModeBasic_Click"/>
+                    <MenuItem Header="Moderate (Creator / YouTube)" Click="SetModeModerate_Click"/>
+                    <MenuItem Header="Recommended (Pro Studio)" Click="SetModeRecommended_Click"/>
+                    <MenuItem Header="Advanced (IMAX / Hollywood)" Click="SetModeAdvanced_Click"/>
+                </MenuItem>
+                <MenuItem Header="Aspect Ratio">
+                    <MenuItem Header="IMAX 1.43:1" Click="SetAspectMenu_Click" Tag="Imax143"/>
+                    <MenuItem Header="IMAX 1.90:1" Click="SetAspectMenu_Click" Tag="Imax190"/>
+                    <MenuItem Header="Scope 2.39:1" Click="SetAspectMenu_Click" Tag="Scope239"/>
+                    <MenuItem Header="YouTube 16:9" Click="SetAspectMenu_Click" Tag="Landscape169"/>
+                    <MenuItem Header="Reels / Shorts 9:16" Click="SetAspectMenu_Click" Tag="Vertical916"/>
+                    <MenuItem Header="Social 4:5" Click="SetAspectMenu_Click" Tag="Portrait45"/>
+                    <MenuItem Header="Square 1:1" Click="SetAspectMenu_Click" Tag="Square11"/>
+                </MenuItem>
+                <MenuItem x:Name="SafeGuidesMenuItem" Header="Show IMAX / Social Safe-Area Guides" IsCheckable="True" IsChecked="True" Click="ToggleSafeGuides_Click"/>
+                <Separator/>
+                <MenuItem Header="Theme Browser and Custom Theme Studio (1,050+)..." Click="OpenThemeStudio_Click"/>
+                <MenuItem Header="Command Palette..." InputGestureText="Ctrl+Shift+P" Click="CommandPaletteBtn_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Timeline">
+                <MenuItem Header="Add Video Track" Click="AddVideoTrack_Click"/>
+                <MenuItem Header="Add Audio Track" Click="AddAudioTrack_Click"/>
+                <MenuItem Header="Generate Animated Word Captions" Click="GenerateCaptions_Click"/>
+                <MenuItem Header="Export YouTube Chapters" Click="ExportChapters_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Animation">
+                <MenuItem Header="Solve 2-Bone IK Rig" Click="SolveIkTest_Click"/>
+                <MenuItem Header="Generate Lip-Sync Phonemes" Click="LipSyncTest_Click"/>
+                <MenuItem Header="Parse Sample BVH MoCap" Click="ParseBvhSample_Click"/>
+            </MenuItem>
+            <MenuItem Header="_VFX and Color">
+                <MenuItem Header="Verify Node DAG Topology" Click="VerifyVfxDag_Click"/>
+                <MenuItem Header="Load .cube 3D LUT..." Click="ImportCubeLut_Click"/>
+            </MenuItem>
+            <MenuItem Header="A_udio and Spatial">
+                <MenuItem Header="Export ITU-R BS.2076 ADM BWF..." Click="ExportAdmBwf_Click"/>
+                <MenuItem Header="Run 3-2-1 ADR Punch-In" Click="TestAdr_Click"/>
+                <MenuItem Header="Reset 31-Band Graphic EQ" Click="ResetEq_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Tools">
+                <MenuItem Header="Online Video Downloader (yt-dlp)" Click="SwitchTab_Click" Tag="Downloader"/>
+                <MenuItem Header="60/120fps Screen Recorder" Click="SwitchTab_Click" Tag="ImageCapture"/>
+                <MenuItem Header="Batch Transcoder (NVENC/ProRes/DCP)" Click="SwitchTab_Click" Tag="ImageCapture"/>
+                <MenuItem Header="Layered Image Studio" Click="SwitchTab_Click" Tag="ImageCapture"/>
+                <MenuItem Header="AI Media Studio" Click="SwitchTab_Click" Tag="AiStudio"/>
+                <Separator/>
+                <MenuItem Header="Check Native Toolchain (FFmpeg / FFprobe / yt-dlp)" Click="CheckToolchain_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="Keyboard Shortcuts Reference" Click="ShortcutsRef_Click"/>
+                <MenuItem Header="Portable Mode Status" Click="PortableInfo_Click"/>
+                <Separator/>
+                <MenuItem Header="_About PSD Studio Pro..." Click="AboutBtn_Click"/>
+            </MenuItem>
+        </Menu>
 
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
-                    <TextBlock Text="Theme:" VerticalAlignment="Center" Foreground="{DynamicResource StudioTextSecondaryBrush}" Margin="0,0,6,0"/>
-                    <TextBox x:Name="ThemeSearchBox" Width="140" VerticalContentAlignment="Center" TextChanged="ThemeSearchBox_TextChanged" ToolTip="Search 1,000+ themes" Margin="0,0,6,0"/>
-                    <ComboBox x:Name="ThemeCombo" Width="190" DisplayMemberPath="Name" SelectionChanged="ThemeCombo_SelectionChanged" Margin="0,0,10,0"/>
-                    <Button x:Name="AboutBtn" Content="About" Padding="10,4" Click="AboutBtn_Click"/>
+        <!-- Row 1: Primary Studio Action Toolbar -->
+        <ToolBarTray Grid.Row="1" Background="{DynamicResource StudioSurfaceBrush}">
+            <ToolBar Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}">
+                <Button Content="New" Click="NewProject_Click" ToolTip="New Project (Ctrl+N)"/>
+                <Button Content="Open" Click="OpenProject_Click" ToolTip="Open .psdproj (Ctrl+O)"/>
+                <Button Content="Save" Click="SaveProject_Click" ToolTip="Save .psdproj (Ctrl+S)"/>
+                <Button Content="Import" Click="ImportMedia_Click" ToolTip="Import Media (Ctrl+I)"/>
+                <Separator/>
+                <Button Content="Undo" Click="Undo_Click" ToolTip="Undo (Ctrl+Z)"/>
+                <Button Content="Redo" Click="Redo_Click" ToolTip="Redo (Ctrl+Y)"/>
+                <Button Content="Razor" Click="RazorCut_Click" ToolTip="Razor Cut at Playhead (C)"/>
+                <Button Content="Ripple Del" Click="RippleDelete_Click" ToolTip="Ripple Delete Clip"/>
+                <Separator/>
+                <ToggleButton x:Name="SafeGuidesBtn" Content="Safe Guides" IsChecked="True" Click="ToggleSafeGuides_Click"/>
+                <Button Content="Preferences" Click="Preferences_Click"/>
+                <Button Content="Export Master" Click="ExportMaster_Click" FontWeight="SemiBold"/>
+                <Separator/>
+                <TextBlock Text="Mode:" VerticalAlignment="Center" Margin="6,0,4,0"/>
+                <ComboBox x:Name="ExperienceModeCombo" Width="120" SelectionChanged="ExperienceModeCombo_SelectionChanged" VerticalAlignment="Center">
+                    <ComboBoxItem Content="Basic"/>
+                    <ComboBoxItem Content="Moderate"/>
+                    <ComboBoxItem Content="Recommended" IsSelected="True"/>
+                    <ComboBoxItem Content="Advanced"/>
+                </ComboBox>
+                <TextBlock Text="Aspect:" VerticalAlignment="Center" Margin="8,0,4,0"/>
+                <ComboBox x:Name="AspectCombo" Width="135" SelectionChanged="AspectCombo_SelectionChanged" VerticalAlignment="Center">
+                    <ComboBoxItem Content="IMAX 1.90:1" Tag="Imax190" IsSelected="True"/>
+                    <ComboBoxItem Content="IMAX 1.43:1" Tag="Imax143"/>
+                    <ComboBoxItem Content="Scope 2.39:1" Tag="Scope239"/>
+                    <ComboBoxItem Content="YouTube 16:9" Tag="Landscape169"/>
+                    <ComboBoxItem Content="Reels/Shorts 9:16" Tag="Vertical916"/>
+                    <ComboBoxItem Content="Social 4:5" Tag="Portrait45"/>
+                    <ComboBoxItem Content="Square 1:1" Tag="Square11"/>
+                </ComboBox>
+                <TextBlock Text="Theme:" VerticalAlignment="Center" Margin="8,0,4,0"/>
+                <ComboBox x:Name="ThemeCombo" Width="165" DisplayMemberPath="Name" SelectionChanged="ThemeCombo_SelectionChanged" VerticalAlignment="Center"/>
+                <Button Content="Theme Studio" Click="OpenThemeStudio_Click" Margin="4,0,0,0"/>
+            </ToolBar>
+        </ToolBarTray>
+
+        <!-- Row 2: Transport & Shuttle Toolbar (J/K/L) -->
+        <Border Grid.Row="2" Background="{DynamicResource StudioPanelBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="0,1,0,1" Padding="10,4">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <Button Content="|&lt;" Width="32" Margin="0,0,4,0" Click="JumpStart_Click"/>
+                    <Button Content="J (-2x)" Width="56" Margin="0,0,4,0" Click="ShuttleRev_Click"/>
+                    <Button x:Name="PlayPauseBtn" Content="Play" Width="64" Margin="0,0,4,0" Click="PlayPause_Click"/>
+                    <Button Content="K (Stop)" Width="62" Margin="0,0,4,0" Click="ShuttleStop_Click"/>
+                    <Button Content="L (+2x)" Width="56" Margin="0,0,10,0" Click="ShuttleFwd_Click"/>
+                    <TextBlock x:Name="TimecodeDisplay" Text="00:00:00:00" FontFamily="Consolas" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource StudioAccentBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <TextBlock x:Name="ShuttleRateText" Text="Rate: 1.0x" VerticalAlignment="Center" Foreground="{DynamicResource StudioTextSecondaryBrush}"/>
                 </StackPanel>
+                <TextBlock x:Name="ProjectTitleBanner" DockPanel.Dock="Right" Text="Project: Untitled Project (24.0 fps)" VerticalAlignment="Center" Foreground="{DynamicResource StudioTextSecondaryBrush}"/>
             </DockPanel>
         </Border>
 
-        <!-- Main Adaptive Studio Workspace -->
-        <TabControl x:Name="WorkspaceTabs" Grid.Row="1" Background="{DynamicResource StudioBgBrush}" BorderThickness="0">
+        <!-- Row 3: Adaptive Multi-Workspace TabControl -->
+        <TabControl x:Name="WorkspaceTabs" Grid.Row="3" Background="{DynamicResource StudioBgBrush}" BorderThickness="0">
+            <!-- 1. NLE & Social Dual-Pane Studio -->
             <TabItem x:Name="TabNle" Header="NLE and Social">
-                <Grid Margin="14">
+                <Grid Margin="8">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="210"/>
+                        <RowDefinition Height="215"/>
                     </Grid.RowDefinitions>
-                    <Border Grid.Row="0" Background="{DynamicResource StudioPanelBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
-                        <StackPanel>
-                            <TextBlock Text="IMAX and Social Master Monitor" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                            <TextBlock x:Name="CanvasResolutionLabel" Text="Canvas: 3840 x 2021 (IMAX 1.90:1)" Foreground="{DynamicResource StudioAccentBrush}" Margin="0,0,0,12"/>
-                            <WrapPanel>
-                                <Button Content="Add Video Track" Padding="10,6" Margin="0,0,8,8" Click="AddVideoTrack_Click"/>
-                                <Button Content="Add Audio Track" Padding="10,6" Margin="0,0,8,8" Click="AddAudioTrack_Click"/>
-                                <Button Content="Generate Word Captions" Padding="10,6" Margin="0,0,8,8" Click="GenerateCaptions_Click"/>
-                                <Button Content="Export YouTube Chapters" Padding="10,6" Margin="0,0,8,8" Click="ExportChapters_Click"/>
-                            </WrapPanel>
-                            <TextBox x:Name="NleOutputLog" Height="160" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}" Margin="0,8,0,0"/>
-                        </StackPanel>
-                    </Border>
-                    <Border Grid.Row="1" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="6" Margin="0,10,0,0" Padding="12">
-                        <DockPanel>
-                            <TextBlock DockPanel.Dock="Top" Text="Precision Seekbar and Multi-Track Timeline" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                            <Border x:Name="SeekbarTrack" DockPanel.Dock="Top" Height="22" Background="#252D3D" CornerRadius="4" MouseLeftButtonDown="SeekbarTrack_MouseLeftButtonDown" Cursor="Hand" Margin="0,0,0,10">
-                                <Grid>
-                                    <Border x:Name="SeekbarFill" Width="120" HorizontalAlignment="Left" Background="{DynamicResource StudioAccentBrush}" CornerRadius="4"/>
-                                    <TextBlock x:Name="SeekbarTimeText" Text="00:00.00 / 02:00.00" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Foreground="White"/>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="300"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Left: Media Pool -->
+                        <Border Grid.Column="0" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,8,0">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="Project Media Pool" FontWeight="Bold" Margin="0,0,0,6"/>
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                    <Button Content="Import File" Padding="8,4" Margin="0,0,6,0" Click="ImportMedia_Click"/>
+                                    <Button Content="Add to Timeline" Padding="8,4" Click="AddSelectedPoolClip_Click"/>
+                                </StackPanel>
+                                <ListBox x:Name="MediaPoolList" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Center: Program Monitor + Safe Guides + Precision Seekbar -->
+                        <Border Grid.Column="1" Background="{DynamicResource StudioPanelBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8">
+                            <DockPanel>
+                                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                                    <TextBlock x:Name="CanvasResolutionLabel" Text="Program Monitor: 3840 x 2021 (IMAX 1.90:1)" FontWeight="Bold" Foreground="{DynamicResource StudioAccentBrush}" DockPanel.Dock="Left"/>
+                                    <TextBlock Text="Safe-Area Overlay Active" Foreground="{DynamicResource StudioTextSecondaryBrush}" DockPanel.Dock="Right"/>
+                                </DockPanel>
+                                <Border DockPanel.Dock="Bottom" x:Name="SeekbarTrack" Height="22" Background="#252D3D" CornerRadius="4" MouseLeftButtonDown="SeekbarTrack_MouseLeftButtonDown" Cursor="Hand" Margin="0,6,0,0">
+                                    <Grid>
+                                        <Border x:Name="SeekbarFill" Width="0" HorizontalAlignment="Left" Background="{DynamicResource StudioAccentBrush}" CornerRadius="4"/>
+                                        <TextBlock x:Name="SeekbarTimeText" Text="00:00.00 / 02:00.00" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Foreground="White"/>
+                                    </Grid>
+                                </Border>
+                                <Grid Background="#05070A">
+                                    <MediaElement x:Name="ProgramMediaElement" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform"/>
+                                    <Border x:Name="SafeGuideOverlay" Margin="28" BorderBrush="#66E5A93C" BorderThickness="1.5" IsHitTestVisible="False">
+                                        <TextBlock Text="IMAX / SOCIAL ACTION SAFE" Foreground="#88E5A93C" FontSize="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="4"/>
+                                    </Border>
                                 </Grid>
-                            </Border>
-                            <ListBox x:Name="TracksListBox" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Right: Inspector & Real-Time Color/Scopes -->
+                        <Border Grid.Column="2" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10" Margin="8,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Inspector and Color Wheels" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <TextBlock Text="Lift (Shadows):" FontSize="11"/>
+                                <Slider x:Name="LiftSlider" Minimum="-0.5" Maximum="0.5" Value="0" ValueChanged="GradeSlider_Changed"/>
+                                <TextBlock Text="Gamma (Midtones):" FontSize="11" Margin="0,6,0,0"/>
+                                <Slider x:Name="GammaSlider" Minimum="0.5" Maximum="2.0" Value="1.0" ValueChanged="GradeSlider_Changed"/>
+                                <TextBlock Text="Gain (Highlights):" FontSize="11" Margin="0,6,0,0"/>
+                                <Slider x:Name="GainSlider" Minimum="0.5" Maximum="2.0" Value="1.0" ValueChanged="GradeSlider_Changed"/>
+                                <TextBlock x:Name="GradePreviewText" Text="Grade Output: (0.50, 0.50, 0.50)" Foreground="{DynamicResource StudioAccentBrush}" FontSize="11" Margin="0,6,0,10"/>
+                                <WrapPanel>
+                                    <Button Content="Word Captions" Padding="8,4" Margin="0,0,6,6" Click="GenerateCaptions_Click"/>
+                                    <Button Content="YT Chapters" Padding="8,4" Margin="0,0,6,6" Click="ExportChapters_Click"/>
+                                </WrapPanel>
+                                <TextBox x:Name="NleOutputLog" Height="110" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Bottom: Visual Multi-Track Timeline -->
+                    <Border Grid.Row="1" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Margin="0,8,0,0" Padding="8">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="Multi-Track Timeline" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Button Content="+ Video Track" Padding="8,3" Margin="0,0,6,0" Click="AddVideoTrack_Click"/>
+                                <Button Content="+ Audio Track" Padding="8,3" Margin="0,0,6,0" Click="AddAudioTrack_Click"/>
+                                <Button Content="+ Demo Clip" Padding="8,3" Margin="0,0,6,0" Click="AddDemoClip_Click"/>
+                            </StackPanel>
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="{DynamicResource StudioBgBrush}">
+                                <Canvas x:Name="TimelineCanvas" Height="150" Width="1800" MouseLeftButtonDown="TimelineCanvas_MouseDown"/>
+                            </ScrollViewer>
                         </DockPanel>
                     </Border>
                 </Grid>
             </TabItem>
 
+            <!-- 2. Spatial Audio DAW, 31-Band EQ & Dubbing -->
+            <TabItem x:Name="TabSpatialAudio" Header="Spatial Audio and Dubbing">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="380"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,10,0">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Text="31-Band 1/3-Octave Graphic EQ (20Hz - 20kHz)" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Button Content="Reset EQ" Padding="8,3" Click="ResetEq_Click"/>
+                            </StackPanel>
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                                <StackPanel x:Name="Eq31BandPanel" Orientation="Horizontal"/>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="3D Spatial Room Panner (128 Objects)" FontWeight="Bold" Margin="0,0,0,6"/>
+                            <Canvas x:Name="SpatialRoomCanvas" Height="180" Background="#080B10" MouseLeftButtonDown="SpatialRoomCanvas_MouseDown" Margin="0,0,0,8"/>
+                            <WrapPanel Margin="0,0,0,8">
+                                <Button Content="Export ADM BWF (.wav)" Padding="8,4" Margin="0,0,6,6" Click="ExportAdmBwf_Click"/>
+                                <Button Content="Preview ADM XML" Padding="8,4" Margin="0,0,6,6" Click="PreviewAdmBwf_Click"/>
+                                <Button Content="ADR 3-2-1 Punch-In" Padding="8,4" Margin="0,0,6,6" Click="TestAdr_Click"/>
+                            </WrapPanel>
+                            <TextBox x:Name="AudioLogBox" Height="140" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- 3. VFX Node Graph & ACES Color -->
+            <TabItem x:Name="TabVfxColor" Header="VFX and ACES Color">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="120"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                        <Button Content="Add Sample VFX Graph" Padding="10,5" Margin="0,0,8,0" Click="VerifyVfxDag_Click"/>
+                        <Button Content="Import .cube 3D LUT" Padding="10,5" Click="ImportCubeLut_Click"/>
+                    </WrapPanel>
+                    <Border Grid.Row="1" Background="#080B10" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4">
+                        <Canvas x:Name="VfxNodeCanvas"/>
+                    </Border>
+                    <TextBox x:Name="VfxLogBox" Grid.Row="2" Margin="0,8,0,0" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                </Grid>
+            </TabItem>
+
+            <!-- 4. Layered Image Studio, Capture & Converter -->
+            <TabItem x:Name="TabImageCapture" Header="Image, Capture and Converter">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="360"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,10,0">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Text="Layered Image and Thumbnail Canvas" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Button Content="Add Gold Matte Layer" Padding="8,4" Margin="0,0,6,0" Click="AddGoldLayer_Click"/>
+                                <Button Content="Add Blue Screen Layer" Padding="8,4" Click="AddBlueLayer_Click"/>
+                            </StackPanel>
+                            <Image x:Name="ImageStudioPreview" Stretch="Uniform"/>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="60/120fps Capture and Batch Transcoder" FontWeight="Bold" Margin="0,0,0,8"/>
+                            <Button Content="Preview 60fps Capture Command" Padding="8,5" Margin="0,0,0,8" Click="PreviewCapture_Click"/>
+                            <Button Content="Export Master via FFmpeg" Padding="8,5" Margin="0,0,0,8" Click="ExportMaster_Click"/>
+                            <TextBox x:Name="CaptureLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- 5. 2D/3D Animation & MoCap -->
+            <TabItem x:Name="TabAnimation" Header="Animation and MoCap">
+                <StackPanel Margin="12">
+                    <TextBlock Text="2D Cel/Bone-IK, 3D Rigging and ONNX Markerless MoCap" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <WrapPanel Margin="0,0,0,8">
+                        <Button Content="Solve 2-Bone IK" Padding="10,5" Margin="0,0,8,0" Click="SolveIkTest_Click"/>
+                        <Button Content="Generate Lip-Sync Phonemes" Padding="10,5" Margin="0,0,8,0" Click="LipSyncTest_Click"/>
+                        <Button Content="Parse Sample BVH MoCap" Padding="10,5" Click="ParseBvhSample_Click"/>
+                    </WrapPanel>
+                    <TextBox x:Name="AnimationLogBox" Height="280" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- 6. Online Downloader -->
             <TabItem x:Name="TabDownloader" Header="Downloader">
-                <StackPanel Margin="16" MaxWidth="820" HorizontalAlignment="Left">
-                    <TextBlock Text="Online Video and Media Downloader (yt-dlp + FFmpeg)" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                    <TextBlock Text="Supports YouTube, Shorts, Instagram Reels, X (Twitter), TikTok, Vimeo, Twitch VOD, HLS/M3U8, DASH/MP4." Foreground="{DynamicResource StudioTextSecondaryBrush}" Margin="0,0,0,12"/>
-                    <DockPanel Margin="0,0,0,10">
-                        <TextBlock Text="Media URL:" Width="90" VerticalAlignment="Center"/>
-                        <TextBox x:Name="DownloadUrlBox" Width="540" Height="28" VerticalContentAlignment="Center" Text="https://www.youtube.com/watch?v=dQw4w9WgXcQ"/>
+                <StackPanel Margin="12" MaxWidth="860" HorizontalAlignment="Left">
+                    <TextBlock Text="Online Video and Media Downloader (yt-dlp + FFmpeg)" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Media URL:" Width="85" VerticalAlignment="Center"/>
+                        <TextBox x:Name="DownloadUrlBox" Width="560" Height="28" VerticalContentAlignment="Center" Text="https://www.youtube.com/watch?v=dQw4w9WgXcQ"/>
                     </DockPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                        <ComboBox x:Name="DownloadQualityCombo" Width="200" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <ComboBox x:Name="DownloadQualityCombo" Width="210" Margin="0,0,8,0">
                             <ComboBoxItem Content="Best 8K/4K MP4" Tag="bestvideo+bestaudio/best" IsSelected="True"/>
                             <ComboBoxItem Content="1080p HD MP4" Tag="bestvideo[height&lt;=1080]+bestaudio/best"/>
                             <ComboBoxItem Content="Audio Only (MP3/FLAC)" Tag="bestaudio/best"/>
                         </ComboBox>
-                        <Button Content="Build Queue Command" Padding="12,6" Click="BuildDownloadCmd_Click"/>
+                        <Button Content="Build Queue Command" Padding="10,5" Margin="0,0,8,0" Click="BuildDownloadCmd_Click"/>
+                        <Button Content="Run Download Now" Padding="10,5" Click="RunDownloadNow_Click"/>
                     </StackPanel>
-                    <TextBox x:Name="DownloadLogBox" Height="180" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioPanelBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                    <TextBox x:Name="DownloadLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
                 </StackPanel>
             </TabItem>
 
-            <TabItem x:Name="TabAnimation" Header="Animation and MoCap">
-                <StackPanel Margin="16">
-                    <TextBlock Text="2D Cel/Bone-IK, 3D Rigging and ONNX Markerless MoCap" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                    <WrapPanel>
-                        <Button Content="Solve 2-Bone IK Test" Padding="10,6" Margin="0,0,8,8" Click="SolveIkTest_Click"/>
-                        <Button Content="Generate Lip-Sync Phonemes" Padding="10,6" Margin="0,0,8,8" Click="LipSyncTest_Click"/>
-                    </WrapPanel>
-                    <TextBox x:Name="AnimationLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioPanelBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
-                </StackPanel>
-            </TabItem>
-
-            <TabItem x:Name="TabVfxColor" Header="VFX and ACES Color">
-                <StackPanel Margin="16">
-                    <TextBlock Text="Node-Based CGI/VFX DAG and ACEScct HDR Color Grading" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                    <Button Content="Run Node DAG Topological Verification" Width="260" HorizontalAlignment="Left" Padding="10,6" Click="VerifyVfxDag_Click" Margin="0,0,0,10"/>
-                    <TextBox x:Name="VfxLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioPanelBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
-                </StackPanel>
-            </TabItem>
-
-            <TabItem x:Name="TabSpatialAudio" Header="Spatial Audio and Dubbing">
-                <StackPanel Margin="16">
-                    <TextBlock Text="Dolby Atmos-Compatible 7.1.4 / IMAX 12-Ch Spatial DAW and ADR Dubbing" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                    <WrapPanel>
-                        <Button Content="Generate ADM BWF Spatial XML Preview" Padding="10,6" Margin="0,0,8,8" Click="PreviewAdmBwf_Click"/>
-                        <Button Content="Test 3-2-1 ADR Punch-In" Padding="10,6" Margin="0,0,8,8" Click="TestAdr_Click"/>
-                    </WrapPanel>
-                    <TextBox x:Name="AudioLogBox" Height="240" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioPanelBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
-                </StackPanel>
-            </TabItem>
-
+            <!-- 7. AI Studio -->
             <TabItem x:Name="TabAiStudio" Header="AI Studio">
-                <StackPanel Margin="16">
-                    <TextBlock Text="AI Video, Audio and Image Creation (Local ONNX / BYO-API)" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                    <ListBox x:Name="AiCapabilitiesList" Height="220" Background="{DynamicResource StudioPanelBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
-                </StackPanel>
-            </TabItem>
-
-            <TabItem x:Name="TabImageCapture" Header="Image, Capture and Converter">
-                <StackPanel Margin="16">
-                    <TextBlock Text="Layered Image Studio, 60/120fps Recorder and Batch Transcoder" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                    <Button Content="Preview 60fps Capture Command" Width="230" HorizontalAlignment="Left" Padding="10,6" Click="PreviewCapture_Click" Margin="0,0,0,10"/>
-                    <TextBox x:Name="CaptureLogBox" Height="180" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioPanelBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                <StackPanel Margin="12">
+                    <TextBlock Text="AI Video, Audio and Image Creation (Local ONNX / BYO-API)" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <ListBox x:Name="AiCapabilitiesList" Height="220" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}" Margin="0,0,0,8"/>
+                    <Button Content="Queue Selected AI Capability" Width="220" HorizontalAlignment="Left" Padding="10,5" Click="QueueAiJob_Click"/>
+                    <TextBox x:Name="AiLogBox" Height="110" Margin="0,8,0,0" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
                 </StackPanel>
             </TabItem>
         </TabControl>
 
-        <!-- Status Bar -->
-        <Border Grid.Row="2" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="0,1,0,0" Padding="12,0">
-            <DockPanel>
-                <TextBlock x:Name="StatusLeftText" DockPanel.Dock="Left" VerticalAlignment="Center" Foreground="{DynamicResource StudioTextSecondaryBrush}" Text="Ready"/>
-                <TextBlock x:Name="StatusRightText" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{DynamicResource StudioTextSecondaryBrush}" Text="PSD Technologies"/>
-            </DockPanel>
-        </Border>
+        <!-- Row 4: Rich Studio Status Bar -->
+        <StatusBar Grid.Row="4" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextSecondaryBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="0,1,0,0">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusModeText" Text="Mode: Recommended"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusConfigText" Text="Config: Standard"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusToolchainText" Text="Toolchain: Checking..."/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="Author: Prabhu Kannan (PSD Technologies) | prabhukannanmail@gmail.com"/>
+            </StatusBarItem>
+        </StatusBar>
     </Grid>
 </Window>

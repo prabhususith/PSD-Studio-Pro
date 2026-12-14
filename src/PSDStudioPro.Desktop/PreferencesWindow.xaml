@@ -1,0 +1,80 @@
+<Window x:Class="PSDStudioPro.Desktop.PreferencesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Preferences - PSD Studio Pro"
+        Height="560" Width="680" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource StudioBgBrush}"
+        Foreground="{DynamicResource StudioTextPrimaryBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TabControl Grid.Row="0" Background="{DynamicResource StudioSurfaceBrush}">
+            <TabItem Header="General and Portable">
+                <StackPanel Margin="14">
+                    <TextBlock Text="Storage and Portable Mode" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="PortableStatusText" Foreground="{DynamicResource StudioAccentBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Default Experience Mode:" Width="180" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="PrefModeCombo" Width="220" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Default Aspect Ratio:" Width="180" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="PrefAspectCombo" Width="220" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Auto-Save Interval (min):" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="AutoSaveBox" Width="80" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <CheckBox x:Name="SafeGuidesCheck" Content="Show IMAX and Social Safe-Area Guides by Default" Foreground="{DynamicResource StudioTextPrimaryBrush}" Margin="0,6,0,4"/>
+                    <CheckBox x:Name="SnapCheck" Content="Enable Timeline Magnetic Snapping" Foreground="{DynamicResource StudioTextPrimaryBrush}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Media and Hardware">
+                <StackPanel Margin="14">
+                    <TextBlock Text="Hardware Acceleration and Toolchain" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Preferred Encoder:" Width="180" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="PrefEncoderCombo" Width="240" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Default Color Pipeline:" Width="180" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="PrefColorCombo" Width="240" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Custom FFmpeg Path:" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="FfmpegPathBox" Width="380" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Custom yt-dlp Path:" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="YtDlpPathBox" Width="380" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Audio and AI">
+                <StackPanel Margin="14">
+                    <TextBlock Text="Spatial Audio DAW and AI Pipeline" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Spatial Bus Layout:" Width="180" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="PrefSpatialCombo" Width="220" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="Sample Rate (Hz):" Width="180" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="PrefSampleRateCombo" Width="220" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                    <CheckBox x:Name="PreferLocalOnnxCheck" Content="Prefer Local ONNX / DirectML AI Inference" Foreground="{DynamicResource StudioTextPrimaryBrush}" Margin="0,8,0,8"/>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="AI BYO-API Endpoint:" Width="180" VerticalAlignment="Center"/>
+                        <TextBox x:Name="AiEndpointBox" Width="380" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Save Preferences" Width="130" Padding="8,6" Margin="0,0,8,0" Click="SaveBtn_Click"/>
+            <Button Content="Cancel" Width="90" Padding="8,6" Click="CancelBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
