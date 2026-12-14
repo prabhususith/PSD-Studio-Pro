@@ -112,7 +112,11 @@ public sealed record DownloadRequest(
     bool AudioOnly = false,
     string? AudioFormat = null,
     bool EmbedSubtitles = true,
-    bool EmbedChapters = true);
+    bool EmbedChapters = true,
+    string? CookiesFromBrowser = null,
+    bool RemoveSponsorBlock = false,
+    string? PlaylistItems = null,
+    bool UseAria2c = false);
 
 public sealed record DownloadResult(
     bool Success,

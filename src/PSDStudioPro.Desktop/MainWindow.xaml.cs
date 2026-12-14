@@ -32,6 +32,7 @@ public partial class MainWindow : Window
     private double _pitch3D = 0.35;
     private string? _lastDownloadedPath;
     private WaveOutEvent? _waveOut;
+    private CancellationTokenSource? _downloadCts;
 
     public MainWindow()
     {
@@ -794,20 +795,102 @@ public partial class MainWindow : Window
         AnimationLogBox.Text = $"Parsed {frames.Count} BVH frame(s). Root Joint: {frames[0].Joints[0]}";
     }
 
-    private void BuildDownloadCmd_Click(object sender, RoutedEventArgs e)
+    private DownloadRequest BuildCurrentDownloadRequest(string url)
     {
         string quality = (DownloadQualityCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "bestvideo+bestaudio/best";
-        var req = new DownloadRequest(DownloadUrlBox.Text, App.PathResolver.ProjectsDirectory, quality, quality.Contains("bestaudio") && !quality.Contains("bestvideo"));
-        DownloadLogBox.Text = $"yt-dlp {App.Downloader.BuildYtDlpArguments(req)}";
+        string? cookies = (CookiesCombo.SelectedItem as ComboBoxItem)?.Content?.ToString();
+        if (string.Equals(cookies, "None", StringComparison.OrdinalIgnoreCase)) cookies = null;
+        return new DownloadRequest(
+            Url: url,
+            OutputDirectory: App.PathResolver.ProjectsDirectory,
+            QualityProfile: quality,
+            AudioOnly: quality.Contains("bestaudio") && !quality.Contains("bestvideo"),
+            EmbedSubtitles: true,
+            EmbedChapters: true,
+            CookiesFromBrowser: cookies,
+            RemoveSponsorBlock: SponsorBlockCheck.IsChecked == true,
+            PlaylistItems: string.IsNullOrWhiteSpace(PlaylistItemsBox.Text) ? null : PlaylistItemsBox.Text.Trim(),
+            UseAria2c: Aria2cCheck.IsChecked == true);
     }
 
-    private async void RunDownloadNow_Click(object sender, RoutedEventArgs e)
+    private void BuildDownloadCmd_Click(object sender, RoutedEventArgs e) =>
+        DownloadLogBox.Text = $"yt-dlp {App.Downloader.BuildYtDlpArguments(BuildCurrentDownloadRequest(DownloadUrlBox.Text))}";
+
+    private void AddToDownloadQueue_Click(object sender, RoutedEventArgs e)
     {
-        string quality = (DownloadQualityCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "bestvideo+bestaudio/best";
-        var req = new DownloadRequest(DownloadUrlBox.Text, App.PathResolver.ProjectsDirectory, quality, quality.Contains("bestaudio") && !quality.Contains("bestvideo"));
-        DownloadLogBox.Text = "Starting download...";
-        DownloadResult res = await App.Downloader.EnqueueDownloadAsync(req);
-        DownloadLogBox.Text = res.Success ? $"Downloaded to {res.OutputPath}" : $"Download error: {res.ErrorMessage}";
+        if (!string.IsNullOrWhiteSpace(DownloadUrlBox.Text))
+            DownloadQueueList.Items.Add(DownloadUrlBox.Text.Trim());
+    }
+
+    private async void ProbeFormats_Click(object sender, RoutedEventArgs e)
+    {
+        if (App.Downloader is PSDStudioPro.Media.DownloaderService svc)
+        {
+            DownloadLogBox.Text = "Probing formats with yt-dlp -F...";
+            DownloadLogBox.Text = await svc.ProbeFormatsAsync(DownloadUrlBox.Text.Trim());
+        }
+    }
+
+    private async void SniffEmbedded_Click(object sender, RoutedEventArgs e)
+    {
+        if (App.Downloader is PSDStudioPro.Media.DownloaderService svc)
+        {
+            DownloadLogBox.Text = "Sniffing embedded .m3u8/.mpd/.mp4 URLs...";
+            try
+            {
+                var urls = await svc.ExtractEmbeddedStreamUrlsAsync(DownloadUrlBox.Text.Trim());
+                DownloadLogBox.Text = urls.Count > 0 ? string.Join(Environment.NewLine, urls) : "No direct embedded stream URLs found in page HTML.";
+                foreach (string u in urls.Take(5)) DownloadQueueList.Items.Add(u);
+            }
+            catch (Exception ex) { DownloadLogBox.Text = $"Sniff error: {ex.Message}"; }
+        }
+    }
+
+    private async void RunDownloadNow_Click(object sender, RoutedEventArgs e) => await ExecuteSingleDownloadAsync(DownloadUrlBox.Text.Trim());
+
+    private async void ProcessDownloadQueue_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (object item in DownloadQueueList.Items.Cast<object>().ToList())
+        {
+            if (item is string url) await ExecuteSingleDownloadAsync(url);
+        }
+    }
+
+    private void CancelDownload_Click(object sender, RoutedEventArgs e) => _downloadCts?.Cancel();
+
+    private async Task ExecuteSingleDownloadAsync(string url)
+    {
+        _downloadCts?.Cancel();
+        _downloadCts = new CancellationTokenSource();
+        var req = BuildCurrentDownloadRequest(url);
+        DownloadProgressBar.Value = 0;
+        DownloadLogBox.Text = $"Starting download: {url}{Environment.NewLine}";
+
+        var progress = new Progress<PSDStudioPro.Media.DownloadProgressInfo>(info =>
+        {
+            if (info.Percent >= 0)
+            {
+                DownloadProgressBar.Value = info.Percent;
+                DownloadProgressText.Text = $"{info.Percent:F1}% | Speed: {info.Speed} | ETA: {info.Eta}";
+            }
+            DownloadLogBox.AppendText(info.RawLine + Environment.NewLine);
+            DownloadLogBox.ScrollToEnd();
+        });
+
+        DownloadResult res = App.Downloader is PSDStudioPro.Media.DownloaderService svc
+            ? await svc.EnqueueDownloadWithProgressAsync(req, progress, _downloadCts.Token)
+            : await App.Downloader.EnqueueDownloadAsync(req, _downloadCts.Token);
+
+        if (res.Success)
+        {
+            _lastDownloadedPath = res.OutputPath;
+            DownloadProgressBar.Value = 100;
+            DownloadProgressText.Text = $"Completed: {res.OutputPath}";
+        }
+        else
+        {
+            DownloadProgressText.Text = $"Error: {res.ErrorMessage}";
+        }
     }
 
     private async void QueueAiJob_Click(object sender, RoutedEventArgs e)

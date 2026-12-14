@@ -80,4 +80,13 @@ public partial class ThemeStudioWindow : Window
             MessageBox.Show(ex.Message, "Theme Import Error", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
+
+    private void FontFamilyCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded || FontFamilyCombo.SelectedItem is not ComboBoxItem item)
+            return;
+        string? name = item.Content?.ToString();
+        if (!string.IsNullOrWhiteSpace(name))
+            Application.Current.Resources["StudioFontFamily"] = new System.Windows.Media.FontFamily(name);
+    }
 }

@@ -256,4 +256,28 @@ public class CoreAndEngineTests
         img.AddVectorRectLayer("Box", 0, 0, 8, 8, 255, 200, 0);
         Assert.Contains("<svg", img.ExportSvgDocument());
     }
+
+    [Fact]
+    public void DownloaderService_BuildsAdvancedArgsAndParsesProgress()
+    {
+        var dl = new DownloaderService();
+        var req = new DownloadRequest(
+            Url: "https://www.youtube.com/watch?v=test",
+            OutputDirectory: "C:\\temp",
+            CookiesFromBrowser: "chrome",
+            RemoveSponsorBlock: true,
+            PlaylistItems: "1-5",
+            UseAria2c: true);
+        string args = dl.BuildYtDlpArguments(req);
+        Assert.Contains("--cookies-from-browser chrome", args);
+        Assert.Contains("--sponsorblock-remove all", args);
+        Assert.Contains("--playlist-items \"1-5\"", args);
+        Assert.Contains("--downloader aria2c", args);
+
+        Assert.True(DownloaderService.TryParseProgress("[download]  45.2% of  120.50MiB at  8.40MiB/s ETA 00:08", out var info));
+        Assert.NotNull(info);
+        Assert.Equal(45.2, info!.Percent, 1);
+        Assert.Equal("8.40MiB/s", info.Speed);
+        Assert.Equal("00:08", info.Eta);
+    }
 }

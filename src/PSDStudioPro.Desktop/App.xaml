@@ -3,103 +3,168 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <SolidColorBrush x:Key="StudioBgBrush" Color="#0B0D12"/>
-        <SolidColorBrush x:Key="StudioSurfaceBrush" Color="#141821"/>
-        <SolidColorBrush x:Key="StudioPanelBrush" Color="#1B212E"/>
+        <SolidColorBrush x:Key="StudioBgBrush" Color="#0B0F17"/>
+        <SolidColorBrush x:Key="StudioSurfaceBrush" Color="#131924"/>
+        <SolidColorBrush x:Key="StudioPanelBrush" Color="#1B2332"/>
+        <SolidColorBrush x:Key="StudioHoverBrush" Color="#263248"/>
         <SolidColorBrush x:Key="StudioAccentBrush" Color="#E5A93C"/>
         <SolidColorBrush x:Key="StudioSecondaryAccentBrush" Color="#3A86FF"/>
-        <SolidColorBrush x:Key="StudioTextPrimaryBrush" Color="#F3F4F6"/>
+        <SolidColorBrush x:Key="StudioTextPrimaryBrush" Color="#F8FAFC"/>
         <SolidColorBrush x:Key="StudioTextSecondaryBrush" Color="#CBD5E1"/>
         <SolidColorBrush x:Key="StudioBorderBrush" Color="#334155"/>
+        <FontFamily x:Key="StudioFontFamily">Segoe UI</FontFamily>
+
+        <Style TargetType="Window">
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+            <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+            <Setter Property="UseLayoutRounding" Value="True"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+        </Style>
 
         <Style TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
 
         <Style TargetType="Button">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
             <Setter Property="Background" Value="{DynamicResource StudioPanelBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource StudioBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StudioHoverBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource StudioAccentBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style TargetType="ToggleButton">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
             <Setter Property="Background" Value="{DynamicResource StudioPanelBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource StudioBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource StudioAccentBrush}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StudioHoverBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style TargetType="TextBox">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
+            <Setter Property="FontSize" Value="12.5"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
             <Setter Property="CaretBrush" Value="{DynamicResource StudioAccentBrush}"/>
             <Setter Property="Background" Value="{DynamicResource StudioSurfaceBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource StudioBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="Padding" Value="6,4"/>
         </Style>
 
         <Style TargetType="Menu">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="FontSize" Value="12.5"/>
             <Setter Property="Background" Value="{DynamicResource StudioSurfaceBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
         </Style>
 
         <Style TargetType="MenuItem">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="FontSize" Value="12.5"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
             <Setter Property="Background" Value="{DynamicResource StudioSurfaceBrush}"/>
         </Style>
 
-        <Style TargetType="ComboBox">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="#111827"/>
-            <Setter Property="Background" Value="#F3F4F6"/>
-        </Style>
-
-        <Style TargetType="ComboBoxItem">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="#111827"/>
-            <Setter Property="Background" Value="#FFFFFF"/>
-        </Style>
-
         <Style TargetType="TabControl">
             <Setter Property="Background" Value="{DynamicResource StudioBgBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StudioBorderBrush}"/>
         </Style>
 
         <Style TargetType="TabItem">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="FontSize" Value="12.5"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="#111827"/>
-            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Foreground" Value="{DynamicResource StudioTextSecondaryBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Bd" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1,1,1,0" CornerRadius="4,4,0,0" Padding="12,6" Margin="0,0,3,0">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StudioPanelBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource StudioAccentBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource StudioAccentBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StudioHoverBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style TargetType="ListBox">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Background" Value="{DynamicResource StudioBgBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource StudioBorderBrush}"/>
         </Style>
 
+        <Style TargetType="ListBoxItem">
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
+            <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+
         <Style TargetType="StatusBar">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="FontSize" Value="11.5"/>
             <Setter Property="Background" Value="{DynamicResource StudioSurfaceBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextSecondaryBrush}"/>

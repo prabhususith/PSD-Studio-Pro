@@ -364,24 +364,56 @@
 
             <!-- 6. Online Downloader -->
             <TabItem x:Name="TabDownloader" Header="Downloader">
-                <StackPanel Margin="12" MaxWidth="860" HorizontalAlignment="Left">
-                    <TextBlock Text="Online Video and Media Downloader (yt-dlp + FFmpeg)" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
-                    <DockPanel Margin="0,0,0,8">
-                        <TextBlock Text="Media URL:" Width="85" VerticalAlignment="Center"/>
-                        <TextBox x:Name="DownloadUrlBox" Width="560" Height="28" VerticalContentAlignment="Center" Text="https://www.youtube.com/watch?v=dQw4w9WgXcQ"/>
-                    </DockPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <ComboBox x:Name="DownloadQualityCombo" Width="210" Margin="0,0,8,0">
-                            <ComboBoxItem Content="Best 8K/4K MP4" Tag="bestvideo+bestaudio/best" IsSelected="True"/>
-                            <ComboBoxItem Content="1080p HD MP4" Tag="bestvideo[height&lt;=1080]+bestaudio/best"/>
-                            <ComboBoxItem Content="Audio Only (MP3/FLAC)" Tag="bestaudio/best"/>
-                        </ComboBox>
-                        <Button Content="Build Queue Command" Padding="10,5" Margin="0,0,8,0" Click="BuildDownloadCmd_Click"/>
-                        <Button Content="Run Download Now" Padding="10,5" Margin="0,0,8,0" Click="RunDownloadNow_Click"/>
-                        <Button Content="Send to Timeline" Padding="10,5" Click="SendDownloadedToTimeline_Click"/>
+                <Grid Margin="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="320"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <TextBlock Text="Online Video and Embedded Stream Downloader (yt-dlp + FFmpeg)" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="Media URL:" Width="85" VerticalAlignment="Center"/>
+                            <Button DockPanel.Dock="Right" Content="+ Queue" Margin="6,0,0,0" Click="AddToDownloadQueue_Click"/>
+                            <TextBox x:Name="DownloadUrlBox" Height="28" VerticalContentAlignment="Center" Text="https://www.youtube.com/watch?v=dQw4w9WgXcQ"/>
+                        </DockPanel>
+                        <WrapPanel Margin="0,0,0,8">
+                            <ComboBox x:Name="DownloadQualityCombo" Width="180" Margin="0,0,8,6">
+                                <ComboBoxItem Content="Best 8K/4K MP4" Tag="bestvideo+bestaudio/best" IsSelected="True"/>
+                                <ComboBoxItem Content="1080p HD MP4" Tag="bestvideo[height&lt;=1080]+bestaudio/best"/>
+                                <ComboBoxItem Content="Audio Only (MP3/FLAC)" Tag="bestaudio/best"/>
+                            </ComboBox>
+                            <TextBlock Text="Cookies:" VerticalAlignment="Center" Margin="4,0,4,6"/>
+                            <ComboBox x:Name="CookiesCombo" Width="110" Margin="0,0,8,6">
+                                <ComboBoxItem Content="None" IsSelected="True"/>
+                                <ComboBoxItem Content="edge"/>
+                                <ComboBoxItem Content="chrome"/>
+                                <ComboBoxItem Content="firefox"/>
+                            </ComboBox>
+                            <TextBlock Text="Playlist:" VerticalAlignment="Center" Margin="4,0,4,6"/>
+                            <TextBox x:Name="PlaylistItemsBox" Width="64" ToolTip="e.g. 1-5" Margin="0,0,8,6"/>
+                            <CheckBox x:Name="SponsorBlockCheck" Content="SponsorBlock" Margin="0,0,10,6"/>
+                            <CheckBox x:Name="Aria2cCheck" Content="aria2c" Margin="0,0,8,6"/>
+                        </WrapPanel>
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button Content="Build Command" Margin="0,0,6,6" Click="BuildDownloadCmd_Click"/>
+                            <Button Content="Probe Formats (-F)" Margin="0,0,6,6" Click="ProbeFormats_Click"/>
+                            <Button Content="Sniff Embedded (.m3u8/.mp4)" Margin="0,0,6,6" Click="SniffEmbedded_Click"/>
+                            <Button Content="Run Download" Margin="0,0,6,6" Click="RunDownloadNow_Click"/>
+                            <Button Content="Cancel" Margin="0,0,6,6" Click="CancelDownload_Click"/>
+                            <Button Content="Send to Timeline" Margin="0,0,6,6" Click="SendDownloadedToTimeline_Click"/>
+                        </WrapPanel>
+                        <ProgressBar x:Name="DownloadProgressBar" Height="16" Minimum="0" Maximum="100" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="DownloadProgressText" Text="Idle" FontSize="11.5" Margin="0,0,0,6"/>
+                        <TextBox x:Name="DownloadLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                     </StackPanel>
-                    <TextBox x:Name="DownloadLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
-                </StackPanel>
+                    <Border Grid.Column="1" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Batch Download Queue" FontWeight="Bold" Margin="0,0,0,6"/>
+                            <Button DockPanel.Dock="Bottom" Content="Process All Queued URLs" Margin="0,8,0,0" Click="ProcessDownloadQueue_Click"/>
+                            <ListBox x:Name="DownloadQueueList"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
             </TabItem>
 
             <!-- 7. AI Studio -->
