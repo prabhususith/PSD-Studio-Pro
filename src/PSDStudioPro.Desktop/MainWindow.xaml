@@ -188,7 +188,7 @@
                             <DockPanel>
                                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
                                     <TextBlock x:Name="CanvasResolutionLabel" Text="Program Monitor: 3840 x 2021 (IMAX 1.90:1)" FontWeight="Bold" Foreground="{DynamicResource StudioAccentBrush}" DockPanel.Dock="Left"/>
-                                    <TextBlock Text="Safe-Area Overlay Active" Foreground="{DynamicResource StudioTextSecondaryBrush}" DockPanel.Dock="Right"/>
+                                    <Button Content="Fullscreen HUD" Padding="8,2" DockPanel.Dock="Right" Click="FullscreenHud_Click"/>
                                 </DockPanel>
                                 <Border DockPanel.Dock="Bottom" x:Name="SeekbarTrack" Height="22" Background="#252D3D" CornerRadius="4" MouseLeftButtonDown="SeekbarTrack_MouseLeftButtonDown" Cursor="Hand" Margin="0,6,0,0">
                                     <Grid>
@@ -215,12 +215,14 @@
                                 <Slider x:Name="GammaSlider" Minimum="0.5" Maximum="2.0" Value="1.0" ValueChanged="GradeSlider_Changed"/>
                                 <TextBlock Text="Gain (Highlights):" FontSize="11" Margin="0,6,0,0"/>
                                 <Slider x:Name="GainSlider" Minimum="0.5" Maximum="2.0" Value="1.0" ValueChanged="GradeSlider_Changed"/>
-                                <TextBlock x:Name="GradePreviewText" Text="Grade Output: (0.50, 0.50, 0.50)" Foreground="{DynamicResource StudioAccentBrush}" FontSize="11" Margin="0,6,0,10"/>
+                                <TextBlock x:Name="GradePreviewText" Text="Grade Output: (0.50, 0.50, 0.50)" Foreground="{DynamicResource StudioAccentBrush}" FontSize="11" Margin="0,6,0,6"/>
+                                <TextBlock Text="Live RGB Histogram Scope:" FontSize="11" Margin="0,2,0,2"/>
+                                <Canvas x:Name="ScopesCanvas" Height="64" Background="#080B10" Margin="0,0,0,6"/>
                                 <WrapPanel>
                                     <Button Content="Word Captions" Padding="8,4" Margin="0,0,6,6" Click="GenerateCaptions_Click"/>
                                     <Button Content="YT Chapters" Padding="8,4" Margin="0,0,6,6" Click="ExportChapters_Click"/>
                                 </WrapPanel>
-                                <TextBox x:Name="NleOutputLog" Height="110" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                                <TextBox x:Name="NleOutputLog" Height="70" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -251,10 +253,12 @@
                     </Grid.ColumnDefinitions>
                     <Border Grid.Column="0" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,10,0">
                         <DockPanel>
-                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
                                 <TextBlock Text="31-Band 1/3-Octave Graphic EQ (20Hz - 20kHz)" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Button Content="Play EQ Audio (WASAPI)" Padding="8,3" Margin="0,0,6,0" Click="PlayEqAudio_Click"/>
                                 <Button Content="Reset EQ" Padding="8,3" Click="ResetEq_Click"/>
                             </StackPanel>
+                            <Canvas x:Name="FftSpectrumCanvas" DockPanel.Dock="Bottom" Height="64" Background="#080B10" Margin="0,6,0,0"/>
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                                 <StackPanel x:Name="Eq31BandPanel" Orientation="Horizontal"/>
                             </ScrollViewer>
@@ -306,9 +310,10 @@
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
                                 <TextBlock Text="Layered Image and Thumbnail Canvas" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
                                 <Button Content="Add Gold Matte Layer" Padding="8,4" Margin="0,0,6,0" Click="AddGoldLayer_Click"/>
-                                <Button Content="Add Blue Screen Layer" Padding="8,4" Click="AddBlueLayer_Click"/>
+                                <Button Content="Add Blue Screen Layer" Padding="8,4" Margin="0,0,6,0" Click="AddBlueLayer_Click"/>
+                                <Button Content="Export PNG" Padding="8,4" Click="ExportImagePng_Click"/>
                             </StackPanel>
-                            <Image x:Name="ImageStudioPreview" Stretch="Uniform"/>
+                            <Image x:Name="ImageStudioPreview" Stretch="Uniform" MouseMove="ImageStudioPreview_MouseMove" Cursor="Cross"/>
                         </DockPanel>
                     </Border>
                     <Border Grid.Column="1" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
@@ -324,15 +329,34 @@
 
             <!-- 5. 2D/3D Animation & MoCap -->
             <TabItem x:Name="TabAnimation" Header="Animation and MoCap">
-                <StackPanel Margin="12">
-                    <TextBlock Text="2D Cel/Bone-IK, 3D Rigging and ONNX Markerless MoCap" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
-                    <WrapPanel Margin="0,0,0,8">
-                        <Button Content="Solve 2-Bone IK" Padding="10,5" Margin="0,0,8,0" Click="SolveIkTest_Click"/>
-                        <Button Content="Generate Lip-Sync Phonemes" Padding="10,5" Margin="0,0,8,0" Click="LipSyncTest_Click"/>
-                        <Button Content="Parse Sample BVH MoCap" Padding="10,5" Click="ParseBvhSample_Click"/>
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="100"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                        <Button Content="Prev Cel" Padding="8,4" Margin="0,0,6,0" Click="PrevCel_Click"/>
+                        <Button Content="Next Cel" Padding="8,4" Margin="0,0,6,0" Click="NextCel_Click"/>
+                        <TextBlock x:Name="CelFrameText" Text="Cel Frame: 1" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <Button Content="Solve 2-Bone IK" Padding="8,4" Margin="0,0,6,0" Click="SolveIkTest_Click"/>
+                        <Button Content="Lip-Sync Phonemes" Padding="8,4" Margin="0,0,6,0" Click="LipSyncTest_Click"/>
+                        <Button Content="Parse BVH MoCap" Padding="8,4" Click="ParseBvhSample_Click"/>
                     </WrapPanel>
-                    <TextBox x:Name="AnimationLogBox" Height="280" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
-                </StackPanel>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#080B10" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" Margin="0,0,6,0">
+                            <Canvas x:Name="Cel2DCanvas" MouseDown="Cel2DCanvas_MouseDown" MouseMove="Cel2DCanvas_MouseMove" Cursor="Pen"/>
+                        </Border>
+                        <Border Grid.Column="1" Background="#080B10" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" Margin="6,0,0,0">
+                            <Canvas x:Name="Viewport3DCanvas" MouseMove="Viewport3DCanvas_MouseMove" Cursor="SizeAll"/>
+                        </Border>
+                    </Grid>
+                    <TextBox x:Name="AnimationLogBox" Grid.Row="2" Margin="0,8,0,0" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
+                </Grid>
             </TabItem>
 
             <!-- 6. Online Downloader -->
@@ -350,7 +374,8 @@
                             <ComboBoxItem Content="Audio Only (MP3/FLAC)" Tag="bestaudio/best"/>
                         </ComboBox>
                         <Button Content="Build Queue Command" Padding="10,5" Margin="0,0,8,0" Click="BuildDownloadCmd_Click"/>
-                        <Button Content="Run Download Now" Padding="10,5" Click="RunDownloadNow_Click"/>
+                        <Button Content="Run Download Now" Padding="10,5" Margin="0,0,8,0" Click="RunDownloadNow_Click"/>
+                        <Button Content="Send to Timeline" Padding="10,5" Click="SendDownloadedToTimeline_Click"/>
                     </StackPanel>
                     <TextBox x:Name="DownloadLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioSurfaceBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
                 </StackPanel>

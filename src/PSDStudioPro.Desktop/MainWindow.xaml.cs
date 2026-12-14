@@ -6,10 +6,13 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Microsoft.Win32;
+using NAudio.Wave;
+using PSDStudioPro.Audio;
 using PSDStudioPro.Core.Contracts;
 using PSDStudioPro.Core.Project;
 using PSDStudioPro.ImageStudio;
 using PSDStudioPro.Timeline;
+using PSDStudioPro.VfxAi;
 
 namespace PSDStudioPro.Desktop;
 
@@ -22,6 +25,13 @@ public partial class MainWindow : Window
     private readonly Stack<string> _redoStack = new();
     private PsdProjectDocument _currentProject = new();
     private bool _isPlaying;
+    private int _celFrameIndex = 1;
+    private readonly Dictionary<int, List<Polyline>> _celStrokes = new();
+    private Polyline? _activeCelStroke;
+    private double _yaw3D = 0.45;
+    private double _pitch3D = 0.35;
+    private string? _lastDownloadedPath;
+    private WaveOutEvent? _waveOut;
 
     public MainWindow()
     {
@@ -46,6 +56,9 @@ public partial class MainWindow : Window
         RenderSpatialRoom();
         RenderVfxGraph();
         RenderImageCanvasPreview();
+        RenderScopes();
+        RenderFftSpectrum(new float[512]);
+        Render3DViewport();
         UpdateToolchainStatus();
     }
 
@@ -310,13 +323,21 @@ public partial class MainWindow : Window
             VfxLogBox.Text = $"Loaded .cube 3D LUT: {System.IO.Path.GetFileName(dlg.FileName)} | Size: {size}x{size}x{size} ({rgb.Length / 3} entries)";
     }
 
-    private void ExportMaster_Click(object sender, RoutedEventArgs e)
+    private async void ExportMaster_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new SaveFileDialog { Filter = "MP4 Video (*.mp4)|*.mp4|MKV Video (*.mkv)|*.mkv", FileName = "PSD_Master.mp4" };
-        if (dlg.ShowDialog() == true)
+        if (dlg.ShowDialog() != true) return;
+        (int w, int h) = App.Timeline.GetCanvasDimensions(1920);
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (!string.IsNullOrWhiteSpace(input) && File.Exists(input))
         {
-            (int w, int h) = App.Timeline.GetCanvasDimensions(1920);
-            CaptureLogBox.Text = $"Configured Master Export ({App.Preferences.PreferredEncoder}): {w}x{h} -> {dlg.FileName}";
+            CaptureLogBox.Text = $"Transcoding {System.IO.Path.GetFileName(input)} -> {w}x{h} ({App.Preferences.PreferredEncoder})...";
+            bool ok = await App.MediaEngine.TranscodeAsync(new MediaExportRequest(input, dlg.FileName, w, h, _currentProject.Fps, App.Preferences.PreferredEncoder));
+            CaptureLogBox.Text = ok ? $"Master exported: {dlg.FileName}" : "Master export failed. Check FFmpeg path in Preferences.";
+        }
+        else
+        {
+            CaptureLogBox.Text = $"Configured Master Export ({App.Preferences.PreferredEncoder}): {w}x{h} -> {dlg.FileName} (Import a media file to transcode).";
         }
     }
 
@@ -436,6 +457,38 @@ public partial class MainWindow : Window
         if (!IsLoaded) return;
         (float r, float g, float b) = App.Compositor.ApplyColorGrade(0.5f, 0.5f, 0.5f, (float)LiftSlider.Value, (float)GammaSlider.Value, (float)GainSlider.Value);
         GradePreviewText.Text = $"Grade Output: ({r:F2}, {g:F2}, {b:F2})";
+        RenderScopes();
+    }
+
+    private void RenderScopes()
+    {
+        byte[] sampleRgba = new byte[64 * 64 * 4];
+        for (int i = 0; i < sampleRgba.Length; i += 4)
+        {
+            byte v = (byte)((i / 4) % 256);
+            sampleRgba[i] = v;
+            sampleRgba[i + 1] = (byte)(255 - v / 2);
+            sampleRgba[i + 2] = (byte)((v * 2) % 256);
+            sampleRgba[i + 3] = 255;
+        }
+        SoftwareFrameProcessor.ApplyGradeAndLut(sampleRgba, (float)LiftSlider.Value, (float)GammaSlider.Value, (float)GainSlider.Value);
+        var scopes = SoftwareFrameProcessor.ComputeScopes(sampleRgba, 48);
+        ScopesCanvas.Children.Clear();
+        double max = Math.Max(1, scopes.LumaHistogram.Max());
+        for (int b = 0; b < scopes.LumaHistogram.Length; b++)
+        {
+            double h = (scopes.LumaHistogram[b] / max) * 58.0;
+            var bar = new Rectangle { Width = 4, Height = h, Fill = new SolidColorBrush(Color.FromArgb(200, 229, 169, 60)) };
+            Canvas.SetLeft(bar, b * 5.5);
+            Canvas.SetTop(bar, 62 - h);
+            ScopesCanvas.Children.Add(bar);
+        }
+    }
+
+    private void FullscreenHud_Click(object sender, RoutedEventArgs e)
+    {
+        var hud = new PlayerHudWindow(ProgramMediaElement.Source);
+        hud.ShowDialog();
     }
 
     private void GenerateCaptions_Click(object sender, RoutedEventArgs e)
@@ -448,6 +501,50 @@ public partial class MainWindow : Window
         NleOutputLog.Text = App.Timeline.ExportYouTubeChapters(new[] { (0.0, "Intro"), (45.0, "IMAX Mastering"), (125.0, "Spatial Audio 7.1.4") });
 
     private void ResetEq_Click(object sender, RoutedEventArgs e) { foreach (var s in _eqSliders) s.Value = 0; }
+
+    private void PlayEqAudio_Click(object sender, RoutedEventArgs e)
+    {
+        const int sr = 44100;
+        float[] buf = new float[sr];
+        for (int i = 0; i < buf.Length; i++)
+        {
+            double t = (double)i / sr;
+            buf[i] = 0.25f * (float)(Math.Sin(2 * Math.PI * 220 * t) + Math.Sin(2 * Math.PI * 440 * t) + Math.Sin(2 * Math.PI * 880 * t));
+        }
+
+        float[] gains = _eqSliders.Select(s => (float)s.Value).ToArray();
+        App.AudioDsp.Apply31BandEq(buf, sr, gains);
+        RenderFftSpectrum(buf);
+
+        byte[] pcm = new byte[buf.Length * 2];
+        for (int i = 0; i < buf.Length; i++)
+        {
+            short s = (short)Math.Clamp((int)(buf[i] * 32767f), short.MinValue, short.MaxValue);
+            pcm[i * 2] = (byte)(s & 0xFF);
+            pcm[i * 2 + 1] = (byte)((s >> 8) & 0xFF);
+        }
+
+        _waveOut?.Dispose();
+        _waveOut = new WaveOutEvent();
+        _waveOut.Init(new RawSourceWaveStream(new MemoryStream(pcm), new WaveFormat(sr, 16, 1)));
+        _waveOut.Play();
+        AudioLogBox.Text = $"Playing 31-Band EQ audio via WASAPI/WaveOut | LUFS: {App.AudioDsp.CalculateIntegratedLufs(buf, 1):F2}";
+    }
+
+    private void RenderFftSpectrum(float[] monoSamples)
+    {
+        float[] db = SpectralAnalyzer.ComputeMagnitudeSpectrumDb(monoSamples, 512);
+        FftSpectrumCanvas.Children.Clear();
+        for (int i = 0; i < Math.Min(128, db.Length); i++)
+        {
+            double norm = Math.Clamp((db[i] + 80.0) / 80.0, 0.02, 1.0);
+            double h = norm * 58.0;
+            var bar = new Rectangle { Width = 4, Height = h, Fill = Brushes.DeepSkyBlue };
+            Canvas.SetLeft(bar, i * 6);
+            Canvas.SetTop(bar, 62 - h);
+            FftSpectrumCanvas.Children.Add(bar);
+        }
+    }
 
     private void SpatialRoomCanvas_MouseDown(object sender, MouseButtonEventArgs e)
     {
@@ -493,6 +590,127 @@ public partial class MainWindow : Window
             layer.RgbaPixels[i + 3] = a;
         }
         RenderImageCanvasPreview();
+    }
+
+    private void ImageStudioPreview_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed) return;
+        if (App.ImageCanvas.Layers.Count == 0) App.ImageCanvas.AddLayer("Brush Layer", ImageBlendMode.Normal, 1f);
+        ImageLayer active = App.ImageCanvas.Layers[^1];
+        Point pt = e.GetPosition(ImageStudioPreview);
+        int cx = (int)(pt.X / Math.Max(1, ImageStudioPreview.ActualWidth) * App.ImageCanvas.Width);
+        int cy = (int)(pt.Y / Math.Max(1, ImageStudioPreview.ActualHeight) * App.ImageCanvas.Height);
+        for (int dy = -4; dy <= 4; dy++)
+        for (int dx = -4; dx <= 4; dx++)
+        {
+            int px = cx + dx, py = cy + dy;
+            if (px >= 0 && px < App.ImageCanvas.Width && py >= 0 && py < App.ImageCanvas.Height)
+            {
+                int idx = (py * App.ImageCanvas.Width + px) * 4;
+                active.RgbaPixels[idx] = 60;
+                active.RgbaPixels[idx + 1] = 169;
+                active.RgbaPixels[idx + 2] = 229;
+                active.RgbaPixels[idx + 3] = 255;
+            }
+        }
+        RenderImageCanvasPreview();
+    }
+
+    private void ExportImagePng_Click(object sender, RoutedEventArgs e)
+    {
+        if (ImageStudioPreview.Source is not BitmapSource bmp) return;
+        var dlg = new SaveFileDialog { Filter = "PNG Image (*.png)|*.png", FileName = "PSD_Matte.png" };
+        if (dlg.ShowDialog() != true) return;
+        var enc = new PngBitmapEncoder();
+        enc.Frames.Add(BitmapFrame.Create(bmp));
+        using var fs = File.Create(dlg.FileName);
+        enc.Save(fs);
+        CaptureLogBox.Text = $"Exported PNG: {dlg.FileName}";
+    }
+
+    private void PrevCel_Click(object sender, RoutedEventArgs e) { _celFrameIndex = Math.Max(1, _celFrameIndex - 1); RefreshCelCanvas(); }
+    private void NextCel_Click(object sender, RoutedEventArgs e) { _celFrameIndex++; RefreshCelCanvas(); }
+
+    private void Cel2DCanvas_MouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!_celStrokes.ContainsKey(_celFrameIndex)) _celStrokes[_celFrameIndex] = new();
+        _activeCelStroke = new Polyline { Stroke = Brushes.Gold, StrokeThickness = 2.5 };
+        _activeCelStroke.Points.Add(e.GetPosition(Cel2DCanvas));
+        _celStrokes[_celFrameIndex].Add(_activeCelStroke);
+        RefreshCelCanvas();
+    }
+
+    private void Cel2DCanvas_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (e.LeftButton == MouseButtonState.Pressed && _activeCelStroke is not null)
+            _activeCelStroke.Points.Add(e.GetPosition(Cel2DCanvas));
+    }
+
+    private void RefreshCelCanvas()
+    {
+        CelFrameText.Text = $"Cel Frame: {_celFrameIndex} (Onion Skin Active)";
+        Cel2DCanvas.Children.Clear();
+        if (_celFrameIndex > 1 && _celStrokes.TryGetValue(_celFrameIndex - 1, out var prev))
+        {
+            foreach (var p in prev)
+                Cel2DCanvas.Children.Add(new Polyline { Points = new PointCollection(p.Points), Stroke = new SolidColorBrush(Color.FromArgb(70, 58, 134, 255)), StrokeThickness = 2 });
+        }
+        if (_celStrokes.TryGetValue(_celFrameIndex, out var cur))
+        {
+            foreach (var p in cur)
+                Cel2DCanvas.Children.Add(p);
+        }
+    }
+
+    private void Viewport3DCanvas_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed) return;
+        Point p = e.GetPosition(Viewport3DCanvas);
+        _yaw3D = p.X * 0.015;
+        _pitch3D = p.Y * 0.015;
+        Render3DViewport();
+    }
+
+    private void Render3DViewport()
+    {
+        Viewport3DCanvas.Children.Clear();
+        (double X, double Y, double Z)[] verts =
+        {
+            (-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
+            (-1,-1, 1),(1,-1, 1),(1,1, 1),(-1,1, 1)
+        };
+        int[,] edges = { {0,1},{1,2},{2,3},{3,0},{4,5},{5,6},{6,7},{7,4},{0,4},{1,5},{2,6},{3,7} };
+        var projected = new Point[8];
+        double cy = Math.Cos(_yaw3D), sy = Math.Sin(_yaw3D), cp = Math.Cos(_pitch3D), sp = Math.Sin(_pitch3D);
+        for (int i = 0; i < 8; i++)
+        {
+            double x1 = verts[i].X * cy - verts[i].Z * sy;
+            double z1 = verts[i].X * sy + verts[i].Z * cy;
+            double y2 = verts[i].Y * cp - z1 * sp;
+            double z2 = verts[i].Y * sp + z1 * cp + 4.0;
+            projected[i] = new Point(180 + (x1 / z2) * 180, 120 + (y2 / z2) * 180);
+        }
+        for (int e = 0; e < edges.GetLength(0); e++)
+        {
+            var line = new Line
+            {
+                X1 = projected[edges[e, 0]].X, Y1 = projected[edges[e, 0]].Y,
+                X2 = projected[edges[e, 1]].X, Y2 = projected[edges[e, 1]].Y,
+                Stroke = Brushes.DeepSkyBlue, StrokeThickness = 1.6
+            };
+            Viewport3DCanvas.Children.Add(line);
+        }
+    }
+
+    private void SendDownloadedToTimeline_Click(object sender, RoutedEventArgs e)
+    {
+        string path = _lastDownloadedPath ?? DownloadUrlBox.Text;
+        if (App.Timeline.Tracks.Count > 0)
+        {
+            App.Timeline.AddClip(App.Timeline.Tracks[0].Id, path, 48, 20);
+            RenderTimelineCanvas();
+            WorkspaceTabs.SelectedItem = TabNle;
+        }
     }
 
     private void SolveIkTest_Click(object sender, RoutedEventArgs e) =>

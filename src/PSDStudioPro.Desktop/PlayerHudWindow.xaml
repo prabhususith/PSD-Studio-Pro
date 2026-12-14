@@ -1,0 +1,24 @@
+<Window x:Class="PSDStudioPro.Desktop.PlayerHudWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PSD Studio Pro - Fullscreen Pro Player"
+        WindowStyle="None" WindowState="Maximized" Background="Black"
+        MouseMove="Window_MouseMove" KeyDown="Window_KeyDown">
+    <Grid>
+        <MediaElement x:Name="HudMedia" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform"/>
+        <Border x:Name="HudOverlay" VerticalAlignment="Bottom" Background="#CC0B0D12" Padding="18,12">
+            <StackPanel>
+                <Border x:Name="HudSeekTrack" Height="16" Background="#334155" CornerRadius="4" MouseLeftButtonDown="HudSeekTrack_MouseLeftButtonDown" Cursor="Hand" Margin="0,0,0,10">
+                    <Border x:Name="HudSeekFill" Width="0" HorizontalAlignment="Left" Background="#E5A93C" CornerRadius="4"/>
+                </Border>
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                        <Button Content="Play / Pause" Padding="12,5" Margin="0,0,8,0" Click="PlayPause_Click"/>
+                        <TextBlock x:Name="HudTimeText" Text="00:00 / 00:00" Foreground="White" VerticalAlignment="Center" FontFamily="Consolas"/>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Right" Content="Exit Fullscreen (Esc)" Padding="12,5" Click="Exit_Click"/>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#0B0D12"
-    android:padding="16dp">
+    android:padding="12dp">
 
     <TextView
         android:id="@+id/titleText"
@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:text="PSD STUDIO PRO - MOBILE STUDIO"
         android:textColor="#E5A93C"
-        android:textSize="18sp"
+        android:textSize="17sp"
         android:textStyle="bold" />
 
     <TextView
@@ -21,37 +21,51 @@
         android:layout_height="wrap_content"
         android:text="Redmi Note 4 Low-RAM Chunked Buffer Mode Active"
         android:textColor="#9AA4B5"
-        android:textSize="12sp"
-        android:layout_marginTop="4dp" />
+        android:textSize="11sp"
+        android:layout_marginTop="2dp" />
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="190dp"
+        android:layout_marginTop="8dp"
+        android:background="#05070A" />
+
+    <Button
+        android:id="@+id/pickMediaBtn"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="8dp"
+        android:text="Open Video / Audio File" />
 
     <Spinner
         android:id="@+id/modeSpinner"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="12dp" />
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp" />
 
     <Spinner
         android:id="@+id/aspectSpinner"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="8dp" />
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp" />
 
     <TextView
         android:id="@+id/statusText"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:background="#141821"
-        android:padding="12dp"
+        android:padding="10dp"
         android:textColor="#F2F4F8"
-        android:textSize="13sp" />
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/aboutText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:text="@string/author_credit"
         android:textColor="#9AA4B5"
         android:textSize="11sp" />

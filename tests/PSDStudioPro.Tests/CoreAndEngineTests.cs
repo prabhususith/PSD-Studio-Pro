@@ -199,4 +199,32 @@ public class CoreAndEngineTests
                 Directory.Delete(tempDir, recursive: true);
         }
     }
+
+    [Fact]
+    public void SpectralAnalyzerAnd31BandBiquadEq_ProcessAudioCorrectly()
+    {
+        float[] samples = new float[1024];
+        for (int i = 0; i < samples.Length; i++)
+            samples[i] = 0.5f * MathF.Sin(2f * MathF.PI * 1000f * i / 48000f);
+
+        float[] spectrum = SpectralAnalyzer.ComputeMagnitudeSpectrumDb(samples, 512);
+        Assert.Equal(256, spectrum.Length);
+
+        var dsp = new AudioDspGraph(48000);
+        float[] gains = new float[31];
+        gains[17] = 6.0f; // +6 dB at 1 kHz
+        dsp.Apply31BandEq(samples, 48000, gains);
+        Assert.InRange(samples[100], -1.0f, 1.0f);
+    }
+
+    [Fact]
+    public void SoftwareFrameProcessor_AppliesGradeAndComputesScopes()
+    {
+        byte[] rgba = new byte[16 * 16 * 4];
+        Array.Fill(rgba, (byte)128);
+        SoftwareFrameProcessor.ApplyGradeAndLut(rgba, 0.05f, 1.1f, 1.1f);
+        var scopes = SoftwareFrameProcessor.ComputeScopes(rgba, 32);
+        Assert.Equal(32, scopes.LumaHistogram.Length);
+        Assert.Equal(256, scopes.LumaHistogram.Sum());
+    }
 }

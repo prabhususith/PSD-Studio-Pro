@@ -8,6 +8,9 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\PSDStudioPro.Core\PSDStudioPro.Core.csproj" />
     <ProjectReference Include="..\PSDStudioPro.Media\PSDStudioPro.Media.csproj" />
     <ProjectReference Include="..\PSDStudioPro.Timeline\PSDStudioPro.Timeline.csproj" />

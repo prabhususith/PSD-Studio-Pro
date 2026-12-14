@@ -1,20 +1,44 @@
 package com.psdtechnologies.studiopro
 
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.Spinner
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.media3.common.MediaItem
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 
 class MainActivity : AppCompatActivity() {
     private val engine = MobileStudioEngine()
     private val buffer = ChunkedMediaBuffer()
+    private var exoPlayer: ExoPlayer? = null
+
+    private val pickMediaLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        if (uri != null) {
+            exoPlayer?.setMediaItem(MediaItem.fromUri(uri))
+            exoPlayer?.prepare()
+            exoPlayer?.playWhenReady = true
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        val playerView = findViewById<PlayerView>(R.id.playerView)
+        exoPlayer = ExoPlayer.Builder(this).build().also { player ->
+            playerView.player = player
+        }
+
+        findViewById<Button>(R.id.pickMediaBtn).setOnClickListener {
+            pickMediaLauncher.launch("video/*")
+        }
 
         val modeSpinner = findViewById<Spinner>(R.id.modeSpinner)
         val aspectSpinner = findViewById<Spinner>(R.id.aspectSpinner)
@@ -58,5 +82,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         refreshStatus()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        exoPlayer?.release()
+        exoPlayer = null
     }
 }
