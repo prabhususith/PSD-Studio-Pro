@@ -1,0 +1,64 @@
+using System.IO;
+using System.Windows;
+using PSDStudioPro.Animation;
+using PSDStudioPro.Audio;
+using PSDStudioPro.Core.Contracts;
+using PSDStudioPro.Core.Experience;
+using PSDStudioPro.Core.Localization;
+using PSDStudioPro.Core.Portable;
+using PSDStudioPro.Core.Themes;
+using PSDStudioPro.ImageStudio;
+using PSDStudioPro.Media;
+using PSDStudioPro.Timeline;
+using PSDStudioPro.VfxAi;
+
+namespace PSDStudioPro.Desktop;
+
+/// <summary>Application bootstrapper wiring all 15 locked studio services and Portable Mode.</summary>
+public partial class App : Application
+{
+    public static PortablePathResolver PathResolver { get; private set; } = null!;
+    public static IExperienceModeService ExperienceModes { get; } = new ExperienceModeService();
+    public static IThemeRegistry Themes { get; } = new ThemeRegistry();
+    public static LocalizationService Localization { get; } = new LocalizationService();
+    public static IMediaEngine MediaEngine { get; } = new MediaEngine();
+    public static IDownloaderService Downloader { get; } = new DownloaderService();
+    public static ITimelineEngine Timeline { get; } = new TimelineEngine();
+    public static IAnimationEngine Animation { get; } = new AnimationEngine();
+    public static IMoCapEngine MoCap { get; } = new MoCapEngine();
+    public static IAiMediaPipeline AiPipeline { get; } = new AiMediaPipeline();
+    public static INodeCompositor Compositor { get; } = new NodeCompositor();
+    public static IAudioDspGraph AudioDsp { get; } = new AudioDspGraph();
+    public static ISpatialRenderer Spatial { get; } = new SpatialRenderer();
+    public static IDubbingEngine Dubbing { get; } = new DubbingEngine();
+    public static IImageCanvas ImageCanvas { get; } = new ImageCanvas();
+    public static ICaptureService Capture { get; } = new CaptureService(MediaEngine);
+    public static IBatchTranscoder Transcoder { get; } = new BatchTranscoder(MediaEngine);
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+
+        PathResolver = new PortablePathResolver(AppContext.BaseDirectory, e.Args);
+        PathResolver.EnsureDirectoriesCreated();
+
+        string themeIndex = FindSharedFile("themes", "themes.index.json");
+        if (File.Exists(themeIndex))
+            Themes.LoadFromFile(themeIndex);
+
+        string locFile = FindSharedFile("localization", "en-US.json");
+        if (File.Exists(locFile))
+            Localization.LoadFromFile(locFile);
+    }
+
+    private static string FindSharedFile(string subfolder, string fileName)
+    {
+        string[] candidates =
+        {
+            Path.Combine(AppContext.BaseDirectory, "shared", subfolder, fileName),
+            Path.Combine(Environment.CurrentDirectory, "shared", subfolder, fileName),
+            Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "shared", subfolder, fileName))
+        };
+        return candidates.FirstOrDefault(File.Exists) ?? candidates[0];
+    }
+}

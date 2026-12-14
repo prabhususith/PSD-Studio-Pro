@@ -1,0 +1,3542 @@
+{
+  "general.shortcut.001": {
+    "command": "general.command.1",
+    "defaultShortcut": "ctrl+a",
+    "macShortcut": "cmd+a",
+    "description": "General shortcut 1 for PSD Studio Pro"
+  },
+  "general.shortcut.002": {
+    "command": "general.command.2",
+    "defaultShortcut": "alt+b",
+    "macShortcut": "alt+b",
+    "description": "General shortcut 2 for PSD Studio Pro"
+  },
+  "general.shortcut.003": {
+    "command": "general.command.3",
+    "defaultShortcut": "shift+c",
+    "macShortcut": "shift+c",
+    "description": "General shortcut 3 for PSD Studio Pro"
+  },
+  "general.shortcut.004": {
+    "command": "general.command.4",
+    "defaultShortcut": "ctrl+shift+d",
+    "macShortcut": "cmd+shift+d",
+    "description": "General shortcut 4 for PSD Studio Pro"
+  },
+  "general.shortcut.005": {
+    "command": "general.command.5",
+    "defaultShortcut": "ctrl+alt+e",
+    "macShortcut": "cmd+alt+e",
+    "description": "General shortcut 5 for PSD Studio Pro"
+  },
+  "general.shortcut.006": {
+    "command": "general.command.6",
+    "defaultShortcut": "alt+shift+f",
+    "macShortcut": "alt+shift+f",
+    "description": "General shortcut 6 for PSD Studio Pro"
+  },
+  "general.shortcut.007": {
+    "command": "general.command.7",
+    "defaultShortcut": "ctrl+alt+shift+g",
+    "macShortcut": "cmd+alt+shift+g",
+    "description": "General shortcut 7 for PSD Studio Pro"
+  },
+  "general.shortcut.008": {
+    "command": "general.command.8",
+    "defaultShortcut": "ctrl+h",
+    "macShortcut": "cmd+h",
+    "description": "General shortcut 8 for PSD Studio Pro"
+  },
+  "general.shortcut.009": {
+    "command": "general.command.9",
+    "defaultShortcut": "alt+i",
+    "macShortcut": "alt+i",
+    "description": "General shortcut 9 for PSD Studio Pro"
+  },
+  "general.shortcut.010": {
+    "command": "general.command.10",
+    "defaultShortcut": "shift+j",
+    "macShortcut": "shift+j",
+    "description": "General shortcut 10 for PSD Studio Pro"
+  },
+  "general.shortcut.011": {
+    "command": "general.command.11",
+    "defaultShortcut": "ctrl+shift+k",
+    "macShortcut": "cmd+shift+k",
+    "description": "General shortcut 11 for PSD Studio Pro"
+  },
+  "general.shortcut.012": {
+    "command": "general.command.12",
+    "defaultShortcut": "ctrl+alt+l",
+    "macShortcut": "cmd+alt+l",
+    "description": "General shortcut 12 for PSD Studio Pro"
+  },
+  "general.shortcut.013": {
+    "command": "general.command.13",
+    "defaultShortcut": "alt+shift+m",
+    "macShortcut": "alt+shift+m",
+    "description": "General shortcut 13 for PSD Studio Pro"
+  },
+  "general.shortcut.014": {
+    "command": "general.command.14",
+    "defaultShortcut": "ctrl+alt+shift+n",
+    "macShortcut": "cmd+alt+shift+n",
+    "description": "General shortcut 14 for PSD Studio Pro"
+  },
+  "general.shortcut.015": {
+    "command": "general.command.15",
+    "defaultShortcut": "ctrl+o",
+    "macShortcut": "cmd+o",
+    "description": "General shortcut 15 for PSD Studio Pro"
+  },
+  "general.shortcut.016": {
+    "command": "general.command.16",
+    "defaultShortcut": "alt+p",
+    "macShortcut": "alt+p",
+    "description": "General shortcut 16 for PSD Studio Pro"
+  },
+  "general.shortcut.017": {
+    "command": "general.command.17",
+    "defaultShortcut": "shift+q",
+    "macShortcut": "shift+q",
+    "description": "General shortcut 17 for PSD Studio Pro"
+  },
+  "general.shortcut.018": {
+    "command": "general.command.18",
+    "defaultShortcut": "ctrl+shift+r",
+    "macShortcut": "cmd+shift+r",
+    "description": "General shortcut 18 for PSD Studio Pro"
+  },
+  "general.shortcut.019": {
+    "command": "general.command.19",
+    "defaultShortcut": "ctrl+alt+s",
+    "macShortcut": "cmd+alt+s",
+    "description": "General shortcut 19 for PSD Studio Pro"
+  },
+  "general.shortcut.020": {
+    "command": "general.command.20",
+    "defaultShortcut": "alt+shift+t",
+    "macShortcut": "alt+shift+t",
+    "description": "General shortcut 20 for PSD Studio Pro"
+  },
+  "general.shortcut.021": {
+    "command": "general.command.21",
+    "defaultShortcut": "ctrl+alt+shift+u",
+    "macShortcut": "cmd+alt+shift+u",
+    "description": "General shortcut 21 for PSD Studio Pro"
+  },
+  "general.shortcut.022": {
+    "command": "general.command.22",
+    "defaultShortcut": "ctrl+v",
+    "macShortcut": "cmd+v",
+    "description": "General shortcut 22 for PSD Studio Pro"
+  },
+  "general.shortcut.023": {
+    "command": "general.command.23",
+    "defaultShortcut": "alt+w",
+    "macShortcut": "alt+w",
+    "description": "General shortcut 23 for PSD Studio Pro"
+  },
+  "general.shortcut.024": {
+    "command": "general.command.24",
+    "defaultShortcut": "shift+x",
+    "macShortcut": "shift+x",
+    "description": "General shortcut 24 for PSD Studio Pro"
+  },
+  "general.shortcut.025": {
+    "command": "general.command.25",
+    "defaultShortcut": "ctrl+shift+y",
+    "macShortcut": "cmd+shift+y",
+    "description": "General shortcut 25 for PSD Studio Pro"
+  },
+  "general.shortcut.026": {
+    "command": "general.command.26",
+    "defaultShortcut": "ctrl+alt+z",
+    "macShortcut": "cmd+alt+z",
+    "description": "General shortcut 26 for PSD Studio Pro"
+  },
+  "general.shortcut.027": {
+    "command": "general.command.27",
+    "defaultShortcut": "alt+shift+f1",
+    "macShortcut": "alt+shift+f1",
+    "description": "General shortcut 27 for PSD Studio Pro"
+  },
+  "general.shortcut.028": {
+    "command": "general.command.28",
+    "defaultShortcut": "ctrl+alt+shift+f2",
+    "macShortcut": "cmd+alt+shift+f2",
+    "description": "General shortcut 28 for PSD Studio Pro"
+  },
+  "general.shortcut.029": {
+    "command": "general.command.29",
+    "defaultShortcut": "ctrl+f3",
+    "macShortcut": "cmd+f3",
+    "description": "General shortcut 29 for PSD Studio Pro"
+  },
+  "general.shortcut.030": {
+    "command": "general.command.30",
+    "defaultShortcut": "alt+f4",
+    "macShortcut": "alt+f4",
+    "description": "General shortcut 30 for PSD Studio Pro"
+  },
+  "general.shortcut.031": {
+    "command": "general.command.31",
+    "defaultShortcut": "shift+f5",
+    "macShortcut": "shift+f5",
+    "description": "General shortcut 31 for PSD Studio Pro"
+  },
+  "general.shortcut.032": {
+    "command": "general.command.32",
+    "defaultShortcut": "ctrl+shift+f6",
+    "macShortcut": "cmd+shift+f6",
+    "description": "General shortcut 32 for PSD Studio Pro"
+  },
+  "general.shortcut.033": {
+    "command": "general.command.33",
+    "defaultShortcut": "ctrl+alt+f7",
+    "macShortcut": "cmd+alt+f7",
+    "description": "General shortcut 33 for PSD Studio Pro"
+  },
+  "general.shortcut.034": {
+    "command": "general.command.34",
+    "defaultShortcut": "alt+shift+f8",
+    "macShortcut": "alt+shift+f8",
+    "description": "General shortcut 34 for PSD Studio Pro"
+  },
+  "general.shortcut.035": {
+    "command": "general.command.35",
+    "defaultShortcut": "ctrl+alt+shift+f9",
+    "macShortcut": "cmd+alt+shift+f9",
+    "description": "General shortcut 35 for PSD Studio Pro"
+  },
+  "general.shortcut.036": {
+    "command": "general.command.36",
+    "defaultShortcut": "ctrl+f10",
+    "macShortcut": "cmd+f10",
+    "description": "General shortcut 36 for PSD Studio Pro"
+  },
+  "general.shortcut.037": {
+    "command": "general.command.37",
+    "defaultShortcut": "alt+f11",
+    "macShortcut": "alt+f11",
+    "description": "General shortcut 37 for PSD Studio Pro"
+  },
+  "general.shortcut.038": {
+    "command": "general.command.38",
+    "defaultShortcut": "shift+f12",
+    "macShortcut": "shift+f12",
+    "description": "General shortcut 38 for PSD Studio Pro"
+  },
+  "general.shortcut.039": {
+    "command": "general.command.39",
+    "defaultShortcut": "ctrl+shift+space",
+    "macShortcut": "cmd+shift+space",
+    "description": "General shortcut 39 for PSD Studio Pro"
+  },
+  "general.shortcut.040": {
+    "command": "general.command.40",
+    "defaultShortcut": "ctrl+alt+enter",
+    "macShortcut": "cmd+alt+enter",
+    "description": "General shortcut 40 for PSD Studio Pro"
+  },
+  "general.shortcut.041": {
+    "command": "general.command.41",
+    "defaultShortcut": "alt+shift+escape",
+    "macShortcut": "alt+shift+escape",
+    "description": "General shortcut 41 for PSD Studio Pro"
+  },
+  "general.shortcut.042": {
+    "command": "general.command.42",
+    "defaultShortcut": "ctrl+alt+shift+tab",
+    "macShortcut": "cmd+alt+shift+tab",
+    "description": "General shortcut 42 for PSD Studio Pro"
+  },
+  "general.shortcut.043": {
+    "command": "general.command.43",
+    "defaultShortcut": "ctrl+backspace",
+    "macShortcut": "cmd+backspace",
+    "description": "General shortcut 43 for PSD Studio Pro"
+  },
+  "general.shortcut.044": {
+    "command": "general.command.44",
+    "defaultShortcut": "alt+delete",
+    "macShortcut": "alt+delete",
+    "description": "General shortcut 44 for PSD Studio Pro"
+  },
+  "general.shortcut.045": {
+    "command": "general.command.45",
+    "defaultShortcut": "shift+home",
+    "macShortcut": "shift+home",
+    "description": "General shortcut 45 for PSD Studio Pro"
+  },
+  "general.shortcut.046": {
+    "command": "general.command.46",
+    "defaultShortcut": "ctrl+shift+end",
+    "macShortcut": "cmd+shift+end",
+    "description": "General shortcut 46 for PSD Studio Pro"
+  },
+  "general.shortcut.047": {
+    "command": "general.command.47",
+    "defaultShortcut": "ctrl+alt+pageup",
+    "macShortcut": "cmd+alt+pageup",
+    "description": "General shortcut 47 for PSD Studio Pro"
+  },
+  "general.shortcut.048": {
+    "command": "general.command.48",
+    "defaultShortcut": "alt+shift+pagedown",
+    "macShortcut": "alt+shift+pagedown",
+    "description": "General shortcut 48 for PSD Studio Pro"
+  },
+  "general.shortcut.049": {
+    "command": "general.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "General shortcut 49 for PSD Studio Pro"
+  },
+  "general.shortcut.050": {
+    "command": "general.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "General shortcut 50 for PSD Studio Pro"
+  },
+  "general.shortcut.051": {
+    "command": "general.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "General shortcut 51 for PSD Studio Pro"
+  },
+  "general.shortcut.052": {
+    "command": "general.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "General shortcut 52 for PSD Studio Pro"
+  },
+  "general.shortcut.053": {
+    "command": "general.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "General shortcut 53 for PSD Studio Pro"
+  },
+  "general.shortcut.054": {
+    "command": "general.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "General shortcut 54 for PSD Studio Pro"
+  },
+  "general.shortcut.055": {
+    "command": "general.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "General shortcut 55 for PSD Studio Pro"
+  },
+  "general.shortcut.056": {
+    "command": "general.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "General shortcut 56 for PSD Studio Pro"
+  },
+  "general.shortcut.057": {
+    "command": "general.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "General shortcut 57 for PSD Studio Pro"
+  },
+  "general.shortcut.058": {
+    "command": "general.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "General shortcut 58 for PSD Studio Pro"
+  },
+  "general.shortcut.059": {
+    "command": "general.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "General shortcut 59 for PSD Studio Pro"
+  },
+  "tools.shortcut.001": {
+    "command": "tools.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "Tools shortcut 1 for PSD Studio Pro"
+  },
+  "tools.shortcut.002": {
+    "command": "tools.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "Tools shortcut 2 for PSD Studio Pro"
+  },
+  "tools.shortcut.003": {
+    "command": "tools.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "Tools shortcut 3 for PSD Studio Pro"
+  },
+  "tools.shortcut.004": {
+    "command": "tools.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "Tools shortcut 4 for PSD Studio Pro"
+  },
+  "tools.shortcut.005": {
+    "command": "tools.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "Tools shortcut 5 for PSD Studio Pro"
+  },
+  "tools.shortcut.006": {
+    "command": "tools.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "Tools shortcut 6 for PSD Studio Pro"
+  },
+  "tools.shortcut.007": {
+    "command": "tools.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "Tools shortcut 7 for PSD Studio Pro"
+  },
+  "tools.shortcut.008": {
+    "command": "tools.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "Tools shortcut 8 for PSD Studio Pro"
+  },
+  "tools.shortcut.009": {
+    "command": "tools.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "Tools shortcut 9 for PSD Studio Pro"
+  },
+  "tools.shortcut.010": {
+    "command": "tools.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "Tools shortcut 10 for PSD Studio Pro"
+  },
+  "tools.shortcut.011": {
+    "command": "tools.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "Tools shortcut 11 for PSD Studio Pro"
+  },
+  "tools.shortcut.012": {
+    "command": "tools.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "Tools shortcut 12 for PSD Studio Pro"
+  },
+  "tools.shortcut.013": {
+    "command": "tools.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "Tools shortcut 13 for PSD Studio Pro"
+  },
+  "tools.shortcut.014": {
+    "command": "tools.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "Tools shortcut 14 for PSD Studio Pro"
+  },
+  "tools.shortcut.015": {
+    "command": "tools.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "Tools shortcut 15 for PSD Studio Pro"
+  },
+  "tools.shortcut.016": {
+    "command": "tools.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "Tools shortcut 16 for PSD Studio Pro"
+  },
+  "tools.shortcut.017": {
+    "command": "tools.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "Tools shortcut 17 for PSD Studio Pro"
+  },
+  "tools.shortcut.018": {
+    "command": "tools.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "Tools shortcut 18 for PSD Studio Pro"
+  },
+  "tools.shortcut.019": {
+    "command": "tools.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "Tools shortcut 19 for PSD Studio Pro"
+  },
+  "tools.shortcut.020": {
+    "command": "tools.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "Tools shortcut 20 for PSD Studio Pro"
+  },
+  "tools.shortcut.021": {
+    "command": "tools.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "Tools shortcut 21 for PSD Studio Pro"
+  },
+  "tools.shortcut.022": {
+    "command": "tools.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "Tools shortcut 22 for PSD Studio Pro"
+  },
+  "tools.shortcut.023": {
+    "command": "tools.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "Tools shortcut 23 for PSD Studio Pro"
+  },
+  "tools.shortcut.024": {
+    "command": "tools.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "Tools shortcut 24 for PSD Studio Pro"
+  },
+  "tools.shortcut.025": {
+    "command": "tools.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "Tools shortcut 25 for PSD Studio Pro"
+  },
+  "tools.shortcut.026": {
+    "command": "tools.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "Tools shortcut 26 for PSD Studio Pro"
+  },
+  "tools.shortcut.027": {
+    "command": "tools.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "Tools shortcut 27 for PSD Studio Pro"
+  },
+  "tools.shortcut.028": {
+    "command": "tools.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "Tools shortcut 28 for PSD Studio Pro"
+  },
+  "tools.shortcut.029": {
+    "command": "tools.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "Tools shortcut 29 for PSD Studio Pro"
+  },
+  "tools.shortcut.030": {
+    "command": "tools.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "Tools shortcut 30 for PSD Studio Pro"
+  },
+  "tools.shortcut.031": {
+    "command": "tools.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "Tools shortcut 31 for PSD Studio Pro"
+  },
+  "tools.shortcut.032": {
+    "command": "tools.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "Tools shortcut 32 for PSD Studio Pro"
+  },
+  "tools.shortcut.033": {
+    "command": "tools.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "Tools shortcut 33 for PSD Studio Pro"
+  },
+  "tools.shortcut.034": {
+    "command": "tools.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "Tools shortcut 34 for PSD Studio Pro"
+  },
+  "tools.shortcut.035": {
+    "command": "tools.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "Tools shortcut 35 for PSD Studio Pro"
+  },
+  "tools.shortcut.036": {
+    "command": "tools.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "Tools shortcut 36 for PSD Studio Pro"
+  },
+  "tools.shortcut.037": {
+    "command": "tools.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "Tools shortcut 37 for PSD Studio Pro"
+  },
+  "tools.shortcut.038": {
+    "command": "tools.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "Tools shortcut 38 for PSD Studio Pro"
+  },
+  "tools.shortcut.039": {
+    "command": "tools.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "Tools shortcut 39 for PSD Studio Pro"
+  },
+  "tools.shortcut.040": {
+    "command": "tools.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "Tools shortcut 40 for PSD Studio Pro"
+  },
+  "tools.shortcut.041": {
+    "command": "tools.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "Tools shortcut 41 for PSD Studio Pro"
+  },
+  "tools.shortcut.042": {
+    "command": "tools.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "Tools shortcut 42 for PSD Studio Pro"
+  },
+  "tools.shortcut.043": {
+    "command": "tools.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "Tools shortcut 43 for PSD Studio Pro"
+  },
+  "tools.shortcut.044": {
+    "command": "tools.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "Tools shortcut 44 for PSD Studio Pro"
+  },
+  "tools.shortcut.045": {
+    "command": "tools.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "Tools shortcut 45 for PSD Studio Pro"
+  },
+  "tools.shortcut.046": {
+    "command": "tools.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "Tools shortcut 46 for PSD Studio Pro"
+  },
+  "tools.shortcut.047": {
+    "command": "tools.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "Tools shortcut 47 for PSD Studio Pro"
+  },
+  "tools.shortcut.048": {
+    "command": "tools.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "Tools shortcut 48 for PSD Studio Pro"
+  },
+  "tools.shortcut.049": {
+    "command": "tools.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "Tools shortcut 49 for PSD Studio Pro"
+  },
+  "tools.shortcut.050": {
+    "command": "tools.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "Tools shortcut 50 for PSD Studio Pro"
+  },
+  "tools.shortcut.051": {
+    "command": "tools.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "Tools shortcut 51 for PSD Studio Pro"
+  },
+  "tools.shortcut.052": {
+    "command": "tools.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "Tools shortcut 52 for PSD Studio Pro"
+  },
+  "tools.shortcut.053": {
+    "command": "tools.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "Tools shortcut 53 for PSD Studio Pro"
+  },
+  "tools.shortcut.054": {
+    "command": "tools.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "Tools shortcut 54 for PSD Studio Pro"
+  },
+  "tools.shortcut.055": {
+    "command": "tools.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "Tools shortcut 55 for PSD Studio Pro"
+  },
+  "tools.shortcut.056": {
+    "command": "tools.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "Tools shortcut 56 for PSD Studio Pro"
+  },
+  "tools.shortcut.057": {
+    "command": "tools.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "Tools shortcut 57 for PSD Studio Pro"
+  },
+  "tools.shortcut.058": {
+    "command": "tools.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "Tools shortcut 58 for PSD Studio Pro"
+  },
+  "tools.shortcut.059": {
+    "command": "tools.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "Tools shortcut 59 for PSD Studio Pro"
+  },
+  "layers.shortcut.001": {
+    "command": "layers.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "Layers shortcut 1 for PSD Studio Pro"
+  },
+  "layers.shortcut.002": {
+    "command": "layers.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "Layers shortcut 2 for PSD Studio Pro"
+  },
+  "layers.shortcut.003": {
+    "command": "layers.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "Layers shortcut 3 for PSD Studio Pro"
+  },
+  "layers.shortcut.004": {
+    "command": "layers.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "Layers shortcut 4 for PSD Studio Pro"
+  },
+  "layers.shortcut.005": {
+    "command": "layers.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "Layers shortcut 5 for PSD Studio Pro"
+  },
+  "layers.shortcut.006": {
+    "command": "layers.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "Layers shortcut 6 for PSD Studio Pro"
+  },
+  "layers.shortcut.007": {
+    "command": "layers.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "Layers shortcut 7 for PSD Studio Pro"
+  },
+  "layers.shortcut.008": {
+    "command": "layers.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "Layers shortcut 8 for PSD Studio Pro"
+  },
+  "layers.shortcut.009": {
+    "command": "layers.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "Layers shortcut 9 for PSD Studio Pro"
+  },
+  "layers.shortcut.010": {
+    "command": "layers.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "Layers shortcut 10 for PSD Studio Pro"
+  },
+  "layers.shortcut.011": {
+    "command": "layers.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "Layers shortcut 11 for PSD Studio Pro"
+  },
+  "layers.shortcut.012": {
+    "command": "layers.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "Layers shortcut 12 for PSD Studio Pro"
+  },
+  "layers.shortcut.013": {
+    "command": "layers.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "Layers shortcut 13 for PSD Studio Pro"
+  },
+  "layers.shortcut.014": {
+    "command": "layers.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "Layers shortcut 14 for PSD Studio Pro"
+  },
+  "layers.shortcut.015": {
+    "command": "layers.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "Layers shortcut 15 for PSD Studio Pro"
+  },
+  "layers.shortcut.016": {
+    "command": "layers.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "Layers shortcut 16 for PSD Studio Pro"
+  },
+  "layers.shortcut.017": {
+    "command": "layers.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "Layers shortcut 17 for PSD Studio Pro"
+  },
+  "layers.shortcut.018": {
+    "command": "layers.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "Layers shortcut 18 for PSD Studio Pro"
+  },
+  "layers.shortcut.019": {
+    "command": "layers.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "Layers shortcut 19 for PSD Studio Pro"
+  },
+  "layers.shortcut.020": {
+    "command": "layers.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "Layers shortcut 20 for PSD Studio Pro"
+  },
+  "layers.shortcut.021": {
+    "command": "layers.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "Layers shortcut 21 for PSD Studio Pro"
+  },
+  "layers.shortcut.022": {
+    "command": "layers.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "Layers shortcut 22 for PSD Studio Pro"
+  },
+  "layers.shortcut.023": {
+    "command": "layers.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "Layers shortcut 23 for PSD Studio Pro"
+  },
+  "layers.shortcut.024": {
+    "command": "layers.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "Layers shortcut 24 for PSD Studio Pro"
+  },
+  "layers.shortcut.025": {
+    "command": "layers.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "Layers shortcut 25 for PSD Studio Pro"
+  },
+  "layers.shortcut.026": {
+    "command": "layers.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "Layers shortcut 26 for PSD Studio Pro"
+  },
+  "layers.shortcut.027": {
+    "command": "layers.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "Layers shortcut 27 for PSD Studio Pro"
+  },
+  "layers.shortcut.028": {
+    "command": "layers.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "Layers shortcut 28 for PSD Studio Pro"
+  },
+  "layers.shortcut.029": {
+    "command": "layers.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "Layers shortcut 29 for PSD Studio Pro"
+  },
+  "layers.shortcut.030": {
+    "command": "layers.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "Layers shortcut 30 for PSD Studio Pro"
+  },
+  "layers.shortcut.031": {
+    "command": "layers.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "Layers shortcut 31 for PSD Studio Pro"
+  },
+  "layers.shortcut.032": {
+    "command": "layers.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "Layers shortcut 32 for PSD Studio Pro"
+  },
+  "layers.shortcut.033": {
+    "command": "layers.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "Layers shortcut 33 for PSD Studio Pro"
+  },
+  "layers.shortcut.034": {
+    "command": "layers.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "Layers shortcut 34 for PSD Studio Pro"
+  },
+  "layers.shortcut.035": {
+    "command": "layers.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "Layers shortcut 35 for PSD Studio Pro"
+  },
+  "layers.shortcut.036": {
+    "command": "layers.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "Layers shortcut 36 for PSD Studio Pro"
+  },
+  "layers.shortcut.037": {
+    "command": "layers.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "Layers shortcut 37 for PSD Studio Pro"
+  },
+  "layers.shortcut.038": {
+    "command": "layers.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "Layers shortcut 38 for PSD Studio Pro"
+  },
+  "layers.shortcut.039": {
+    "command": "layers.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "Layers shortcut 39 for PSD Studio Pro"
+  },
+  "layers.shortcut.040": {
+    "command": "layers.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "Layers shortcut 40 for PSD Studio Pro"
+  },
+  "layers.shortcut.041": {
+    "command": "layers.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "Layers shortcut 41 for PSD Studio Pro"
+  },
+  "layers.shortcut.042": {
+    "command": "layers.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "Layers shortcut 42 for PSD Studio Pro"
+  },
+  "layers.shortcut.043": {
+    "command": "layers.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "Layers shortcut 43 for PSD Studio Pro"
+  },
+  "layers.shortcut.044": {
+    "command": "layers.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "Layers shortcut 44 for PSD Studio Pro"
+  },
+  "layers.shortcut.045": {
+    "command": "layers.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "Layers shortcut 45 for PSD Studio Pro"
+  },
+  "layers.shortcut.046": {
+    "command": "layers.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "Layers shortcut 46 for PSD Studio Pro"
+  },
+  "layers.shortcut.047": {
+    "command": "layers.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "Layers shortcut 47 for PSD Studio Pro"
+  },
+  "layers.shortcut.048": {
+    "command": "layers.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "Layers shortcut 48 for PSD Studio Pro"
+  },
+  "layers.shortcut.049": {
+    "command": "layers.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "Layers shortcut 49 for PSD Studio Pro"
+  },
+  "layers.shortcut.050": {
+    "command": "layers.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "Layers shortcut 50 for PSD Studio Pro"
+  },
+  "layers.shortcut.051": {
+    "command": "layers.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "Layers shortcut 51 for PSD Studio Pro"
+  },
+  "layers.shortcut.052": {
+    "command": "layers.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "Layers shortcut 52 for PSD Studio Pro"
+  },
+  "layers.shortcut.053": {
+    "command": "layers.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "Layers shortcut 53 for PSD Studio Pro"
+  },
+  "layers.shortcut.054": {
+    "command": "layers.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "Layers shortcut 54 for PSD Studio Pro"
+  },
+  "layers.shortcut.055": {
+    "command": "layers.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "Layers shortcut 55 for PSD Studio Pro"
+  },
+  "layers.shortcut.056": {
+    "command": "layers.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "Layers shortcut 56 for PSD Studio Pro"
+  },
+  "layers.shortcut.057": {
+    "command": "layers.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "Layers shortcut 57 for PSD Studio Pro"
+  },
+  "layers.shortcut.058": {
+    "command": "layers.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "Layers shortcut 58 for PSD Studio Pro"
+  },
+  "layers.shortcut.059": {
+    "command": "layers.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "Layers shortcut 59 for PSD Studio Pro"
+  },
+  "filters.shortcut.001": {
+    "command": "filters.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "Filters shortcut 1 for PSD Studio Pro"
+  },
+  "filters.shortcut.002": {
+    "command": "filters.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "Filters shortcut 2 for PSD Studio Pro"
+  },
+  "filters.shortcut.003": {
+    "command": "filters.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "Filters shortcut 3 for PSD Studio Pro"
+  },
+  "filters.shortcut.004": {
+    "command": "filters.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "Filters shortcut 4 for PSD Studio Pro"
+  },
+  "filters.shortcut.005": {
+    "command": "filters.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "Filters shortcut 5 for PSD Studio Pro"
+  },
+  "filters.shortcut.006": {
+    "command": "filters.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "Filters shortcut 6 for PSD Studio Pro"
+  },
+  "filters.shortcut.007": {
+    "command": "filters.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "Filters shortcut 7 for PSD Studio Pro"
+  },
+  "filters.shortcut.008": {
+    "command": "filters.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "Filters shortcut 8 for PSD Studio Pro"
+  },
+  "filters.shortcut.009": {
+    "command": "filters.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "Filters shortcut 9 for PSD Studio Pro"
+  },
+  "filters.shortcut.010": {
+    "command": "filters.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "Filters shortcut 10 for PSD Studio Pro"
+  },
+  "filters.shortcut.011": {
+    "command": "filters.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "Filters shortcut 11 for PSD Studio Pro"
+  },
+  "filters.shortcut.012": {
+    "command": "filters.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "Filters shortcut 12 for PSD Studio Pro"
+  },
+  "filters.shortcut.013": {
+    "command": "filters.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "Filters shortcut 13 for PSD Studio Pro"
+  },
+  "filters.shortcut.014": {
+    "command": "filters.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "Filters shortcut 14 for PSD Studio Pro"
+  },
+  "filters.shortcut.015": {
+    "command": "filters.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "Filters shortcut 15 for PSD Studio Pro"
+  },
+  "filters.shortcut.016": {
+    "command": "filters.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "Filters shortcut 16 for PSD Studio Pro"
+  },
+  "filters.shortcut.017": {
+    "command": "filters.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "Filters shortcut 17 for PSD Studio Pro"
+  },
+  "filters.shortcut.018": {
+    "command": "filters.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "Filters shortcut 18 for PSD Studio Pro"
+  },
+  "filters.shortcut.019": {
+    "command": "filters.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "Filters shortcut 19 for PSD Studio Pro"
+  },
+  "filters.shortcut.020": {
+    "command": "filters.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "Filters shortcut 20 for PSD Studio Pro"
+  },
+  "filters.shortcut.021": {
+    "command": "filters.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "Filters shortcut 21 for PSD Studio Pro"
+  },
+  "filters.shortcut.022": {
+    "command": "filters.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "Filters shortcut 22 for PSD Studio Pro"
+  },
+  "filters.shortcut.023": {
+    "command": "filters.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "Filters shortcut 23 for PSD Studio Pro"
+  },
+  "filters.shortcut.024": {
+    "command": "filters.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "Filters shortcut 24 for PSD Studio Pro"
+  },
+  "filters.shortcut.025": {
+    "command": "filters.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "Filters shortcut 25 for PSD Studio Pro"
+  },
+  "filters.shortcut.026": {
+    "command": "filters.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "Filters shortcut 26 for PSD Studio Pro"
+  },
+  "filters.shortcut.027": {
+    "command": "filters.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "Filters shortcut 27 for PSD Studio Pro"
+  },
+  "filters.shortcut.028": {
+    "command": "filters.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "Filters shortcut 28 for PSD Studio Pro"
+  },
+  "filters.shortcut.029": {
+    "command": "filters.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "Filters shortcut 29 for PSD Studio Pro"
+  },
+  "filters.shortcut.030": {
+    "command": "filters.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "Filters shortcut 30 for PSD Studio Pro"
+  },
+  "filters.shortcut.031": {
+    "command": "filters.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "Filters shortcut 31 for PSD Studio Pro"
+  },
+  "filters.shortcut.032": {
+    "command": "filters.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "Filters shortcut 32 for PSD Studio Pro"
+  },
+  "filters.shortcut.033": {
+    "command": "filters.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "Filters shortcut 33 for PSD Studio Pro"
+  },
+  "filters.shortcut.034": {
+    "command": "filters.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "Filters shortcut 34 for PSD Studio Pro"
+  },
+  "filters.shortcut.035": {
+    "command": "filters.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "Filters shortcut 35 for PSD Studio Pro"
+  },
+  "filters.shortcut.036": {
+    "command": "filters.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "Filters shortcut 36 for PSD Studio Pro"
+  },
+  "filters.shortcut.037": {
+    "command": "filters.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "Filters shortcut 37 for PSD Studio Pro"
+  },
+  "filters.shortcut.038": {
+    "command": "filters.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "Filters shortcut 38 for PSD Studio Pro"
+  },
+  "filters.shortcut.039": {
+    "command": "filters.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "Filters shortcut 39 for PSD Studio Pro"
+  },
+  "filters.shortcut.040": {
+    "command": "filters.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "Filters shortcut 40 for PSD Studio Pro"
+  },
+  "filters.shortcut.041": {
+    "command": "filters.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "Filters shortcut 41 for PSD Studio Pro"
+  },
+  "filters.shortcut.042": {
+    "command": "filters.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "Filters shortcut 42 for PSD Studio Pro"
+  },
+  "filters.shortcut.043": {
+    "command": "filters.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "Filters shortcut 43 for PSD Studio Pro"
+  },
+  "filters.shortcut.044": {
+    "command": "filters.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "Filters shortcut 44 for PSD Studio Pro"
+  },
+  "filters.shortcut.045": {
+    "command": "filters.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "Filters shortcut 45 for PSD Studio Pro"
+  },
+  "filters.shortcut.046": {
+    "command": "filters.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "Filters shortcut 46 for PSD Studio Pro"
+  },
+  "filters.shortcut.047": {
+    "command": "filters.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "Filters shortcut 47 for PSD Studio Pro"
+  },
+  "filters.shortcut.048": {
+    "command": "filters.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "Filters shortcut 48 for PSD Studio Pro"
+  },
+  "filters.shortcut.049": {
+    "command": "filters.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "Filters shortcut 49 for PSD Studio Pro"
+  },
+  "filters.shortcut.050": {
+    "command": "filters.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "Filters shortcut 50 for PSD Studio Pro"
+  },
+  "filters.shortcut.051": {
+    "command": "filters.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "Filters shortcut 51 for PSD Studio Pro"
+  },
+  "filters.shortcut.052": {
+    "command": "filters.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "Filters shortcut 52 for PSD Studio Pro"
+  },
+  "filters.shortcut.053": {
+    "command": "filters.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "Filters shortcut 53 for PSD Studio Pro"
+  },
+  "filters.shortcut.054": {
+    "command": "filters.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "Filters shortcut 54 for PSD Studio Pro"
+  },
+  "filters.shortcut.055": {
+    "command": "filters.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "Filters shortcut 55 for PSD Studio Pro"
+  },
+  "filters.shortcut.056": {
+    "command": "filters.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "Filters shortcut 56 for PSD Studio Pro"
+  },
+  "filters.shortcut.057": {
+    "command": "filters.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "Filters shortcut 57 for PSD Studio Pro"
+  },
+  "filters.shortcut.058": {
+    "command": "filters.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "Filters shortcut 58 for PSD Studio Pro"
+  },
+  "filters.shortcut.059": {
+    "command": "filters.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "Filters shortcut 59 for PSD Studio Pro"
+  },
+  "view.shortcut.001": {
+    "command": "view.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "View shortcut 1 for PSD Studio Pro"
+  },
+  "view.shortcut.002": {
+    "command": "view.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "View shortcut 2 for PSD Studio Pro"
+  },
+  "view.shortcut.003": {
+    "command": "view.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "View shortcut 3 for PSD Studio Pro"
+  },
+  "view.shortcut.004": {
+    "command": "view.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "View shortcut 4 for PSD Studio Pro"
+  },
+  "view.shortcut.005": {
+    "command": "view.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "View shortcut 5 for PSD Studio Pro"
+  },
+  "view.shortcut.006": {
+    "command": "view.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "View shortcut 6 for PSD Studio Pro"
+  },
+  "view.shortcut.007": {
+    "command": "view.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "View shortcut 7 for PSD Studio Pro"
+  },
+  "view.shortcut.008": {
+    "command": "view.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "View shortcut 8 for PSD Studio Pro"
+  },
+  "view.shortcut.009": {
+    "command": "view.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "View shortcut 9 for PSD Studio Pro"
+  },
+  "view.shortcut.010": {
+    "command": "view.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "View shortcut 10 for PSD Studio Pro"
+  },
+  "view.shortcut.011": {
+    "command": "view.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "View shortcut 11 for PSD Studio Pro"
+  },
+  "view.shortcut.012": {
+    "command": "view.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "View shortcut 12 for PSD Studio Pro"
+  },
+  "view.shortcut.013": {
+    "command": "view.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "View shortcut 13 for PSD Studio Pro"
+  },
+  "view.shortcut.014": {
+    "command": "view.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "View shortcut 14 for PSD Studio Pro"
+  },
+  "view.shortcut.015": {
+    "command": "view.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "View shortcut 15 for PSD Studio Pro"
+  },
+  "view.shortcut.016": {
+    "command": "view.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "View shortcut 16 for PSD Studio Pro"
+  },
+  "view.shortcut.017": {
+    "command": "view.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "View shortcut 17 for PSD Studio Pro"
+  },
+  "view.shortcut.018": {
+    "command": "view.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "View shortcut 18 for PSD Studio Pro"
+  },
+  "view.shortcut.019": {
+    "command": "view.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "View shortcut 19 for PSD Studio Pro"
+  },
+  "view.shortcut.020": {
+    "command": "view.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "View shortcut 20 for PSD Studio Pro"
+  },
+  "view.shortcut.021": {
+    "command": "view.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "View shortcut 21 for PSD Studio Pro"
+  },
+  "view.shortcut.022": {
+    "command": "view.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "View shortcut 22 for PSD Studio Pro"
+  },
+  "view.shortcut.023": {
+    "command": "view.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "View shortcut 23 for PSD Studio Pro"
+  },
+  "view.shortcut.024": {
+    "command": "view.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "View shortcut 24 for PSD Studio Pro"
+  },
+  "view.shortcut.025": {
+    "command": "view.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "View shortcut 25 for PSD Studio Pro"
+  },
+  "view.shortcut.026": {
+    "command": "view.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "View shortcut 26 for PSD Studio Pro"
+  },
+  "view.shortcut.027": {
+    "command": "view.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "View shortcut 27 for PSD Studio Pro"
+  },
+  "view.shortcut.028": {
+    "command": "view.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "View shortcut 28 for PSD Studio Pro"
+  },
+  "view.shortcut.029": {
+    "command": "view.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "View shortcut 29 for PSD Studio Pro"
+  },
+  "view.shortcut.030": {
+    "command": "view.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "View shortcut 30 for PSD Studio Pro"
+  },
+  "view.shortcut.031": {
+    "command": "view.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "View shortcut 31 for PSD Studio Pro"
+  },
+  "view.shortcut.032": {
+    "command": "view.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "View shortcut 32 for PSD Studio Pro"
+  },
+  "view.shortcut.033": {
+    "command": "view.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "View shortcut 33 for PSD Studio Pro"
+  },
+  "view.shortcut.034": {
+    "command": "view.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "View shortcut 34 for PSD Studio Pro"
+  },
+  "view.shortcut.035": {
+    "command": "view.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "View shortcut 35 for PSD Studio Pro"
+  },
+  "view.shortcut.036": {
+    "command": "view.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "View shortcut 36 for PSD Studio Pro"
+  },
+  "view.shortcut.037": {
+    "command": "view.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "View shortcut 37 for PSD Studio Pro"
+  },
+  "view.shortcut.038": {
+    "command": "view.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "View shortcut 38 for PSD Studio Pro"
+  },
+  "view.shortcut.039": {
+    "command": "view.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "View shortcut 39 for PSD Studio Pro"
+  },
+  "view.shortcut.040": {
+    "command": "view.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "View shortcut 40 for PSD Studio Pro"
+  },
+  "view.shortcut.041": {
+    "command": "view.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "View shortcut 41 for PSD Studio Pro"
+  },
+  "view.shortcut.042": {
+    "command": "view.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "View shortcut 42 for PSD Studio Pro"
+  },
+  "view.shortcut.043": {
+    "command": "view.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "View shortcut 43 for PSD Studio Pro"
+  },
+  "view.shortcut.044": {
+    "command": "view.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "View shortcut 44 for PSD Studio Pro"
+  },
+  "view.shortcut.045": {
+    "command": "view.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "View shortcut 45 for PSD Studio Pro"
+  },
+  "view.shortcut.046": {
+    "command": "view.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "View shortcut 46 for PSD Studio Pro"
+  },
+  "view.shortcut.047": {
+    "command": "view.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "View shortcut 47 for PSD Studio Pro"
+  },
+  "view.shortcut.048": {
+    "command": "view.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "View shortcut 48 for PSD Studio Pro"
+  },
+  "view.shortcut.049": {
+    "command": "view.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "View shortcut 49 for PSD Studio Pro"
+  },
+  "view.shortcut.050": {
+    "command": "view.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "View shortcut 50 for PSD Studio Pro"
+  },
+  "view.shortcut.051": {
+    "command": "view.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "View shortcut 51 for PSD Studio Pro"
+  },
+  "view.shortcut.052": {
+    "command": "view.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "View shortcut 52 for PSD Studio Pro"
+  },
+  "view.shortcut.053": {
+    "command": "view.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "View shortcut 53 for PSD Studio Pro"
+  },
+  "view.shortcut.054": {
+    "command": "view.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "View shortcut 54 for PSD Studio Pro"
+  },
+  "view.shortcut.055": {
+    "command": "view.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "View shortcut 55 for PSD Studio Pro"
+  },
+  "view.shortcut.056": {
+    "command": "view.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "View shortcut 56 for PSD Studio Pro"
+  },
+  "view.shortcut.057": {
+    "command": "view.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "View shortcut 57 for PSD Studio Pro"
+  },
+  "view.shortcut.058": {
+    "command": "view.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "View shortcut 58 for PSD Studio Pro"
+  },
+  "view.shortcut.059": {
+    "command": "view.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "View shortcut 59 for PSD Studio Pro"
+  },
+  "navigation.shortcut.001": {
+    "command": "navigation.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "Navigation shortcut 1 for PSD Studio Pro"
+  },
+  "navigation.shortcut.002": {
+    "command": "navigation.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "Navigation shortcut 2 for PSD Studio Pro"
+  },
+  "navigation.shortcut.003": {
+    "command": "navigation.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "Navigation shortcut 3 for PSD Studio Pro"
+  },
+  "navigation.shortcut.004": {
+    "command": "navigation.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "Navigation shortcut 4 for PSD Studio Pro"
+  },
+  "navigation.shortcut.005": {
+    "command": "navigation.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "Navigation shortcut 5 for PSD Studio Pro"
+  },
+  "navigation.shortcut.006": {
+    "command": "navigation.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "Navigation shortcut 6 for PSD Studio Pro"
+  },
+  "navigation.shortcut.007": {
+    "command": "navigation.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "Navigation shortcut 7 for PSD Studio Pro"
+  },
+  "navigation.shortcut.008": {
+    "command": "navigation.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "Navigation shortcut 8 for PSD Studio Pro"
+  },
+  "navigation.shortcut.009": {
+    "command": "navigation.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "Navigation shortcut 9 for PSD Studio Pro"
+  },
+  "navigation.shortcut.010": {
+    "command": "navigation.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "Navigation shortcut 10 for PSD Studio Pro"
+  },
+  "navigation.shortcut.011": {
+    "command": "navigation.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "Navigation shortcut 11 for PSD Studio Pro"
+  },
+  "navigation.shortcut.012": {
+    "command": "navigation.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "Navigation shortcut 12 for PSD Studio Pro"
+  },
+  "navigation.shortcut.013": {
+    "command": "navigation.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "Navigation shortcut 13 for PSD Studio Pro"
+  },
+  "navigation.shortcut.014": {
+    "command": "navigation.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "Navigation shortcut 14 for PSD Studio Pro"
+  },
+  "navigation.shortcut.015": {
+    "command": "navigation.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "Navigation shortcut 15 for PSD Studio Pro"
+  },
+  "navigation.shortcut.016": {
+    "command": "navigation.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "Navigation shortcut 16 for PSD Studio Pro"
+  },
+  "navigation.shortcut.017": {
+    "command": "navigation.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "Navigation shortcut 17 for PSD Studio Pro"
+  },
+  "navigation.shortcut.018": {
+    "command": "navigation.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "Navigation shortcut 18 for PSD Studio Pro"
+  },
+  "navigation.shortcut.019": {
+    "command": "navigation.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "Navigation shortcut 19 for PSD Studio Pro"
+  },
+  "navigation.shortcut.020": {
+    "command": "navigation.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "Navigation shortcut 20 for PSD Studio Pro"
+  },
+  "navigation.shortcut.021": {
+    "command": "navigation.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "Navigation shortcut 21 for PSD Studio Pro"
+  },
+  "navigation.shortcut.022": {
+    "command": "navigation.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "Navigation shortcut 22 for PSD Studio Pro"
+  },
+  "navigation.shortcut.023": {
+    "command": "navigation.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "Navigation shortcut 23 for PSD Studio Pro"
+  },
+  "navigation.shortcut.024": {
+    "command": "navigation.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "Navigation shortcut 24 for PSD Studio Pro"
+  },
+  "navigation.shortcut.025": {
+    "command": "navigation.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "Navigation shortcut 25 for PSD Studio Pro"
+  },
+  "navigation.shortcut.026": {
+    "command": "navigation.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "Navigation shortcut 26 for PSD Studio Pro"
+  },
+  "navigation.shortcut.027": {
+    "command": "navigation.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "Navigation shortcut 27 for PSD Studio Pro"
+  },
+  "navigation.shortcut.028": {
+    "command": "navigation.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "Navigation shortcut 28 for PSD Studio Pro"
+  },
+  "navigation.shortcut.029": {
+    "command": "navigation.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "Navigation shortcut 29 for PSD Studio Pro"
+  },
+  "navigation.shortcut.030": {
+    "command": "navigation.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "Navigation shortcut 30 for PSD Studio Pro"
+  },
+  "navigation.shortcut.031": {
+    "command": "navigation.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "Navigation shortcut 31 for PSD Studio Pro"
+  },
+  "navigation.shortcut.032": {
+    "command": "navigation.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "Navigation shortcut 32 for PSD Studio Pro"
+  },
+  "navigation.shortcut.033": {
+    "command": "navigation.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "Navigation shortcut 33 for PSD Studio Pro"
+  },
+  "navigation.shortcut.034": {
+    "command": "navigation.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "Navigation shortcut 34 for PSD Studio Pro"
+  },
+  "navigation.shortcut.035": {
+    "command": "navigation.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "Navigation shortcut 35 for PSD Studio Pro"
+  },
+  "navigation.shortcut.036": {
+    "command": "navigation.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "Navigation shortcut 36 for PSD Studio Pro"
+  },
+  "navigation.shortcut.037": {
+    "command": "navigation.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "Navigation shortcut 37 for PSD Studio Pro"
+  },
+  "navigation.shortcut.038": {
+    "command": "navigation.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "Navigation shortcut 38 for PSD Studio Pro"
+  },
+  "navigation.shortcut.039": {
+    "command": "navigation.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "Navigation shortcut 39 for PSD Studio Pro"
+  },
+  "navigation.shortcut.040": {
+    "command": "navigation.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "Navigation shortcut 40 for PSD Studio Pro"
+  },
+  "navigation.shortcut.041": {
+    "command": "navigation.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "Navigation shortcut 41 for PSD Studio Pro"
+  },
+  "navigation.shortcut.042": {
+    "command": "navigation.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "Navigation shortcut 42 for PSD Studio Pro"
+  },
+  "navigation.shortcut.043": {
+    "command": "navigation.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "Navigation shortcut 43 for PSD Studio Pro"
+  },
+  "navigation.shortcut.044": {
+    "command": "navigation.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "Navigation shortcut 44 for PSD Studio Pro"
+  },
+  "navigation.shortcut.045": {
+    "command": "navigation.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "Navigation shortcut 45 for PSD Studio Pro"
+  },
+  "navigation.shortcut.046": {
+    "command": "navigation.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "Navigation shortcut 46 for PSD Studio Pro"
+  },
+  "navigation.shortcut.047": {
+    "command": "navigation.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "Navigation shortcut 47 for PSD Studio Pro"
+  },
+  "navigation.shortcut.048": {
+    "command": "navigation.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "Navigation shortcut 48 for PSD Studio Pro"
+  },
+  "navigation.shortcut.049": {
+    "command": "navigation.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "Navigation shortcut 49 for PSD Studio Pro"
+  },
+  "navigation.shortcut.050": {
+    "command": "navigation.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "Navigation shortcut 50 for PSD Studio Pro"
+  },
+  "navigation.shortcut.051": {
+    "command": "navigation.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "Navigation shortcut 51 for PSD Studio Pro"
+  },
+  "navigation.shortcut.052": {
+    "command": "navigation.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "Navigation shortcut 52 for PSD Studio Pro"
+  },
+  "navigation.shortcut.053": {
+    "command": "navigation.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "Navigation shortcut 53 for PSD Studio Pro"
+  },
+  "navigation.shortcut.054": {
+    "command": "navigation.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "Navigation shortcut 54 for PSD Studio Pro"
+  },
+  "navigation.shortcut.055": {
+    "command": "navigation.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "Navigation shortcut 55 for PSD Studio Pro"
+  },
+  "navigation.shortcut.056": {
+    "command": "navigation.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "Navigation shortcut 56 for PSD Studio Pro"
+  },
+  "navigation.shortcut.057": {
+    "command": "navigation.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "Navigation shortcut 57 for PSD Studio Pro"
+  },
+  "navigation.shortcut.058": {
+    "command": "navigation.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "Navigation shortcut 58 for PSD Studio Pro"
+  },
+  "navigation.shortcut.059": {
+    "command": "navigation.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "Navigation shortcut 59 for PSD Studio Pro"
+  },
+  "timeline.shortcut.001": {
+    "command": "timeline.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "Timeline shortcut 1 for PSD Studio Pro"
+  },
+  "timeline.shortcut.002": {
+    "command": "timeline.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "Timeline shortcut 2 for PSD Studio Pro"
+  },
+  "timeline.shortcut.003": {
+    "command": "timeline.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "Timeline shortcut 3 for PSD Studio Pro"
+  },
+  "timeline.shortcut.004": {
+    "command": "timeline.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "Timeline shortcut 4 for PSD Studio Pro"
+  },
+  "timeline.shortcut.005": {
+    "command": "timeline.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "Timeline shortcut 5 for PSD Studio Pro"
+  },
+  "timeline.shortcut.006": {
+    "command": "timeline.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "Timeline shortcut 6 for PSD Studio Pro"
+  },
+  "timeline.shortcut.007": {
+    "command": "timeline.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "Timeline shortcut 7 for PSD Studio Pro"
+  },
+  "timeline.shortcut.008": {
+    "command": "timeline.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "Timeline shortcut 8 for PSD Studio Pro"
+  },
+  "timeline.shortcut.009": {
+    "command": "timeline.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "Timeline shortcut 9 for PSD Studio Pro"
+  },
+  "timeline.shortcut.010": {
+    "command": "timeline.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "Timeline shortcut 10 for PSD Studio Pro"
+  },
+  "timeline.shortcut.011": {
+    "command": "timeline.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "Timeline shortcut 11 for PSD Studio Pro"
+  },
+  "timeline.shortcut.012": {
+    "command": "timeline.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "Timeline shortcut 12 for PSD Studio Pro"
+  },
+  "timeline.shortcut.013": {
+    "command": "timeline.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "Timeline shortcut 13 for PSD Studio Pro"
+  },
+  "timeline.shortcut.014": {
+    "command": "timeline.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "Timeline shortcut 14 for PSD Studio Pro"
+  },
+  "timeline.shortcut.015": {
+    "command": "timeline.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "Timeline shortcut 15 for PSD Studio Pro"
+  },
+  "timeline.shortcut.016": {
+    "command": "timeline.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "Timeline shortcut 16 for PSD Studio Pro"
+  },
+  "timeline.shortcut.017": {
+    "command": "timeline.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "Timeline shortcut 17 for PSD Studio Pro"
+  },
+  "timeline.shortcut.018": {
+    "command": "timeline.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "Timeline shortcut 18 for PSD Studio Pro"
+  },
+  "timeline.shortcut.019": {
+    "command": "timeline.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "Timeline shortcut 19 for PSD Studio Pro"
+  },
+  "timeline.shortcut.020": {
+    "command": "timeline.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "Timeline shortcut 20 for PSD Studio Pro"
+  },
+  "timeline.shortcut.021": {
+    "command": "timeline.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "Timeline shortcut 21 for PSD Studio Pro"
+  },
+  "timeline.shortcut.022": {
+    "command": "timeline.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "Timeline shortcut 22 for PSD Studio Pro"
+  },
+  "timeline.shortcut.023": {
+    "command": "timeline.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "Timeline shortcut 23 for PSD Studio Pro"
+  },
+  "timeline.shortcut.024": {
+    "command": "timeline.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "Timeline shortcut 24 for PSD Studio Pro"
+  },
+  "timeline.shortcut.025": {
+    "command": "timeline.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "Timeline shortcut 25 for PSD Studio Pro"
+  },
+  "timeline.shortcut.026": {
+    "command": "timeline.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "Timeline shortcut 26 for PSD Studio Pro"
+  },
+  "timeline.shortcut.027": {
+    "command": "timeline.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "Timeline shortcut 27 for PSD Studio Pro"
+  },
+  "timeline.shortcut.028": {
+    "command": "timeline.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "Timeline shortcut 28 for PSD Studio Pro"
+  },
+  "timeline.shortcut.029": {
+    "command": "timeline.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "Timeline shortcut 29 for PSD Studio Pro"
+  },
+  "timeline.shortcut.030": {
+    "command": "timeline.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "Timeline shortcut 30 for PSD Studio Pro"
+  },
+  "timeline.shortcut.031": {
+    "command": "timeline.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "Timeline shortcut 31 for PSD Studio Pro"
+  },
+  "timeline.shortcut.032": {
+    "command": "timeline.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "Timeline shortcut 32 for PSD Studio Pro"
+  },
+  "timeline.shortcut.033": {
+    "command": "timeline.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "Timeline shortcut 33 for PSD Studio Pro"
+  },
+  "timeline.shortcut.034": {
+    "command": "timeline.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "Timeline shortcut 34 for PSD Studio Pro"
+  },
+  "timeline.shortcut.035": {
+    "command": "timeline.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "Timeline shortcut 35 for PSD Studio Pro"
+  },
+  "timeline.shortcut.036": {
+    "command": "timeline.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "Timeline shortcut 36 for PSD Studio Pro"
+  },
+  "timeline.shortcut.037": {
+    "command": "timeline.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "Timeline shortcut 37 for PSD Studio Pro"
+  },
+  "timeline.shortcut.038": {
+    "command": "timeline.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "Timeline shortcut 38 for PSD Studio Pro"
+  },
+  "timeline.shortcut.039": {
+    "command": "timeline.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "Timeline shortcut 39 for PSD Studio Pro"
+  },
+  "timeline.shortcut.040": {
+    "command": "timeline.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "Timeline shortcut 40 for PSD Studio Pro"
+  },
+  "timeline.shortcut.041": {
+    "command": "timeline.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "Timeline shortcut 41 for PSD Studio Pro"
+  },
+  "timeline.shortcut.042": {
+    "command": "timeline.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "Timeline shortcut 42 for PSD Studio Pro"
+  },
+  "timeline.shortcut.043": {
+    "command": "timeline.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "Timeline shortcut 43 for PSD Studio Pro"
+  },
+  "timeline.shortcut.044": {
+    "command": "timeline.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "Timeline shortcut 44 for PSD Studio Pro"
+  },
+  "timeline.shortcut.045": {
+    "command": "timeline.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "Timeline shortcut 45 for PSD Studio Pro"
+  },
+  "timeline.shortcut.046": {
+    "command": "timeline.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "Timeline shortcut 46 for PSD Studio Pro"
+  },
+  "timeline.shortcut.047": {
+    "command": "timeline.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "Timeline shortcut 47 for PSD Studio Pro"
+  },
+  "timeline.shortcut.048": {
+    "command": "timeline.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "Timeline shortcut 48 for PSD Studio Pro"
+  },
+  "timeline.shortcut.049": {
+    "command": "timeline.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "Timeline shortcut 49 for PSD Studio Pro"
+  },
+  "timeline.shortcut.050": {
+    "command": "timeline.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "Timeline shortcut 50 for PSD Studio Pro"
+  },
+  "timeline.shortcut.051": {
+    "command": "timeline.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "Timeline shortcut 51 for PSD Studio Pro"
+  },
+  "timeline.shortcut.052": {
+    "command": "timeline.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "Timeline shortcut 52 for PSD Studio Pro"
+  },
+  "timeline.shortcut.053": {
+    "command": "timeline.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "Timeline shortcut 53 for PSD Studio Pro"
+  },
+  "timeline.shortcut.054": {
+    "command": "timeline.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "Timeline shortcut 54 for PSD Studio Pro"
+  },
+  "timeline.shortcut.055": {
+    "command": "timeline.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "Timeline shortcut 55 for PSD Studio Pro"
+  },
+  "timeline.shortcut.056": {
+    "command": "timeline.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "Timeline shortcut 56 for PSD Studio Pro"
+  },
+  "timeline.shortcut.057": {
+    "command": "timeline.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "Timeline shortcut 57 for PSD Studio Pro"
+  },
+  "timeline.shortcut.058": {
+    "command": "timeline.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "Timeline shortcut 58 for PSD Studio Pro"
+  },
+  "timeline.shortcut.059": {
+    "command": "timeline.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "Timeline shortcut 59 for PSD Studio Pro"
+  },
+  "nodes.shortcut.001": {
+    "command": "nodes.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "Nodes shortcut 1 for PSD Studio Pro"
+  },
+  "nodes.shortcut.002": {
+    "command": "nodes.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "Nodes shortcut 2 for PSD Studio Pro"
+  },
+  "nodes.shortcut.003": {
+    "command": "nodes.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "Nodes shortcut 3 for PSD Studio Pro"
+  },
+  "nodes.shortcut.004": {
+    "command": "nodes.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "Nodes shortcut 4 for PSD Studio Pro"
+  },
+  "nodes.shortcut.005": {
+    "command": "nodes.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "Nodes shortcut 5 for PSD Studio Pro"
+  },
+  "nodes.shortcut.006": {
+    "command": "nodes.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "Nodes shortcut 6 for PSD Studio Pro"
+  },
+  "nodes.shortcut.007": {
+    "command": "nodes.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "Nodes shortcut 7 for PSD Studio Pro"
+  },
+  "nodes.shortcut.008": {
+    "command": "nodes.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "Nodes shortcut 8 for PSD Studio Pro"
+  },
+  "nodes.shortcut.009": {
+    "command": "nodes.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "Nodes shortcut 9 for PSD Studio Pro"
+  },
+  "nodes.shortcut.010": {
+    "command": "nodes.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "Nodes shortcut 10 for PSD Studio Pro"
+  },
+  "nodes.shortcut.011": {
+    "command": "nodes.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "Nodes shortcut 11 for PSD Studio Pro"
+  },
+  "nodes.shortcut.012": {
+    "command": "nodes.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "Nodes shortcut 12 for PSD Studio Pro"
+  },
+  "nodes.shortcut.013": {
+    "command": "nodes.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "Nodes shortcut 13 for PSD Studio Pro"
+  },
+  "nodes.shortcut.014": {
+    "command": "nodes.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "Nodes shortcut 14 for PSD Studio Pro"
+  },
+  "nodes.shortcut.015": {
+    "command": "nodes.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "Nodes shortcut 15 for PSD Studio Pro"
+  },
+  "nodes.shortcut.016": {
+    "command": "nodes.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "Nodes shortcut 16 for PSD Studio Pro"
+  },
+  "nodes.shortcut.017": {
+    "command": "nodes.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "Nodes shortcut 17 for PSD Studio Pro"
+  },
+  "nodes.shortcut.018": {
+    "command": "nodes.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "Nodes shortcut 18 for PSD Studio Pro"
+  },
+  "nodes.shortcut.019": {
+    "command": "nodes.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "Nodes shortcut 19 for PSD Studio Pro"
+  },
+  "nodes.shortcut.020": {
+    "command": "nodes.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "Nodes shortcut 20 for PSD Studio Pro"
+  },
+  "nodes.shortcut.021": {
+    "command": "nodes.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "Nodes shortcut 21 for PSD Studio Pro"
+  },
+  "nodes.shortcut.022": {
+    "command": "nodes.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "Nodes shortcut 22 for PSD Studio Pro"
+  },
+  "nodes.shortcut.023": {
+    "command": "nodes.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "Nodes shortcut 23 for PSD Studio Pro"
+  },
+  "nodes.shortcut.024": {
+    "command": "nodes.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "Nodes shortcut 24 for PSD Studio Pro"
+  },
+  "nodes.shortcut.025": {
+    "command": "nodes.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "Nodes shortcut 25 for PSD Studio Pro"
+  },
+  "nodes.shortcut.026": {
+    "command": "nodes.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "Nodes shortcut 26 for PSD Studio Pro"
+  },
+  "nodes.shortcut.027": {
+    "command": "nodes.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "Nodes shortcut 27 for PSD Studio Pro"
+  },
+  "nodes.shortcut.028": {
+    "command": "nodes.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "Nodes shortcut 28 for PSD Studio Pro"
+  },
+  "nodes.shortcut.029": {
+    "command": "nodes.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "Nodes shortcut 29 for PSD Studio Pro"
+  },
+  "nodes.shortcut.030": {
+    "command": "nodes.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "Nodes shortcut 30 for PSD Studio Pro"
+  },
+  "nodes.shortcut.031": {
+    "command": "nodes.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "Nodes shortcut 31 for PSD Studio Pro"
+  },
+  "nodes.shortcut.032": {
+    "command": "nodes.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "Nodes shortcut 32 for PSD Studio Pro"
+  },
+  "nodes.shortcut.033": {
+    "command": "nodes.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "Nodes shortcut 33 for PSD Studio Pro"
+  },
+  "nodes.shortcut.034": {
+    "command": "nodes.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "Nodes shortcut 34 for PSD Studio Pro"
+  },
+  "nodes.shortcut.035": {
+    "command": "nodes.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "Nodes shortcut 35 for PSD Studio Pro"
+  },
+  "nodes.shortcut.036": {
+    "command": "nodes.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "Nodes shortcut 36 for PSD Studio Pro"
+  },
+  "nodes.shortcut.037": {
+    "command": "nodes.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "Nodes shortcut 37 for PSD Studio Pro"
+  },
+  "nodes.shortcut.038": {
+    "command": "nodes.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "Nodes shortcut 38 for PSD Studio Pro"
+  },
+  "nodes.shortcut.039": {
+    "command": "nodes.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "Nodes shortcut 39 for PSD Studio Pro"
+  },
+  "nodes.shortcut.040": {
+    "command": "nodes.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "Nodes shortcut 40 for PSD Studio Pro"
+  },
+  "nodes.shortcut.041": {
+    "command": "nodes.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "Nodes shortcut 41 for PSD Studio Pro"
+  },
+  "nodes.shortcut.042": {
+    "command": "nodes.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "Nodes shortcut 42 for PSD Studio Pro"
+  },
+  "nodes.shortcut.043": {
+    "command": "nodes.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "Nodes shortcut 43 for PSD Studio Pro"
+  },
+  "nodes.shortcut.044": {
+    "command": "nodes.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "Nodes shortcut 44 for PSD Studio Pro"
+  },
+  "nodes.shortcut.045": {
+    "command": "nodes.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "Nodes shortcut 45 for PSD Studio Pro"
+  },
+  "nodes.shortcut.046": {
+    "command": "nodes.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "Nodes shortcut 46 for PSD Studio Pro"
+  },
+  "nodes.shortcut.047": {
+    "command": "nodes.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "Nodes shortcut 47 for PSD Studio Pro"
+  },
+  "nodes.shortcut.048": {
+    "command": "nodes.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "Nodes shortcut 48 for PSD Studio Pro"
+  },
+  "nodes.shortcut.049": {
+    "command": "nodes.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "Nodes shortcut 49 for PSD Studio Pro"
+  },
+  "nodes.shortcut.050": {
+    "command": "nodes.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "Nodes shortcut 50 for PSD Studio Pro"
+  },
+  "nodes.shortcut.051": {
+    "command": "nodes.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "Nodes shortcut 51 for PSD Studio Pro"
+  },
+  "nodes.shortcut.052": {
+    "command": "nodes.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "Nodes shortcut 52 for PSD Studio Pro"
+  },
+  "nodes.shortcut.053": {
+    "command": "nodes.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "Nodes shortcut 53 for PSD Studio Pro"
+  },
+  "nodes.shortcut.054": {
+    "command": "nodes.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "Nodes shortcut 54 for PSD Studio Pro"
+  },
+  "nodes.shortcut.055": {
+    "command": "nodes.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "Nodes shortcut 55 for PSD Studio Pro"
+  },
+  "nodes.shortcut.056": {
+    "command": "nodes.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "Nodes shortcut 56 for PSD Studio Pro"
+  },
+  "nodes.shortcut.057": {
+    "command": "nodes.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "Nodes shortcut 57 for PSD Studio Pro"
+  },
+  "nodes.shortcut.058": {
+    "command": "nodes.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "Nodes shortcut 58 for PSD Studio Pro"
+  },
+  "nodes.shortcut.059": {
+    "command": "nodes.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "Nodes shortcut 59 for PSD Studio Pro"
+  },
+  "channels.shortcut.001": {
+    "command": "channels.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "Channels shortcut 1 for PSD Studio Pro"
+  },
+  "channels.shortcut.002": {
+    "command": "channels.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "Channels shortcut 2 for PSD Studio Pro"
+  },
+  "channels.shortcut.003": {
+    "command": "channels.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "Channels shortcut 3 for PSD Studio Pro"
+  },
+  "channels.shortcut.004": {
+    "command": "channels.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "Channels shortcut 4 for PSD Studio Pro"
+  },
+  "channels.shortcut.005": {
+    "command": "channels.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "Channels shortcut 5 for PSD Studio Pro"
+  },
+  "channels.shortcut.006": {
+    "command": "channels.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "Channels shortcut 6 for PSD Studio Pro"
+  },
+  "channels.shortcut.007": {
+    "command": "channels.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "Channels shortcut 7 for PSD Studio Pro"
+  },
+  "channels.shortcut.008": {
+    "command": "channels.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "Channels shortcut 8 for PSD Studio Pro"
+  },
+  "channels.shortcut.009": {
+    "command": "channels.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "Channels shortcut 9 for PSD Studio Pro"
+  },
+  "channels.shortcut.010": {
+    "command": "channels.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "Channels shortcut 10 for PSD Studio Pro"
+  },
+  "channels.shortcut.011": {
+    "command": "channels.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "Channels shortcut 11 for PSD Studio Pro"
+  },
+  "channels.shortcut.012": {
+    "command": "channels.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "Channels shortcut 12 for PSD Studio Pro"
+  },
+  "channels.shortcut.013": {
+    "command": "channels.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "Channels shortcut 13 for PSD Studio Pro"
+  },
+  "channels.shortcut.014": {
+    "command": "channels.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "Channels shortcut 14 for PSD Studio Pro"
+  },
+  "channels.shortcut.015": {
+    "command": "channels.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "Channels shortcut 15 for PSD Studio Pro"
+  },
+  "channels.shortcut.016": {
+    "command": "channels.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "Channels shortcut 16 for PSD Studio Pro"
+  },
+  "channels.shortcut.017": {
+    "command": "channels.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "Channels shortcut 17 for PSD Studio Pro"
+  },
+  "channels.shortcut.018": {
+    "command": "channels.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "Channels shortcut 18 for PSD Studio Pro"
+  },
+  "channels.shortcut.019": {
+    "command": "channels.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "Channels shortcut 19 for PSD Studio Pro"
+  },
+  "channels.shortcut.020": {
+    "command": "channels.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "Channels shortcut 20 for PSD Studio Pro"
+  },
+  "channels.shortcut.021": {
+    "command": "channels.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "Channels shortcut 21 for PSD Studio Pro"
+  },
+  "channels.shortcut.022": {
+    "command": "channels.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "Channels shortcut 22 for PSD Studio Pro"
+  },
+  "channels.shortcut.023": {
+    "command": "channels.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "Channels shortcut 23 for PSD Studio Pro"
+  },
+  "channels.shortcut.024": {
+    "command": "channels.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "Channels shortcut 24 for PSD Studio Pro"
+  },
+  "channels.shortcut.025": {
+    "command": "channels.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "Channels shortcut 25 for PSD Studio Pro"
+  },
+  "channels.shortcut.026": {
+    "command": "channels.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "Channels shortcut 26 for PSD Studio Pro"
+  },
+  "channels.shortcut.027": {
+    "command": "channels.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "Channels shortcut 27 for PSD Studio Pro"
+  },
+  "channels.shortcut.028": {
+    "command": "channels.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "Channels shortcut 28 for PSD Studio Pro"
+  },
+  "channels.shortcut.029": {
+    "command": "channels.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "Channels shortcut 29 for PSD Studio Pro"
+  },
+  "channels.shortcut.030": {
+    "command": "channels.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "Channels shortcut 30 for PSD Studio Pro"
+  },
+  "channels.shortcut.031": {
+    "command": "channels.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "Channels shortcut 31 for PSD Studio Pro"
+  },
+  "channels.shortcut.032": {
+    "command": "channels.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "Channels shortcut 32 for PSD Studio Pro"
+  },
+  "channels.shortcut.033": {
+    "command": "channels.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "Channels shortcut 33 for PSD Studio Pro"
+  },
+  "channels.shortcut.034": {
+    "command": "channels.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "Channels shortcut 34 for PSD Studio Pro"
+  },
+  "channels.shortcut.035": {
+    "command": "channels.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "Channels shortcut 35 for PSD Studio Pro"
+  },
+  "channels.shortcut.036": {
+    "command": "channels.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "Channels shortcut 36 for PSD Studio Pro"
+  },
+  "channels.shortcut.037": {
+    "command": "channels.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "Channels shortcut 37 for PSD Studio Pro"
+  },
+  "channels.shortcut.038": {
+    "command": "channels.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "Channels shortcut 38 for PSD Studio Pro"
+  },
+  "channels.shortcut.039": {
+    "command": "channels.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "Channels shortcut 39 for PSD Studio Pro"
+  },
+  "channels.shortcut.040": {
+    "command": "channels.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "Channels shortcut 40 for PSD Studio Pro"
+  },
+  "channels.shortcut.041": {
+    "command": "channels.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "Channels shortcut 41 for PSD Studio Pro"
+  },
+  "channels.shortcut.042": {
+    "command": "channels.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "Channels shortcut 42 for PSD Studio Pro"
+  },
+  "channels.shortcut.043": {
+    "command": "channels.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "Channels shortcut 43 for PSD Studio Pro"
+  },
+  "channels.shortcut.044": {
+    "command": "channels.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "Channels shortcut 44 for PSD Studio Pro"
+  },
+  "channels.shortcut.045": {
+    "command": "channels.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "Channels shortcut 45 for PSD Studio Pro"
+  },
+  "channels.shortcut.046": {
+    "command": "channels.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "Channels shortcut 46 for PSD Studio Pro"
+  },
+  "channels.shortcut.047": {
+    "command": "channels.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "Channels shortcut 47 for PSD Studio Pro"
+  },
+  "channels.shortcut.048": {
+    "command": "channels.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "Channels shortcut 48 for PSD Studio Pro"
+  },
+  "channels.shortcut.049": {
+    "command": "channels.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "Channels shortcut 49 for PSD Studio Pro"
+  },
+  "channels.shortcut.050": {
+    "command": "channels.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "Channels shortcut 50 for PSD Studio Pro"
+  },
+  "channels.shortcut.051": {
+    "command": "channels.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "Channels shortcut 51 for PSD Studio Pro"
+  },
+  "channels.shortcut.052": {
+    "command": "channels.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "Channels shortcut 52 for PSD Studio Pro"
+  },
+  "channels.shortcut.053": {
+    "command": "channels.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "Channels shortcut 53 for PSD Studio Pro"
+  },
+  "channels.shortcut.054": {
+    "command": "channels.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "Channels shortcut 54 for PSD Studio Pro"
+  },
+  "channels.shortcut.055": {
+    "command": "channels.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "Channels shortcut 55 for PSD Studio Pro"
+  },
+  "channels.shortcut.056": {
+    "command": "channels.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "Channels shortcut 56 for PSD Studio Pro"
+  },
+  "channels.shortcut.057": {
+    "command": "channels.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "Channels shortcut 57 for PSD Studio Pro"
+  },
+  "channels.shortcut.058": {
+    "command": "channels.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "Channels shortcut 58 for PSD Studio Pro"
+  },
+  "channels.shortcut.059": {
+    "command": "channels.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "Channels shortcut 59 for PSD Studio Pro"
+  },
+  "paths.shortcut.001": {
+    "command": "paths.command.1",
+    "defaultShortcut": "ctrl+alt+shift+1",
+    "macShortcut": "cmd+alt+shift+1",
+    "description": "Paths shortcut 1 for PSD Studio Pro"
+  },
+  "paths.shortcut.002": {
+    "command": "paths.command.2",
+    "defaultShortcut": "ctrl+alt+shift+2",
+    "macShortcut": "cmd+alt+shift+2",
+    "description": "Paths shortcut 2 for PSD Studio Pro"
+  },
+  "paths.shortcut.003": {
+    "command": "paths.command.3",
+    "defaultShortcut": "ctrl+alt+shift+3",
+    "macShortcut": "cmd+alt+shift+3",
+    "description": "Paths shortcut 3 for PSD Studio Pro"
+  },
+  "paths.shortcut.004": {
+    "command": "paths.command.4",
+    "defaultShortcut": "ctrl+alt+shift+4",
+    "macShortcut": "cmd+alt+shift+4",
+    "description": "Paths shortcut 4 for PSD Studio Pro"
+  },
+  "paths.shortcut.005": {
+    "command": "paths.command.5",
+    "defaultShortcut": "ctrl+alt+shift+5",
+    "macShortcut": "cmd+alt+shift+5",
+    "description": "Paths shortcut 5 for PSD Studio Pro"
+  },
+  "paths.shortcut.006": {
+    "command": "paths.command.6",
+    "defaultShortcut": "ctrl+alt+shift+6",
+    "macShortcut": "cmd+alt+shift+6",
+    "description": "Paths shortcut 6 for PSD Studio Pro"
+  },
+  "paths.shortcut.007": {
+    "command": "paths.command.7",
+    "defaultShortcut": "ctrl+alt+shift+7",
+    "macShortcut": "cmd+alt+shift+7",
+    "description": "Paths shortcut 7 for PSD Studio Pro"
+  },
+  "paths.shortcut.008": {
+    "command": "paths.command.8",
+    "defaultShortcut": "ctrl+alt+shift+8",
+    "macShortcut": "cmd+alt+shift+8",
+    "description": "Paths shortcut 8 for PSD Studio Pro"
+  },
+  "paths.shortcut.009": {
+    "command": "paths.command.9",
+    "defaultShortcut": "ctrl+alt+shift+9",
+    "macShortcut": "cmd+alt+shift+9",
+    "description": "Paths shortcut 9 for PSD Studio Pro"
+  },
+  "paths.shortcut.010": {
+    "command": "paths.command.10",
+    "defaultShortcut": "ctrl+alt+shift+10",
+    "macShortcut": "cmd+alt+shift+10",
+    "description": "Paths shortcut 10 for PSD Studio Pro"
+  },
+  "paths.shortcut.011": {
+    "command": "paths.command.11",
+    "defaultShortcut": "ctrl+alt+shift+11",
+    "macShortcut": "cmd+alt+shift+11",
+    "description": "Paths shortcut 11 for PSD Studio Pro"
+  },
+  "paths.shortcut.012": {
+    "command": "paths.command.12",
+    "defaultShortcut": "ctrl+alt+shift+12",
+    "macShortcut": "cmd+alt+shift+12",
+    "description": "Paths shortcut 12 for PSD Studio Pro"
+  },
+  "paths.shortcut.013": {
+    "command": "paths.command.13",
+    "defaultShortcut": "ctrl+alt+shift+13",
+    "macShortcut": "cmd+alt+shift+13",
+    "description": "Paths shortcut 13 for PSD Studio Pro"
+  },
+  "paths.shortcut.014": {
+    "command": "paths.command.14",
+    "defaultShortcut": "ctrl+alt+shift+14",
+    "macShortcut": "cmd+alt+shift+14",
+    "description": "Paths shortcut 14 for PSD Studio Pro"
+  },
+  "paths.shortcut.015": {
+    "command": "paths.command.15",
+    "defaultShortcut": "ctrl+alt+shift+15",
+    "macShortcut": "cmd+alt+shift+15",
+    "description": "Paths shortcut 15 for PSD Studio Pro"
+  },
+  "paths.shortcut.016": {
+    "command": "paths.command.16",
+    "defaultShortcut": "ctrl+alt+shift+16",
+    "macShortcut": "cmd+alt+shift+16",
+    "description": "Paths shortcut 16 for PSD Studio Pro"
+  },
+  "paths.shortcut.017": {
+    "command": "paths.command.17",
+    "defaultShortcut": "ctrl+alt+shift+17",
+    "macShortcut": "cmd+alt+shift+17",
+    "description": "Paths shortcut 17 for PSD Studio Pro"
+  },
+  "paths.shortcut.018": {
+    "command": "paths.command.18",
+    "defaultShortcut": "ctrl+alt+shift+18",
+    "macShortcut": "cmd+alt+shift+18",
+    "description": "Paths shortcut 18 for PSD Studio Pro"
+  },
+  "paths.shortcut.019": {
+    "command": "paths.command.19",
+    "defaultShortcut": "ctrl+alt+shift+19",
+    "macShortcut": "cmd+alt+shift+19",
+    "description": "Paths shortcut 19 for PSD Studio Pro"
+  },
+  "paths.shortcut.020": {
+    "command": "paths.command.20",
+    "defaultShortcut": "ctrl+alt+shift+20",
+    "macShortcut": "cmd+alt+shift+20",
+    "description": "Paths shortcut 20 for PSD Studio Pro"
+  },
+  "paths.shortcut.021": {
+    "command": "paths.command.21",
+    "defaultShortcut": "ctrl+alt+shift+21",
+    "macShortcut": "cmd+alt+shift+21",
+    "description": "Paths shortcut 21 for PSD Studio Pro"
+  },
+  "paths.shortcut.022": {
+    "command": "paths.command.22",
+    "defaultShortcut": "ctrl+alt+shift+22",
+    "macShortcut": "cmd+alt+shift+22",
+    "description": "Paths shortcut 22 for PSD Studio Pro"
+  },
+  "paths.shortcut.023": {
+    "command": "paths.command.23",
+    "defaultShortcut": "ctrl+alt+shift+23",
+    "macShortcut": "cmd+alt+shift+23",
+    "description": "Paths shortcut 23 for PSD Studio Pro"
+  },
+  "paths.shortcut.024": {
+    "command": "paths.command.24",
+    "defaultShortcut": "ctrl+alt+shift+24",
+    "macShortcut": "cmd+alt+shift+24",
+    "description": "Paths shortcut 24 for PSD Studio Pro"
+  },
+  "paths.shortcut.025": {
+    "command": "paths.command.25",
+    "defaultShortcut": "ctrl+alt+shift+25",
+    "macShortcut": "cmd+alt+shift+25",
+    "description": "Paths shortcut 25 for PSD Studio Pro"
+  },
+  "paths.shortcut.026": {
+    "command": "paths.command.26",
+    "defaultShortcut": "ctrl+alt+shift+26",
+    "macShortcut": "cmd+alt+shift+26",
+    "description": "Paths shortcut 26 for PSD Studio Pro"
+  },
+  "paths.shortcut.027": {
+    "command": "paths.command.27",
+    "defaultShortcut": "ctrl+alt+shift+27",
+    "macShortcut": "cmd+alt+shift+27",
+    "description": "Paths shortcut 27 for PSD Studio Pro"
+  },
+  "paths.shortcut.028": {
+    "command": "paths.command.28",
+    "defaultShortcut": "ctrl+alt+shift+28",
+    "macShortcut": "cmd+alt+shift+28",
+    "description": "Paths shortcut 28 for PSD Studio Pro"
+  },
+  "paths.shortcut.029": {
+    "command": "paths.command.29",
+    "defaultShortcut": "ctrl+alt+shift+29",
+    "macShortcut": "cmd+alt+shift+29",
+    "description": "Paths shortcut 29 for PSD Studio Pro"
+  },
+  "paths.shortcut.030": {
+    "command": "paths.command.30",
+    "defaultShortcut": "ctrl+alt+shift+30",
+    "macShortcut": "cmd+alt+shift+30",
+    "description": "Paths shortcut 30 for PSD Studio Pro"
+  },
+  "paths.shortcut.031": {
+    "command": "paths.command.31",
+    "defaultShortcut": "ctrl+alt+shift+31",
+    "macShortcut": "cmd+alt+shift+31",
+    "description": "Paths shortcut 31 for PSD Studio Pro"
+  },
+  "paths.shortcut.032": {
+    "command": "paths.command.32",
+    "defaultShortcut": "ctrl+alt+shift+32",
+    "macShortcut": "cmd+alt+shift+32",
+    "description": "Paths shortcut 32 for PSD Studio Pro"
+  },
+  "paths.shortcut.033": {
+    "command": "paths.command.33",
+    "defaultShortcut": "ctrl+alt+shift+33",
+    "macShortcut": "cmd+alt+shift+33",
+    "description": "Paths shortcut 33 for PSD Studio Pro"
+  },
+  "paths.shortcut.034": {
+    "command": "paths.command.34",
+    "defaultShortcut": "ctrl+alt+shift+34",
+    "macShortcut": "cmd+alt+shift+34",
+    "description": "Paths shortcut 34 for PSD Studio Pro"
+  },
+  "paths.shortcut.035": {
+    "command": "paths.command.35",
+    "defaultShortcut": "ctrl+alt+shift+35",
+    "macShortcut": "cmd+alt+shift+35",
+    "description": "Paths shortcut 35 for PSD Studio Pro"
+  },
+  "paths.shortcut.036": {
+    "command": "paths.command.36",
+    "defaultShortcut": "ctrl+alt+shift+36",
+    "macShortcut": "cmd+alt+shift+36",
+    "description": "Paths shortcut 36 for PSD Studio Pro"
+  },
+  "paths.shortcut.037": {
+    "command": "paths.command.37",
+    "defaultShortcut": "ctrl+alt+shift+37",
+    "macShortcut": "cmd+alt+shift+37",
+    "description": "Paths shortcut 37 for PSD Studio Pro"
+  },
+  "paths.shortcut.038": {
+    "command": "paths.command.38",
+    "defaultShortcut": "ctrl+alt+shift+38",
+    "macShortcut": "cmd+alt+shift+38",
+    "description": "Paths shortcut 38 for PSD Studio Pro"
+  },
+  "paths.shortcut.039": {
+    "command": "paths.command.39",
+    "defaultShortcut": "ctrl+alt+shift+39",
+    "macShortcut": "cmd+alt+shift+39",
+    "description": "Paths shortcut 39 for PSD Studio Pro"
+  },
+  "paths.shortcut.040": {
+    "command": "paths.command.40",
+    "defaultShortcut": "ctrl+alt+shift+40",
+    "macShortcut": "cmd+alt+shift+40",
+    "description": "Paths shortcut 40 for PSD Studio Pro"
+  },
+  "paths.shortcut.041": {
+    "command": "paths.command.41",
+    "defaultShortcut": "ctrl+alt+shift+41",
+    "macShortcut": "cmd+alt+shift+41",
+    "description": "Paths shortcut 41 for PSD Studio Pro"
+  },
+  "paths.shortcut.042": {
+    "command": "paths.command.42",
+    "defaultShortcut": "ctrl+alt+shift+42",
+    "macShortcut": "cmd+alt+shift+42",
+    "description": "Paths shortcut 42 for PSD Studio Pro"
+  },
+  "paths.shortcut.043": {
+    "command": "paths.command.43",
+    "defaultShortcut": "ctrl+alt+shift+43",
+    "macShortcut": "cmd+alt+shift+43",
+    "description": "Paths shortcut 43 for PSD Studio Pro"
+  },
+  "paths.shortcut.044": {
+    "command": "paths.command.44",
+    "defaultShortcut": "ctrl+alt+shift+44",
+    "macShortcut": "cmd+alt+shift+44",
+    "description": "Paths shortcut 44 for PSD Studio Pro"
+  },
+  "paths.shortcut.045": {
+    "command": "paths.command.45",
+    "defaultShortcut": "ctrl+alt+shift+45",
+    "macShortcut": "cmd+alt+shift+45",
+    "description": "Paths shortcut 45 for PSD Studio Pro"
+  },
+  "paths.shortcut.046": {
+    "command": "paths.command.46",
+    "defaultShortcut": "ctrl+alt+shift+46",
+    "macShortcut": "cmd+alt+shift+46",
+    "description": "Paths shortcut 46 for PSD Studio Pro"
+  },
+  "paths.shortcut.047": {
+    "command": "paths.command.47",
+    "defaultShortcut": "ctrl+alt+shift+47",
+    "macShortcut": "cmd+alt+shift+47",
+    "description": "Paths shortcut 47 for PSD Studio Pro"
+  },
+  "paths.shortcut.048": {
+    "command": "paths.command.48",
+    "defaultShortcut": "ctrl+alt+shift+48",
+    "macShortcut": "cmd+alt+shift+48",
+    "description": "Paths shortcut 48 for PSD Studio Pro"
+  },
+  "paths.shortcut.049": {
+    "command": "paths.command.49",
+    "defaultShortcut": "ctrl+alt+shift+49",
+    "macShortcut": "cmd+alt+shift+49",
+    "description": "Paths shortcut 49 for PSD Studio Pro"
+  },
+  "paths.shortcut.050": {
+    "command": "paths.command.50",
+    "defaultShortcut": "ctrl+alt+shift+50",
+    "macShortcut": "cmd+alt+shift+50",
+    "description": "Paths shortcut 50 for PSD Studio Pro"
+  },
+  "paths.shortcut.051": {
+    "command": "paths.command.51",
+    "defaultShortcut": "ctrl+alt+shift+51",
+    "macShortcut": "cmd+alt+shift+51",
+    "description": "Paths shortcut 51 for PSD Studio Pro"
+  },
+  "paths.shortcut.052": {
+    "command": "paths.command.52",
+    "defaultShortcut": "ctrl+alt+shift+52",
+    "macShortcut": "cmd+alt+shift+52",
+    "description": "Paths shortcut 52 for PSD Studio Pro"
+  },
+  "paths.shortcut.053": {
+    "command": "paths.command.53",
+    "defaultShortcut": "ctrl+alt+shift+53",
+    "macShortcut": "cmd+alt+shift+53",
+    "description": "Paths shortcut 53 for PSD Studio Pro"
+  },
+  "paths.shortcut.054": {
+    "command": "paths.command.54",
+    "defaultShortcut": "ctrl+alt+shift+54",
+    "macShortcut": "cmd+alt+shift+54",
+    "description": "Paths shortcut 54 for PSD Studio Pro"
+  },
+  "paths.shortcut.055": {
+    "command": "paths.command.55",
+    "defaultShortcut": "ctrl+alt+shift+55",
+    "macShortcut": "cmd+alt+shift+55",
+    "description": "Paths shortcut 55 for PSD Studio Pro"
+  },
+  "paths.shortcut.056": {
+    "command": "paths.command.56",
+    "defaultShortcut": "ctrl+alt+shift+56",
+    "macShortcut": "cmd+alt+shift+56",
+    "description": "Paths shortcut 56 for PSD Studio Pro"
+  },
+  "paths.shortcut.057": {
+    "command": "paths.command.57",
+    "defaultShortcut": "ctrl+alt+shift+57",
+    "macShortcut": "cmd+alt+shift+57",
+    "description": "Paths shortcut 57 for PSD Studio Pro"
+  },
+  "paths.shortcut.058": {
+    "command": "paths.command.58",
+    "defaultShortcut": "ctrl+alt+shift+58",
+    "macShortcut": "cmd+alt+shift+58",
+    "description": "Paths shortcut 58 for PSD Studio Pro"
+  },
+  "paths.shortcut.059": {
+    "command": "paths.command.59",
+    "defaultShortcut": "ctrl+alt+shift+59",
+    "macShortcut": "cmd+alt+shift+59",
+    "description": "Paths shortcut 59 for PSD Studio Pro"
+  }
+}

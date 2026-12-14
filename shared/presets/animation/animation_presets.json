@@ -1,0 +1,5315 @@
+{
+  "easingCurves": [
+    {
+      "id": "curve_001",
+      "name": "Easing Curve 1",
+      "type": "easeOut",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_002",
+      "name": "Easing Curve 2",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_003",
+      "name": "Easing Curve 3",
+      "type": "bounce",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_004",
+      "name": "Easing Curve 4",
+      "type": "elastic",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_005",
+      "name": "Easing Curve 5",
+      "type": "back",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_006",
+      "name": "Easing Curve 6",
+      "type": "custom",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_007",
+      "name": "Easing Curve 7",
+      "type": "easeIn",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_008",
+      "name": "Easing Curve 8",
+      "type": "easeOut",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_009",
+      "name": "Easing Curve 9",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_010",
+      "name": "Easing Curve 10",
+      "type": "bounce",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_011",
+      "name": "Easing Curve 11",
+      "type": "elastic",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_012",
+      "name": "Easing Curve 12",
+      "type": "back",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_013",
+      "name": "Easing Curve 13",
+      "type": "custom",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_014",
+      "name": "Easing Curve 14",
+      "type": "easeIn",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_015",
+      "name": "Easing Curve 15",
+      "type": "easeOut",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_016",
+      "name": "Easing Curve 16",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_017",
+      "name": "Easing Curve 17",
+      "type": "bounce",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_018",
+      "name": "Easing Curve 18",
+      "type": "elastic",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_019",
+      "name": "Easing Curve 19",
+      "type": "back",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_020",
+      "name": "Easing Curve 20",
+      "type": "custom",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_021",
+      "name": "Easing Curve 21",
+      "type": "easeIn",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_022",
+      "name": "Easing Curve 22",
+      "type": "easeOut",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_023",
+      "name": "Easing Curve 23",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_024",
+      "name": "Easing Curve 24",
+      "type": "bounce",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_025",
+      "name": "Easing Curve 25",
+      "type": "elastic",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_026",
+      "name": "Easing Curve 26",
+      "type": "back",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_027",
+      "name": "Easing Curve 27",
+      "type": "custom",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_028",
+      "name": "Easing Curve 28",
+      "type": "easeIn",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_029",
+      "name": "Easing Curve 29",
+      "type": "easeOut",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_030",
+      "name": "Easing Curve 30",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_031",
+      "name": "Easing Curve 31",
+      "type": "bounce",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_032",
+      "name": "Easing Curve 32",
+      "type": "elastic",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_033",
+      "name": "Easing Curve 33",
+      "type": "back",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_034",
+      "name": "Easing Curve 34",
+      "type": "custom",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_035",
+      "name": "Easing Curve 35",
+      "type": "easeIn",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_036",
+      "name": "Easing Curve 36",
+      "type": "easeOut",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_037",
+      "name": "Easing Curve 37",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_038",
+      "name": "Easing Curve 38",
+      "type": "bounce",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_039",
+      "name": "Easing Curve 39",
+      "type": "elastic",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_040",
+      "name": "Easing Curve 40",
+      "type": "back",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_041",
+      "name": "Easing Curve 41",
+      "type": "custom",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_042",
+      "name": "Easing Curve 42",
+      "type": "easeIn",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_043",
+      "name": "Easing Curve 43",
+      "type": "easeOut",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_044",
+      "name": "Easing Curve 44",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_045",
+      "name": "Easing Curve 45",
+      "type": "bounce",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_046",
+      "name": "Easing Curve 46",
+      "type": "elastic",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_047",
+      "name": "Easing Curve 47",
+      "type": "back",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_048",
+      "name": "Easing Curve 48",
+      "type": "custom",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_049",
+      "name": "Easing Curve 49",
+      "type": "easeIn",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_050",
+      "name": "Easing Curve 50",
+      "type": "easeOut",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_051",
+      "name": "Easing Curve 51",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_052",
+      "name": "Easing Curve 52",
+      "type": "bounce",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_053",
+      "name": "Easing Curve 53",
+      "type": "elastic",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_054",
+      "name": "Easing Curve 54",
+      "type": "back",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_055",
+      "name": "Easing Curve 55",
+      "type": "custom",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_056",
+      "name": "Easing Curve 56",
+      "type": "easeIn",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_057",
+      "name": "Easing Curve 57",
+      "type": "easeOut",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_058",
+      "name": "Easing Curve 58",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_059",
+      "name": "Easing Curve 59",
+      "type": "bounce",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_060",
+      "name": "Easing Curve 60",
+      "type": "elastic",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_061",
+      "name": "Easing Curve 61",
+      "type": "back",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_062",
+      "name": "Easing Curve 62",
+      "type": "custom",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_063",
+      "name": "Easing Curve 63",
+      "type": "easeIn",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_064",
+      "name": "Easing Curve 64",
+      "type": "easeOut",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_065",
+      "name": "Easing Curve 65",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_066",
+      "name": "Easing Curve 66",
+      "type": "bounce",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_067",
+      "name": "Easing Curve 67",
+      "type": "elastic",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_068",
+      "name": "Easing Curve 68",
+      "type": "back",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_069",
+      "name": "Easing Curve 69",
+      "type": "custom",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_070",
+      "name": "Easing Curve 70",
+      "type": "easeIn",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_071",
+      "name": "Easing Curve 71",
+      "type": "easeOut",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_072",
+      "name": "Easing Curve 72",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_073",
+      "name": "Easing Curve 73",
+      "type": "bounce",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_074",
+      "name": "Easing Curve 74",
+      "type": "elastic",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_075",
+      "name": "Easing Curve 75",
+      "type": "back",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_076",
+      "name": "Easing Curve 76",
+      "type": "custom",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_077",
+      "name": "Easing Curve 77",
+      "type": "easeIn",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_078",
+      "name": "Easing Curve 78",
+      "type": "easeOut",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_079",
+      "name": "Easing Curve 79",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_080",
+      "name": "Easing Curve 80",
+      "type": "bounce",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_081",
+      "name": "Easing Curve 81",
+      "type": "elastic",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_082",
+      "name": "Easing Curve 82",
+      "type": "back",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_083",
+      "name": "Easing Curve 83",
+      "type": "custom",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_084",
+      "name": "Easing Curve 84",
+      "type": "easeIn",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_085",
+      "name": "Easing Curve 85",
+      "type": "easeOut",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_086",
+      "name": "Easing Curve 86",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_087",
+      "name": "Easing Curve 87",
+      "type": "bounce",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_088",
+      "name": "Easing Curve 88",
+      "type": "elastic",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_089",
+      "name": "Easing Curve 89",
+      "type": "back",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_090",
+      "name": "Easing Curve 90",
+      "type": "custom",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_091",
+      "name": "Easing Curve 91",
+      "type": "easeIn",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_092",
+      "name": "Easing Curve 92",
+      "type": "easeOut",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_093",
+      "name": "Easing Curve 93",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_094",
+      "name": "Easing Curve 94",
+      "type": "bounce",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_095",
+      "name": "Easing Curve 95",
+      "type": "elastic",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_096",
+      "name": "Easing Curve 96",
+      "type": "back",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_097",
+      "name": "Easing Curve 97",
+      "type": "custom",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_098",
+      "name": "Easing Curve 98",
+      "type": "easeIn",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_099",
+      "name": "Easing Curve 99",
+      "type": "easeOut",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_100",
+      "name": "Easing Curve 100",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_101",
+      "name": "Easing Curve 101",
+      "type": "bounce",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_102",
+      "name": "Easing Curve 102",
+      "type": "elastic",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_103",
+      "name": "Easing Curve 103",
+      "type": "back",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_104",
+      "name": "Easing Curve 104",
+      "type": "custom",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_105",
+      "name": "Easing Curve 105",
+      "type": "easeIn",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_106",
+      "name": "Easing Curve 106",
+      "type": "easeOut",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_107",
+      "name": "Easing Curve 107",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_108",
+      "name": "Easing Curve 108",
+      "type": "bounce",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_109",
+      "name": "Easing Curve 109",
+      "type": "elastic",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_110",
+      "name": "Easing Curve 110",
+      "type": "back",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_111",
+      "name": "Easing Curve 111",
+      "type": "custom",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_112",
+      "name": "Easing Curve 112",
+      "type": "easeIn",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_113",
+      "name": "Easing Curve 113",
+      "type": "easeOut",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_114",
+      "name": "Easing Curve 114",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_115",
+      "name": "Easing Curve 115",
+      "type": "bounce",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_116",
+      "name": "Easing Curve 116",
+      "type": "elastic",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_117",
+      "name": "Easing Curve 117",
+      "type": "back",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_118",
+      "name": "Easing Curve 118",
+      "type": "custom",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_119",
+      "name": "Easing Curve 119",
+      "type": "easeIn",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_120",
+      "name": "Easing Curve 120",
+      "type": "easeOut",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_121",
+      "name": "Easing Curve 121",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_122",
+      "name": "Easing Curve 122",
+      "type": "bounce",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_123",
+      "name": "Easing Curve 123",
+      "type": "elastic",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_124",
+      "name": "Easing Curve 124",
+      "type": "back",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_125",
+      "name": "Easing Curve 125",
+      "type": "custom",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_126",
+      "name": "Easing Curve 126",
+      "type": "easeIn",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_127",
+      "name": "Easing Curve 127",
+      "type": "easeOut",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_128",
+      "name": "Easing Curve 128",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_129",
+      "name": "Easing Curve 129",
+      "type": "bounce",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_130",
+      "name": "Easing Curve 130",
+      "type": "elastic",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_131",
+      "name": "Easing Curve 131",
+      "type": "back",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_132",
+      "name": "Easing Curve 132",
+      "type": "custom",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_133",
+      "name": "Easing Curve 133",
+      "type": "easeIn",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_134",
+      "name": "Easing Curve 134",
+      "type": "easeOut",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_135",
+      "name": "Easing Curve 135",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_136",
+      "name": "Easing Curve 136",
+      "type": "bounce",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_137",
+      "name": "Easing Curve 137",
+      "type": "elastic",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_138",
+      "name": "Easing Curve 138",
+      "type": "back",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_139",
+      "name": "Easing Curve 139",
+      "type": "custom",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_140",
+      "name": "Easing Curve 140",
+      "type": "easeIn",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_141",
+      "name": "Easing Curve 141",
+      "type": "easeOut",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_142",
+      "name": "Easing Curve 142",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_143",
+      "name": "Easing Curve 143",
+      "type": "bounce",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_144",
+      "name": "Easing Curve 144",
+      "type": "elastic",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_145",
+      "name": "Easing Curve 145",
+      "type": "back",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_146",
+      "name": "Easing Curve 146",
+      "type": "custom",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_147",
+      "name": "Easing Curve 147",
+      "type": "easeIn",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_148",
+      "name": "Easing Curve 148",
+      "type": "easeOut",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_149",
+      "name": "Easing Curve 149",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_150",
+      "name": "Easing Curve 150",
+      "type": "bounce",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_151",
+      "name": "Easing Curve 151",
+      "type": "elastic",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_152",
+      "name": "Easing Curve 152",
+      "type": "back",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_153",
+      "name": "Easing Curve 153",
+      "type": "custom",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_154",
+      "name": "Easing Curve 154",
+      "type": "easeIn",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_155",
+      "name": "Easing Curve 155",
+      "type": "easeOut",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_156",
+      "name": "Easing Curve 156",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_157",
+      "name": "Easing Curve 157",
+      "type": "bounce",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_158",
+      "name": "Easing Curve 158",
+      "type": "elastic",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_159",
+      "name": "Easing Curve 159",
+      "type": "back",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_160",
+      "name": "Easing Curve 160",
+      "type": "custom",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_161",
+      "name": "Easing Curve 161",
+      "type": "easeIn",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_162",
+      "name": "Easing Curve 162",
+      "type": "easeOut",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_163",
+      "name": "Easing Curve 163",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_164",
+      "name": "Easing Curve 164",
+      "type": "bounce",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_165",
+      "name": "Easing Curve 165",
+      "type": "elastic",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_166",
+      "name": "Easing Curve 166",
+      "type": "back",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_167",
+      "name": "Easing Curve 167",
+      "type": "custom",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_168",
+      "name": "Easing Curve 168",
+      "type": "easeIn",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_169",
+      "name": "Easing Curve 169",
+      "type": "easeOut",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_170",
+      "name": "Easing Curve 170",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_171",
+      "name": "Easing Curve 171",
+      "type": "bounce",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_172",
+      "name": "Easing Curve 172",
+      "type": "elastic",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_173",
+      "name": "Easing Curve 173",
+      "type": "back",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_174",
+      "name": "Easing Curve 174",
+      "type": "custom",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_175",
+      "name": "Easing Curve 175",
+      "type": "easeIn",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_176",
+      "name": "Easing Curve 176",
+      "type": "easeOut",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_177",
+      "name": "Easing Curve 177",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_178",
+      "name": "Easing Curve 178",
+      "type": "bounce",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_179",
+      "name": "Easing Curve 179",
+      "type": "elastic",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_180",
+      "name": "Easing Curve 180",
+      "type": "back",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_181",
+      "name": "Easing Curve 181",
+      "type": "custom",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_182",
+      "name": "Easing Curve 182",
+      "type": "easeIn",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_183",
+      "name": "Easing Curve 183",
+      "type": "easeOut",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_184",
+      "name": "Easing Curve 184",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_185",
+      "name": "Easing Curve 185",
+      "type": "bounce",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_186",
+      "name": "Easing Curve 186",
+      "type": "elastic",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_187",
+      "name": "Easing Curve 187",
+      "type": "back",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_188",
+      "name": "Easing Curve 188",
+      "type": "custom",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_189",
+      "name": "Easing Curve 189",
+      "type": "easeIn",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_190",
+      "name": "Easing Curve 190",
+      "type": "easeOut",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_191",
+      "name": "Easing Curve 191",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.1,
+        0.3,
+        0.7,
+        0.3
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_192",
+      "name": "Easing Curve 192",
+      "type": "bounce",
+      "controlPoints": [
+        0.2,
+        0.6,
+        0.4,
+        0.6
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_193",
+      "name": "Easing Curve 193",
+      "type": "elastic",
+      "controlPoints": [
+        0.3,
+        0.9,
+        0.1,
+        0.9
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_194",
+      "name": "Easing Curve 194",
+      "type": "back",
+      "controlPoints": [
+        0.4,
+        0.2,
+        0.8,
+        0.2
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_195",
+      "name": "Easing Curve 195",
+      "type": "custom",
+      "controlPoints": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_196",
+      "name": "Easing Curve 196",
+      "type": "easeIn",
+      "controlPoints": [
+        0.6,
+        0.8,
+        0.2,
+        0.8
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_197",
+      "name": "Easing Curve 197",
+      "type": "easeOut",
+      "controlPoints": [
+        0.7,
+        0.1,
+        0.9,
+        0.1
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_198",
+      "name": "Easing Curve 198",
+      "type": "easeInOut",
+      "controlPoints": [
+        0.8,
+        0.4,
+        0.6,
+        0.4
+      ],
+      "dimension": "2d"
+    },
+    {
+      "id": "curve_199",
+      "name": "Easing Curve 199",
+      "type": "bounce",
+      "controlPoints": [
+        0.9,
+        0.7,
+        0.3,
+        0.7
+      ],
+      "dimension": "3d"
+    },
+    {
+      "id": "curve_200",
+      "name": "Easing Curve 200",
+      "type": "elastic",
+      "controlPoints": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimension": "2d"
+    }
+  ],
+  "rigTemplates": [
+    {
+      "id": "rig_001",
+      "name": "Rig Template 1",
+      "category": "quadruped",
+      "boneCount": 13,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_002",
+      "name": "Rig Template 2",
+      "category": "prop",
+      "boneCount": 16,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_003",
+      "name": "Rig Template 3",
+      "category": "face",
+      "boneCount": 19,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_004",
+      "name": "Rig Template 4",
+      "category": "vehicle",
+      "boneCount": 22,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_005",
+      "name": "Rig Template 5",
+      "category": "camera",
+      "boneCount": 25,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_006",
+      "name": "Rig Template 6",
+      "category": "biped",
+      "boneCount": 28,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_007",
+      "name": "Rig Template 7",
+      "category": "quadruped",
+      "boneCount": 31,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_008",
+      "name": "Rig Template 8",
+      "category": "prop",
+      "boneCount": 34,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_009",
+      "name": "Rig Template 9",
+      "category": "face",
+      "boneCount": 37,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_010",
+      "name": "Rig Template 10",
+      "category": "vehicle",
+      "boneCount": 40,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_011",
+      "name": "Rig Template 11",
+      "category": "camera",
+      "boneCount": 43,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_012",
+      "name": "Rig Template 12",
+      "category": "biped",
+      "boneCount": 46,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_013",
+      "name": "Rig Template 13",
+      "category": "quadruped",
+      "boneCount": 49,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_014",
+      "name": "Rig Template 14",
+      "category": "prop",
+      "boneCount": 52,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_015",
+      "name": "Rig Template 15",
+      "category": "face",
+      "boneCount": 55,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_016",
+      "name": "Rig Template 16",
+      "category": "vehicle",
+      "boneCount": 58,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_017",
+      "name": "Rig Template 17",
+      "category": "camera",
+      "boneCount": 61,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_018",
+      "name": "Rig Template 18",
+      "category": "biped",
+      "boneCount": 64,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_019",
+      "name": "Rig Template 19",
+      "category": "quadruped",
+      "boneCount": 67,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_020",
+      "name": "Rig Template 20",
+      "category": "prop",
+      "boneCount": 70,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_021",
+      "name": "Rig Template 21",
+      "category": "face",
+      "boneCount": 73,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_022",
+      "name": "Rig Template 22",
+      "category": "vehicle",
+      "boneCount": 76,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_023",
+      "name": "Rig Template 23",
+      "category": "camera",
+      "boneCount": 79,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_024",
+      "name": "Rig Template 24",
+      "category": "biped",
+      "boneCount": 82,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_025",
+      "name": "Rig Template 25",
+      "category": "quadruped",
+      "boneCount": 85,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_026",
+      "name": "Rig Template 26",
+      "category": "prop",
+      "boneCount": 88,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_027",
+      "name": "Rig Template 27",
+      "category": "face",
+      "boneCount": 91,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_028",
+      "name": "Rig Template 28",
+      "category": "vehicle",
+      "boneCount": 94,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_029",
+      "name": "Rig Template 29",
+      "category": "camera",
+      "boneCount": 97,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_030",
+      "name": "Rig Template 30",
+      "category": "biped",
+      "boneCount": 10,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_031",
+      "name": "Rig Template 31",
+      "category": "quadruped",
+      "boneCount": 13,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_032",
+      "name": "Rig Template 32",
+      "category": "prop",
+      "boneCount": 16,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_033",
+      "name": "Rig Template 33",
+      "category": "face",
+      "boneCount": 19,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_034",
+      "name": "Rig Template 34",
+      "category": "vehicle",
+      "boneCount": 22,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_035",
+      "name": "Rig Template 35",
+      "category": "camera",
+      "boneCount": 25,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_036",
+      "name": "Rig Template 36",
+      "category": "biped",
+      "boneCount": 28,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_037",
+      "name": "Rig Template 37",
+      "category": "quadruped",
+      "boneCount": 31,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_038",
+      "name": "Rig Template 38",
+      "category": "prop",
+      "boneCount": 34,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_039",
+      "name": "Rig Template 39",
+      "category": "face",
+      "boneCount": 37,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_040",
+      "name": "Rig Template 40",
+      "category": "vehicle",
+      "boneCount": 40,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_041",
+      "name": "Rig Template 41",
+      "category": "camera",
+      "boneCount": 43,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_042",
+      "name": "Rig Template 42",
+      "category": "biped",
+      "boneCount": 46,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_043",
+      "name": "Rig Template 43",
+      "category": "quadruped",
+      "boneCount": 49,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_044",
+      "name": "Rig Template 44",
+      "category": "prop",
+      "boneCount": 52,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_045",
+      "name": "Rig Template 45",
+      "category": "face",
+      "boneCount": 55,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_046",
+      "name": "Rig Template 46",
+      "category": "vehicle",
+      "boneCount": 58,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_047",
+      "name": "Rig Template 47",
+      "category": "camera",
+      "boneCount": 61,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_048",
+      "name": "Rig Template 48",
+      "category": "biped",
+      "boneCount": 64,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_049",
+      "name": "Rig Template 49",
+      "category": "quadruped",
+      "boneCount": 67,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_050",
+      "name": "Rig Template 50",
+      "category": "prop",
+      "boneCount": 70,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_051",
+      "name": "Rig Template 51",
+      "category": "face",
+      "boneCount": 73,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_052",
+      "name": "Rig Template 52",
+      "category": "vehicle",
+      "boneCount": 76,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_053",
+      "name": "Rig Template 53",
+      "category": "camera",
+      "boneCount": 79,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_054",
+      "name": "Rig Template 54",
+      "category": "biped",
+      "boneCount": 82,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_055",
+      "name": "Rig Template 55",
+      "category": "quadruped",
+      "boneCount": 85,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_056",
+      "name": "Rig Template 56",
+      "category": "prop",
+      "boneCount": 88,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_057",
+      "name": "Rig Template 57",
+      "category": "face",
+      "boneCount": 91,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_058",
+      "name": "Rig Template 58",
+      "category": "vehicle",
+      "boneCount": 94,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_059",
+      "name": "Rig Template 59",
+      "category": "camera",
+      "boneCount": 97,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_060",
+      "name": "Rig Template 60",
+      "category": "biped",
+      "boneCount": 10,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_061",
+      "name": "Rig Template 61",
+      "category": "quadruped",
+      "boneCount": 13,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_062",
+      "name": "Rig Template 62",
+      "category": "prop",
+      "boneCount": 16,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_063",
+      "name": "Rig Template 63",
+      "category": "face",
+      "boneCount": 19,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_064",
+      "name": "Rig Template 64",
+      "category": "vehicle",
+      "boneCount": 22,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_065",
+      "name": "Rig Template 65",
+      "category": "camera",
+      "boneCount": 25,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_066",
+      "name": "Rig Template 66",
+      "category": "biped",
+      "boneCount": 28,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_067",
+      "name": "Rig Template 67",
+      "category": "quadruped",
+      "boneCount": 31,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_068",
+      "name": "Rig Template 68",
+      "category": "prop",
+      "boneCount": 34,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_069",
+      "name": "Rig Template 69",
+      "category": "face",
+      "boneCount": 37,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_070",
+      "name": "Rig Template 70",
+      "category": "vehicle",
+      "boneCount": 40,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_071",
+      "name": "Rig Template 71",
+      "category": "camera",
+      "boneCount": 43,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_072",
+      "name": "Rig Template 72",
+      "category": "biped",
+      "boneCount": 46,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_073",
+      "name": "Rig Template 73",
+      "category": "quadruped",
+      "boneCount": 49,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_074",
+      "name": "Rig Template 74",
+      "category": "prop",
+      "boneCount": 52,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_075",
+      "name": "Rig Template 75",
+      "category": "face",
+      "boneCount": 55,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_076",
+      "name": "Rig Template 76",
+      "category": "vehicle",
+      "boneCount": 58,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_077",
+      "name": "Rig Template 77",
+      "category": "camera",
+      "boneCount": 61,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_078",
+      "name": "Rig Template 78",
+      "category": "biped",
+      "boneCount": 64,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_079",
+      "name": "Rig Template 79",
+      "category": "quadruped",
+      "boneCount": 67,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_080",
+      "name": "Rig Template 80",
+      "category": "prop",
+      "boneCount": 70,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_081",
+      "name": "Rig Template 81",
+      "category": "face",
+      "boneCount": 73,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_082",
+      "name": "Rig Template 82",
+      "category": "vehicle",
+      "boneCount": 76,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_083",
+      "name": "Rig Template 83",
+      "category": "camera",
+      "boneCount": 79,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_084",
+      "name": "Rig Template 84",
+      "category": "biped",
+      "boneCount": 82,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_085",
+      "name": "Rig Template 85",
+      "category": "quadruped",
+      "boneCount": 85,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_086",
+      "name": "Rig Template 86",
+      "category": "prop",
+      "boneCount": 88,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_087",
+      "name": "Rig Template 87",
+      "category": "face",
+      "boneCount": 91,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_088",
+      "name": "Rig Template 88",
+      "category": "vehicle",
+      "boneCount": 94,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_089",
+      "name": "Rig Template 89",
+      "category": "camera",
+      "boneCount": 97,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_090",
+      "name": "Rig Template 90",
+      "category": "biped",
+      "boneCount": 10,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_091",
+      "name": "Rig Template 91",
+      "category": "quadruped",
+      "boneCount": 13,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_092",
+      "name": "Rig Template 92",
+      "category": "prop",
+      "boneCount": 16,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_093",
+      "name": "Rig Template 93",
+      "category": "face",
+      "boneCount": 19,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_094",
+      "name": "Rig Template 94",
+      "category": "vehicle",
+      "boneCount": 22,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_095",
+      "name": "Rig Template 95",
+      "category": "camera",
+      "boneCount": 25,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_096",
+      "name": "Rig Template 96",
+      "category": "biped",
+      "boneCount": 28,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_097",
+      "name": "Rig Template 97",
+      "category": "quadruped",
+      "boneCount": 31,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_098",
+      "name": "Rig Template 98",
+      "category": "prop",
+      "boneCount": 34,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_099",
+      "name": "Rig Template 99",
+      "category": "face",
+      "boneCount": 37,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_100",
+      "name": "Rig Template 100",
+      "category": "vehicle",
+      "boneCount": 40,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_101",
+      "name": "Rig Template 101",
+      "category": "camera",
+      "boneCount": 43,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_102",
+      "name": "Rig Template 102",
+      "category": "biped",
+      "boneCount": 46,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_103",
+      "name": "Rig Template 103",
+      "category": "quadruped",
+      "boneCount": 49,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_104",
+      "name": "Rig Template 104",
+      "category": "prop",
+      "boneCount": 52,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_105",
+      "name": "Rig Template 105",
+      "category": "face",
+      "boneCount": 55,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_106",
+      "name": "Rig Template 106",
+      "category": "vehicle",
+      "boneCount": 58,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_107",
+      "name": "Rig Template 107",
+      "category": "camera",
+      "boneCount": 61,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_108",
+      "name": "Rig Template 108",
+      "category": "biped",
+      "boneCount": 64,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_109",
+      "name": "Rig Template 109",
+      "category": "quadruped",
+      "boneCount": 67,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_110",
+      "name": "Rig Template 110",
+      "category": "prop",
+      "boneCount": 70,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_111",
+      "name": "Rig Template 111",
+      "category": "face",
+      "boneCount": 73,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_112",
+      "name": "Rig Template 112",
+      "category": "vehicle",
+      "boneCount": 76,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_113",
+      "name": "Rig Template 113",
+      "category": "camera",
+      "boneCount": 79,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_114",
+      "name": "Rig Template 114",
+      "category": "biped",
+      "boneCount": 82,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_115",
+      "name": "Rig Template 115",
+      "category": "quadruped",
+      "boneCount": 85,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_116",
+      "name": "Rig Template 116",
+      "category": "prop",
+      "boneCount": 88,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_117",
+      "name": "Rig Template 117",
+      "category": "face",
+      "boneCount": 91,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_118",
+      "name": "Rig Template 118",
+      "category": "vehicle",
+      "boneCount": 94,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_119",
+      "name": "Rig Template 119",
+      "category": "camera",
+      "boneCount": 97,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_120",
+      "name": "Rig Template 120",
+      "category": "biped",
+      "boneCount": 10,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_121",
+      "name": "Rig Template 121",
+      "category": "quadruped",
+      "boneCount": 13,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_122",
+      "name": "Rig Template 122",
+      "category": "prop",
+      "boneCount": 16,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_123",
+      "name": "Rig Template 123",
+      "category": "face",
+      "boneCount": 19,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_124",
+      "name": "Rig Template 124",
+      "category": "vehicle",
+      "boneCount": 22,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_125",
+      "name": "Rig Template 125",
+      "category": "camera",
+      "boneCount": 25,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_126",
+      "name": "Rig Template 126",
+      "category": "biped",
+      "boneCount": 28,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_127",
+      "name": "Rig Template 127",
+      "category": "quadruped",
+      "boneCount": 31,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_128",
+      "name": "Rig Template 128",
+      "category": "prop",
+      "boneCount": 34,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_129",
+      "name": "Rig Template 129",
+      "category": "face",
+      "boneCount": 37,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_130",
+      "name": "Rig Template 130",
+      "category": "vehicle",
+      "boneCount": 40,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_131",
+      "name": "Rig Template 131",
+      "category": "camera",
+      "boneCount": 43,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_132",
+      "name": "Rig Template 132",
+      "category": "biped",
+      "boneCount": 46,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_133",
+      "name": "Rig Template 133",
+      "category": "quadruped",
+      "boneCount": 49,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_134",
+      "name": "Rig Template 134",
+      "category": "prop",
+      "boneCount": 52,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_135",
+      "name": "Rig Template 135",
+      "category": "face",
+      "boneCount": 55,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_136",
+      "name": "Rig Template 136",
+      "category": "vehicle",
+      "boneCount": 58,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_137",
+      "name": "Rig Template 137",
+      "category": "camera",
+      "boneCount": 61,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_138",
+      "name": "Rig Template 138",
+      "category": "biped",
+      "boneCount": 64,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_139",
+      "name": "Rig Template 139",
+      "category": "quadruped",
+      "boneCount": 67,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_140",
+      "name": "Rig Template 140",
+      "category": "prop",
+      "boneCount": 70,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_141",
+      "name": "Rig Template 141",
+      "category": "face",
+      "boneCount": 73,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_142",
+      "name": "Rig Template 142",
+      "category": "vehicle",
+      "boneCount": 76,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_143",
+      "name": "Rig Template 143",
+      "category": "camera",
+      "boneCount": 79,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_144",
+      "name": "Rig Template 144",
+      "category": "biped",
+      "boneCount": 82,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_145",
+      "name": "Rig Template 145",
+      "category": "quadruped",
+      "boneCount": 85,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_146",
+      "name": "Rig Template 146",
+      "category": "prop",
+      "boneCount": 88,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_147",
+      "name": "Rig Template 147",
+      "category": "face",
+      "boneCount": 91,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_148",
+      "name": "Rig Template 148",
+      "category": "vehicle",
+      "boneCount": 94,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_149",
+      "name": "Rig Template 149",
+      "category": "camera",
+      "boneCount": 97,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_150",
+      "name": "Rig Template 150",
+      "category": "biped",
+      "boneCount": 10,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_151",
+      "name": "Rig Template 151",
+      "category": "quadruped",
+      "boneCount": 13,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_152",
+      "name": "Rig Template 152",
+      "category": "prop",
+      "boneCount": 16,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_153",
+      "name": "Rig Template 153",
+      "category": "face",
+      "boneCount": 19,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_154",
+      "name": "Rig Template 154",
+      "category": "vehicle",
+      "boneCount": 22,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_155",
+      "name": "Rig Template 155",
+      "category": "camera",
+      "boneCount": 25,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_156",
+      "name": "Rig Template 156",
+      "category": "biped",
+      "boneCount": 28,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_157",
+      "name": "Rig Template 157",
+      "category": "quadruped",
+      "boneCount": 31,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_158",
+      "name": "Rig Template 158",
+      "category": "prop",
+      "boneCount": 34,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    },
+    {
+      "id": "rig_159",
+      "name": "Rig Template 159",
+      "category": "face",
+      "boneCount": 37,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics",
+        "facial_blendshapes"
+      ]
+    },
+    {
+      "id": "rig_160",
+      "name": "Rig Template 160",
+      "category": "vehicle",
+      "boneCount": 40,
+      "features": [
+        "inverse_kinematics",
+        "forward_kinematics"
+      ]
+    }
+  ],
+  "titleTemplates": [
+    {
+      "id": "template_001",
+      "name": "Template 1",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_002",
+      "name": "Template 2",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_003",
+      "name": "Template 3",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_004",
+      "name": "Template 4",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_005",
+      "name": "Template 5",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_006",
+      "name": "Template 6",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_007",
+      "name": "Template 7",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_008",
+      "name": "Template 8",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_009",
+      "name": "Template 9",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_010",
+      "name": "Template 10",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_011",
+      "name": "Template 11",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_012",
+      "name": "Template 12",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_013",
+      "name": "Template 13",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_014",
+      "name": "Template 14",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_015",
+      "name": "Template 15",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_016",
+      "name": "Template 16",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_017",
+      "name": "Template 17",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_018",
+      "name": "Template 18",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_019",
+      "name": "Template 19",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_020",
+      "name": "Template 20",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_021",
+      "name": "Template 21",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_022",
+      "name": "Template 22",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_023",
+      "name": "Template 23",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_024",
+      "name": "Template 24",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_025",
+      "name": "Template 25",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_026",
+      "name": "Template 26",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_027",
+      "name": "Template 27",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_028",
+      "name": "Template 28",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_029",
+      "name": "Template 29",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_030",
+      "name": "Template 30",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_031",
+      "name": "Template 31",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_032",
+      "name": "Template 32",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_033",
+      "name": "Template 33",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_034",
+      "name": "Template 34",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_035",
+      "name": "Template 35",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_036",
+      "name": "Template 36",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_037",
+      "name": "Template 37",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_038",
+      "name": "Template 38",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_039",
+      "name": "Template 39",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_040",
+      "name": "Template 40",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_041",
+      "name": "Template 41",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_042",
+      "name": "Template 42",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_043",
+      "name": "Template 43",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_044",
+      "name": "Template 44",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_045",
+      "name": "Template 45",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_046",
+      "name": "Template 46",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_047",
+      "name": "Template 47",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_048",
+      "name": "Template 48",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_049",
+      "name": "Template 49",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_050",
+      "name": "Template 50",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_051",
+      "name": "Template 51",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_052",
+      "name": "Template 52",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_053",
+      "name": "Template 53",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_054",
+      "name": "Template 54",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_055",
+      "name": "Template 55",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_056",
+      "name": "Template 56",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_057",
+      "name": "Template 57",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_058",
+      "name": "Template 58",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_059",
+      "name": "Template 59",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_060",
+      "name": "Template 60",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_061",
+      "name": "Template 61",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_062",
+      "name": "Template 62",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_063",
+      "name": "Template 63",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_064",
+      "name": "Template 64",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_065",
+      "name": "Template 65",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_066",
+      "name": "Template 66",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_067",
+      "name": "Template 67",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_068",
+      "name": "Template 68",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_069",
+      "name": "Template 69",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_070",
+      "name": "Template 70",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_071",
+      "name": "Template 71",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_072",
+      "name": "Template 72",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_073",
+      "name": "Template 73",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_074",
+      "name": "Template 74",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_075",
+      "name": "Template 75",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_076",
+      "name": "Template 76",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_077",
+      "name": "Template 77",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_078",
+      "name": "Template 78",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_079",
+      "name": "Template 79",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_080",
+      "name": "Template 80",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_081",
+      "name": "Template 81",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_082",
+      "name": "Template 82",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_083",
+      "name": "Template 83",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_084",
+      "name": "Template 84",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_085",
+      "name": "Template 85",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_086",
+      "name": "Template 86",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_087",
+      "name": "Template 87",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_088",
+      "name": "Template 88",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_089",
+      "name": "Template 89",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_090",
+      "name": "Template 90",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_091",
+      "name": "Template 91",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_092",
+      "name": "Template 92",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_093",
+      "name": "Template 93",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_094",
+      "name": "Template 94",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_095",
+      "name": "Template 95",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_096",
+      "name": "Template 96",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_097",
+      "name": "Template 97",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_098",
+      "name": "Template 98",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_099",
+      "name": "Template 99",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_100",
+      "name": "Template 100",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_101",
+      "name": "Template 101",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_102",
+      "name": "Template 102",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_103",
+      "name": "Template 103",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_104",
+      "name": "Template 104",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_105",
+      "name": "Template 105",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_106",
+      "name": "Template 106",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_107",
+      "name": "Template 107",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_108",
+      "name": "Template 108",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_109",
+      "name": "Template 109",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_110",
+      "name": "Template 110",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_111",
+      "name": "Template 111",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_112",
+      "name": "Template 112",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_113",
+      "name": "Template 113",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_114",
+      "name": "Template 114",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_115",
+      "name": "Template 115",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_116",
+      "name": "Template 116",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_117",
+      "name": "Template 117",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_118",
+      "name": "Template 118",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_119",
+      "name": "Template 119",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_120",
+      "name": "Template 120",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_121",
+      "name": "Template 121",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_122",
+      "name": "Template 122",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_123",
+      "name": "Template 123",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_124",
+      "name": "Template 124",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_125",
+      "name": "Template 125",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_126",
+      "name": "Template 126",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_127",
+      "name": "Template 127",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_128",
+      "name": "Template 128",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_129",
+      "name": "Template 129",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_130",
+      "name": "Template 130",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_131",
+      "name": "Template 131",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_132",
+      "name": "Template 132",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_133",
+      "name": "Template 133",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_134",
+      "name": "Template 134",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_135",
+      "name": "Template 135",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_136",
+      "name": "Template 136",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_137",
+      "name": "Template 137",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_138",
+      "name": "Template 138",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_139",
+      "name": "Template 139",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_140",
+      "name": "Template 140",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_141",
+      "name": "Template 141",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_142",
+      "name": "Template 142",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_143",
+      "name": "Template 143",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_144",
+      "name": "Template 144",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_145",
+      "name": "Template 145",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_146",
+      "name": "Template 146",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_147",
+      "name": "Template 147",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_148",
+      "name": "Template 148",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_149",
+      "name": "Template 149",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_150",
+      "name": "Template 150",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_151",
+      "name": "Template 151",
+      "type": "title",
+      "duration": 6.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_152",
+      "name": "Template 152",
+      "type": "subheading",
+      "duration": 7.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_153",
+      "name": "Template 153",
+      "type": "ticker",
+      "duration": 8.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_154",
+      "name": "Template 154",
+      "type": "credit",
+      "duration": 9.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_155",
+      "name": "Template 155",
+      "type": "lower_third",
+      "duration": 10.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_156",
+      "name": "Template 156",
+      "type": "title",
+      "duration": 11.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_157",
+      "name": "Template 157",
+      "type": "subheading",
+      "duration": 12.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_158",
+      "name": "Template 158",
+      "type": "ticker",
+      "duration": 13.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_159",
+      "name": "Template 159",
+      "type": "credit",
+      "duration": 14.0,
+      "animationStyle": "fade",
+      "fontFamily": "Sans-Serif"
+    },
+    {
+      "id": "template_160",
+      "name": "Template 160",
+      "type": "lower_third",
+      "duration": 5.0,
+      "animationStyle": "slide",
+      "fontFamily": "Sans-Serif"
+    }
+  ]
+}

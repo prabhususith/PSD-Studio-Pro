@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://psdtechnologies.com/schemas/psdproj.schema.json",
+  "title": "PSD Studio Pro Project Schema",
+  "type": "object",
+  "required": ["schemaVersion", "projectId", "name", "author", "fps", "width", "height", "aspectMode", "tracks"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "projectId": { "type": "string" },
+    "name": { "type": "string" },
+    "author": { "type": "string" },
+    "experienceMode": { "type": "string", "enum": ["Basic", "Moderate", "Recommended", "Advanced"] },
+    "fps": { "type": "number", "minimum": 1, "maximum": 240 },
+    "width": { "type": "integer", "minimum": 128, "maximum": 16384 },
+    "height": { "type": "integer", "minimum": 128, "maximum": 16384 },
+    "aspectMode": { "type": "string", "enum": ["Imax143", "Imax190", "Scope239", "Landscape169", "Vertical916", "Portrait45", "Square11"] },
+    "colorSpace": { "type": "string", "enum": ["ACEScct", "Rec709", "Rec2020", "DciP3", "HdrPq2084", "HdrHlg"] },
+    "sampleRate": { "type": "integer", "enum": [44100, 48000, 96000, 192000] },
+    "spatialBus": { "type": "string", "enum": ["Stereo", "Surround51", "Surround71", "Atmos714", "Atmos916", "Imax12Ch"] },
+    "tracks": { "type": "array", "items": { "type": "object" } },
+    "nodes": { "type": "array", "items": { "type": "object" } },
+    "spatialObjects": { "type": "array", "items": { "type": "object" } },
+    "chapters": { "type": "array", "items": { "type": "object" } }
+  }
+}

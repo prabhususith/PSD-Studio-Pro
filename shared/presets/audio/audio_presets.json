@@ -1,0 +1,9345 @@
+{
+  "total_count": 520,
+  "presets": [
+    {
+      "id": "dsp_001",
+      "category": "audio_dsp",
+      "name": "DSP Preset 1",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -23.0,
+        "attack_ms": 2.0,
+        "release_ms": 60.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_002",
+      "category": "audio_dsp",
+      "name": "DSP Preset 2",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -22.0,
+        "attack_ms": 3.0,
+        "release_ms": 70.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_003",
+      "category": "audio_dsp",
+      "name": "DSP Preset 3",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -21.0,
+        "attack_ms": 4.0,
+        "release_ms": 80.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_004",
+      "category": "audio_dsp",
+      "name": "DSP Preset 4",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -20.0,
+        "attack_ms": 5.0,
+        "release_ms": 90.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_005",
+      "category": "audio_dsp",
+      "name": "DSP Preset 5",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -19.0,
+        "attack_ms": 6.0,
+        "release_ms": 100.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_006",
+      "category": "audio_dsp",
+      "name": "DSP Preset 6",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -18.0,
+        "attack_ms": 7.0,
+        "release_ms": 110.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_007",
+      "category": "audio_dsp",
+      "name": "DSP Preset 7",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -17.0,
+        "attack_ms": 8.0,
+        "release_ms": 120.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_008",
+      "category": "audio_dsp",
+      "name": "DSP Preset 8",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -16.0,
+        "attack_ms": 9.0,
+        "release_ms": 130.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_009",
+      "category": "audio_dsp",
+      "name": "DSP Preset 9",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -15.0,
+        "attack_ms": 10.0,
+        "release_ms": 140.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_010",
+      "category": "audio_dsp",
+      "name": "DSP Preset 10",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -14.0,
+        "attack_ms": 11.0,
+        "release_ms": 150.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_011",
+      "category": "audio_dsp",
+      "name": "DSP Preset 11",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -13.0,
+        "attack_ms": 12.0,
+        "release_ms": 160.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_012",
+      "category": "audio_dsp",
+      "name": "DSP Preset 12",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -12.0,
+        "attack_ms": 13.0,
+        "release_ms": 170.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_013",
+      "category": "audio_dsp",
+      "name": "DSP Preset 13",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -11.0,
+        "attack_ms": 14.0,
+        "release_ms": 180.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_014",
+      "category": "audio_dsp",
+      "name": "DSP Preset 14",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -10.0,
+        "attack_ms": 15.0,
+        "release_ms": 190.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_015",
+      "category": "audio_dsp",
+      "name": "DSP Preset 15",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -24.0,
+        "attack_ms": 16.0,
+        "release_ms": 200.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_016",
+      "category": "audio_dsp",
+      "name": "DSP Preset 16",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -23.0,
+        "attack_ms": 17.0,
+        "release_ms": 210.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_017",
+      "category": "audio_dsp",
+      "name": "DSP Preset 17",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -22.0,
+        "attack_ms": 18.0,
+        "release_ms": 220.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_018",
+      "category": "audio_dsp",
+      "name": "DSP Preset 18",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -21.0,
+        "attack_ms": 19.0,
+        "release_ms": 230.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_019",
+      "category": "audio_dsp",
+      "name": "DSP Preset 19",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -20.0,
+        "attack_ms": 20.0,
+        "release_ms": 240.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_020",
+      "category": "audio_dsp",
+      "name": "DSP Preset 20",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -19.0,
+        "attack_ms": 21.0,
+        "release_ms": 250.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_021",
+      "category": "audio_dsp",
+      "name": "DSP Preset 21",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -18.0,
+        "attack_ms": 22.0,
+        "release_ms": 260.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_022",
+      "category": "audio_dsp",
+      "name": "DSP Preset 22",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -17.0,
+        "attack_ms": 23.0,
+        "release_ms": 270.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_023",
+      "category": "audio_dsp",
+      "name": "DSP Preset 23",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -16.0,
+        "attack_ms": 24.0,
+        "release_ms": 280.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_024",
+      "category": "audio_dsp",
+      "name": "DSP Preset 24",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -15.0,
+        "attack_ms": 25.0,
+        "release_ms": 290.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_025",
+      "category": "audio_dsp",
+      "name": "DSP Preset 25",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -14.0,
+        "attack_ms": 26.0,
+        "release_ms": 300.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_026",
+      "category": "audio_dsp",
+      "name": "DSP Preset 26",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -13.0,
+        "attack_ms": 27.0,
+        "release_ms": 310.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_027",
+      "category": "audio_dsp",
+      "name": "DSP Preset 27",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -12.0,
+        "attack_ms": 28.0,
+        "release_ms": 320.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_028",
+      "category": "audio_dsp",
+      "name": "DSP Preset 28",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -11.0,
+        "attack_ms": 29.0,
+        "release_ms": 330.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_029",
+      "category": "audio_dsp",
+      "name": "DSP Preset 29",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -10.0,
+        "attack_ms": 30.0,
+        "release_ms": 340.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_030",
+      "category": "audio_dsp",
+      "name": "DSP Preset 30",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -24.0,
+        "attack_ms": 31.0,
+        "release_ms": 50.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_031",
+      "category": "audio_dsp",
+      "name": "DSP Preset 31",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -23.0,
+        "attack_ms": 32.0,
+        "release_ms": 60.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_032",
+      "category": "audio_dsp",
+      "name": "DSP Preset 32",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -22.0,
+        "attack_ms": 33.0,
+        "release_ms": 70.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_033",
+      "category": "audio_dsp",
+      "name": "DSP Preset 33",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -21.0,
+        "attack_ms": 34.0,
+        "release_ms": 80.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_034",
+      "category": "audio_dsp",
+      "name": "DSP Preset 34",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -20.0,
+        "attack_ms": 35.0,
+        "release_ms": 90.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_035",
+      "category": "audio_dsp",
+      "name": "DSP Preset 35",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -19.0,
+        "attack_ms": 36.0,
+        "release_ms": 100.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_036",
+      "category": "audio_dsp",
+      "name": "DSP Preset 36",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -18.0,
+        "attack_ms": 37.0,
+        "release_ms": 110.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_037",
+      "category": "audio_dsp",
+      "name": "DSP Preset 37",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -17.0,
+        "attack_ms": 38.0,
+        "release_ms": 120.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_038",
+      "category": "audio_dsp",
+      "name": "DSP Preset 38",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -16.0,
+        "attack_ms": 39.0,
+        "release_ms": 130.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_039",
+      "category": "audio_dsp",
+      "name": "DSP Preset 39",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -15.0,
+        "attack_ms": 40.0,
+        "release_ms": 140.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_040",
+      "category": "audio_dsp",
+      "name": "DSP Preset 40",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -14.0,
+        "attack_ms": 41.0,
+        "release_ms": 150.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_041",
+      "category": "audio_dsp",
+      "name": "DSP Preset 41",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -13.0,
+        "attack_ms": 42.0,
+        "release_ms": 160.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_042",
+      "category": "audio_dsp",
+      "name": "DSP Preset 42",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -12.0,
+        "attack_ms": 43.0,
+        "release_ms": 170.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_043",
+      "category": "audio_dsp",
+      "name": "DSP Preset 43",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -11.0,
+        "attack_ms": 44.0,
+        "release_ms": 180.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_044",
+      "category": "audio_dsp",
+      "name": "DSP Preset 44",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -10.0,
+        "attack_ms": 45.0,
+        "release_ms": 190.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_045",
+      "category": "audio_dsp",
+      "name": "DSP Preset 45",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -24.0,
+        "attack_ms": 46.0,
+        "release_ms": 200.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_046",
+      "category": "audio_dsp",
+      "name": "DSP Preset 46",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -23.0,
+        "attack_ms": 47.0,
+        "release_ms": 210.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_047",
+      "category": "audio_dsp",
+      "name": "DSP Preset 47",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -22.0,
+        "attack_ms": 48.0,
+        "release_ms": 220.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_048",
+      "category": "audio_dsp",
+      "name": "DSP Preset 48",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -21.0,
+        "attack_ms": 49.0,
+        "release_ms": 230.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_049",
+      "category": "audio_dsp",
+      "name": "DSP Preset 49",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -20.0,
+        "attack_ms": 50.0,
+        "release_ms": 240.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_050",
+      "category": "audio_dsp",
+      "name": "DSP Preset 50",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -19.0,
+        "attack_ms": 1.0,
+        "release_ms": 250.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_051",
+      "category": "audio_dsp",
+      "name": "DSP Preset 51",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -18.0,
+        "attack_ms": 2.0,
+        "release_ms": 260.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_052",
+      "category": "audio_dsp",
+      "name": "DSP Preset 52",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -17.0,
+        "attack_ms": 3.0,
+        "release_ms": 270.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_053",
+      "category": "audio_dsp",
+      "name": "DSP Preset 53",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -16.0,
+        "attack_ms": 4.0,
+        "release_ms": 280.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_054",
+      "category": "audio_dsp",
+      "name": "DSP Preset 54",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -15.0,
+        "attack_ms": 5.0,
+        "release_ms": 290.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_055",
+      "category": "audio_dsp",
+      "name": "DSP Preset 55",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -14.0,
+        "attack_ms": 6.0,
+        "release_ms": 300.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_056",
+      "category": "audio_dsp",
+      "name": "DSP Preset 56",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -13.0,
+        "attack_ms": 7.0,
+        "release_ms": 310.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_057",
+      "category": "audio_dsp",
+      "name": "DSP Preset 57",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -12.0,
+        "attack_ms": 8.0,
+        "release_ms": 320.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_058",
+      "category": "audio_dsp",
+      "name": "DSP Preset 58",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -11.0,
+        "attack_ms": 9.0,
+        "release_ms": 330.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_059",
+      "category": "audio_dsp",
+      "name": "DSP Preset 59",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -10.0,
+        "attack_ms": 10.0,
+        "release_ms": 340.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_060",
+      "category": "audio_dsp",
+      "name": "DSP Preset 60",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -24.0,
+        "attack_ms": 11.0,
+        "release_ms": 50.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_061",
+      "category": "audio_dsp",
+      "name": "DSP Preset 61",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -23.0,
+        "attack_ms": 12.0,
+        "release_ms": 60.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_062",
+      "category": "audio_dsp",
+      "name": "DSP Preset 62",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -22.0,
+        "attack_ms": 13.0,
+        "release_ms": 70.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_063",
+      "category": "audio_dsp",
+      "name": "DSP Preset 63",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -21.0,
+        "attack_ms": 14.0,
+        "release_ms": 80.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_064",
+      "category": "audio_dsp",
+      "name": "DSP Preset 64",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -20.0,
+        "attack_ms": 15.0,
+        "release_ms": 90.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_065",
+      "category": "audio_dsp",
+      "name": "DSP Preset 65",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -19.0,
+        "attack_ms": 16.0,
+        "release_ms": 100.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_066",
+      "category": "audio_dsp",
+      "name": "DSP Preset 66",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -18.0,
+        "attack_ms": 17.0,
+        "release_ms": 110.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_067",
+      "category": "audio_dsp",
+      "name": "DSP Preset 67",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -17.0,
+        "attack_ms": 18.0,
+        "release_ms": 120.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_068",
+      "category": "audio_dsp",
+      "name": "DSP Preset 68",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -16.0,
+        "attack_ms": 19.0,
+        "release_ms": 130.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_069",
+      "category": "audio_dsp",
+      "name": "DSP Preset 69",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -15.0,
+        "attack_ms": 20.0,
+        "release_ms": 140.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_070",
+      "category": "audio_dsp",
+      "name": "DSP Preset 70",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -14.0,
+        "attack_ms": 21.0,
+        "release_ms": 150.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_071",
+      "category": "audio_dsp",
+      "name": "DSP Preset 71",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -13.0,
+        "attack_ms": 22.0,
+        "release_ms": 160.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_072",
+      "category": "audio_dsp",
+      "name": "DSP Preset 72",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -12.0,
+        "attack_ms": 23.0,
+        "release_ms": 170.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_073",
+      "category": "audio_dsp",
+      "name": "DSP Preset 73",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -11.0,
+        "attack_ms": 24.0,
+        "release_ms": 180.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_074",
+      "category": "audio_dsp",
+      "name": "DSP Preset 74",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -10.0,
+        "attack_ms": 25.0,
+        "release_ms": 190.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_075",
+      "category": "audio_dsp",
+      "name": "DSP Preset 75",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -24.0,
+        "attack_ms": 26.0,
+        "release_ms": 200.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_076",
+      "category": "audio_dsp",
+      "name": "DSP Preset 76",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -23.0,
+        "attack_ms": 27.0,
+        "release_ms": 210.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_077",
+      "category": "audio_dsp",
+      "name": "DSP Preset 77",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -22.0,
+        "attack_ms": 28.0,
+        "release_ms": 220.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_078",
+      "category": "audio_dsp",
+      "name": "DSP Preset 78",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -21.0,
+        "attack_ms": 29.0,
+        "release_ms": 230.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_079",
+      "category": "audio_dsp",
+      "name": "DSP Preset 79",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -20.0,
+        "attack_ms": 30.0,
+        "release_ms": 240.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_080",
+      "category": "audio_dsp",
+      "name": "DSP Preset 80",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -19.0,
+        "attack_ms": 31.0,
+        "release_ms": 250.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_081",
+      "category": "audio_dsp",
+      "name": "DSP Preset 81",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -18.0,
+        "attack_ms": 32.0,
+        "release_ms": 260.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_082",
+      "category": "audio_dsp",
+      "name": "DSP Preset 82",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -17.0,
+        "attack_ms": 33.0,
+        "release_ms": 270.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_083",
+      "category": "audio_dsp",
+      "name": "DSP Preset 83",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -16.0,
+        "attack_ms": 34.0,
+        "release_ms": 280.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_084",
+      "category": "audio_dsp",
+      "name": "DSP Preset 84",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -15.0,
+        "attack_ms": 35.0,
+        "release_ms": 290.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_085",
+      "category": "audio_dsp",
+      "name": "DSP Preset 85",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -14.0,
+        "attack_ms": 36.0,
+        "release_ms": 300.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_086",
+      "category": "audio_dsp",
+      "name": "DSP Preset 86",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -13.0,
+        "attack_ms": 37.0,
+        "release_ms": 310.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_087",
+      "category": "audio_dsp",
+      "name": "DSP Preset 87",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -12.0,
+        "attack_ms": 38.0,
+        "release_ms": 320.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_088",
+      "category": "audio_dsp",
+      "name": "DSP Preset 88",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -11.0,
+        "attack_ms": 39.0,
+        "release_ms": 330.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_089",
+      "category": "audio_dsp",
+      "name": "DSP Preset 89",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -10.0,
+        "attack_ms": 40.0,
+        "release_ms": 340.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_090",
+      "category": "audio_dsp",
+      "name": "DSP Preset 90",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -24.0,
+        "attack_ms": 41.0,
+        "release_ms": 50.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_091",
+      "category": "audio_dsp",
+      "name": "DSP Preset 91",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -23.0,
+        "attack_ms": 42.0,
+        "release_ms": 60.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_092",
+      "category": "audio_dsp",
+      "name": "DSP Preset 92",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -22.0,
+        "attack_ms": 43.0,
+        "release_ms": 70.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_093",
+      "category": "audio_dsp",
+      "name": "DSP Preset 93",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -21.0,
+        "attack_ms": 44.0,
+        "release_ms": 80.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_094",
+      "category": "audio_dsp",
+      "name": "DSP Preset 94",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -20.0,
+        "attack_ms": 45.0,
+        "release_ms": 90.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_095",
+      "category": "audio_dsp",
+      "name": "DSP Preset 95",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -19.0,
+        "attack_ms": 46.0,
+        "release_ms": 100.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_096",
+      "category": "audio_dsp",
+      "name": "DSP Preset 96",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -18.0,
+        "attack_ms": 47.0,
+        "release_ms": 110.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_097",
+      "category": "audio_dsp",
+      "name": "DSP Preset 97",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -17.0,
+        "attack_ms": 48.0,
+        "release_ms": 120.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_098",
+      "category": "audio_dsp",
+      "name": "DSP Preset 98",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -16.0,
+        "attack_ms": 49.0,
+        "release_ms": 130.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_099",
+      "category": "audio_dsp",
+      "name": "DSP Preset 99",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -15.0,
+        "attack_ms": 50.0,
+        "release_ms": 140.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_100",
+      "category": "audio_dsp",
+      "name": "DSP Preset 100",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -14.0,
+        "attack_ms": 1.0,
+        "release_ms": 150.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_101",
+      "category": "audio_dsp",
+      "name": "DSP Preset 101",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -13.0,
+        "attack_ms": 2.0,
+        "release_ms": 160.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_102",
+      "category": "audio_dsp",
+      "name": "DSP Preset 102",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -12.0,
+        "attack_ms": 3.0,
+        "release_ms": 170.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_103",
+      "category": "audio_dsp",
+      "name": "DSP Preset 103",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -11.0,
+        "attack_ms": 4.0,
+        "release_ms": 180.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_104",
+      "category": "audio_dsp",
+      "name": "DSP Preset 104",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -10.0,
+        "attack_ms": 5.0,
+        "release_ms": 190.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_105",
+      "category": "audio_dsp",
+      "name": "DSP Preset 105",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -24.0,
+        "attack_ms": 6.0,
+        "release_ms": 200.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_106",
+      "category": "audio_dsp",
+      "name": "DSP Preset 106",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -23.0,
+        "attack_ms": 7.0,
+        "release_ms": 210.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_107",
+      "category": "audio_dsp",
+      "name": "DSP Preset 107",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -22.0,
+        "attack_ms": 8.0,
+        "release_ms": 220.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_108",
+      "category": "audio_dsp",
+      "name": "DSP Preset 108",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -21.0,
+        "attack_ms": 9.0,
+        "release_ms": 230.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_109",
+      "category": "audio_dsp",
+      "name": "DSP Preset 109",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -20.0,
+        "attack_ms": 10.0,
+        "release_ms": 240.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_110",
+      "category": "audio_dsp",
+      "name": "DSP Preset 110",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -19.0,
+        "attack_ms": 11.0,
+        "release_ms": 250.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "dsp_111",
+      "category": "audio_dsp",
+      "name": "DSP Preset 111",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -18.0,
+        "attack_ms": 12.0,
+        "release_ms": 260.0,
+        "harmonic_saturation": 0.05
+      }
+    },
+    {
+      "id": "dsp_112",
+      "category": "audio_dsp",
+      "name": "DSP Preset 112",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -17.0,
+        "attack_ms": 13.0,
+        "release_ms": 270.0,
+        "harmonic_saturation": 0.1
+      }
+    },
+    {
+      "id": "dsp_113",
+      "category": "audio_dsp",
+      "name": "DSP Preset 113",
+      "parameters": {
+        "compression_ratio": 1.5,
+        "threshold_db": -16.0,
+        "attack_ms": 14.0,
+        "release_ms": 280.0,
+        "harmonic_saturation": 0.15
+      }
+    },
+    {
+      "id": "dsp_114",
+      "category": "audio_dsp",
+      "name": "DSP Preset 114",
+      "parameters": {
+        "compression_ratio": 2.0,
+        "threshold_db": -15.0,
+        "attack_ms": 15.0,
+        "release_ms": 290.0,
+        "harmonic_saturation": 0.2
+      }
+    },
+    {
+      "id": "dsp_115",
+      "category": "audio_dsp",
+      "name": "DSP Preset 115",
+      "parameters": {
+        "compression_ratio": 2.5,
+        "threshold_db": -14.0,
+        "attack_ms": 16.0,
+        "release_ms": 300.0,
+        "harmonic_saturation": 0.25
+      }
+    },
+    {
+      "id": "dsp_116",
+      "category": "audio_dsp",
+      "name": "DSP Preset 116",
+      "parameters": {
+        "compression_ratio": 3.0,
+        "threshold_db": -13.0,
+        "attack_ms": 17.0,
+        "release_ms": 310.0,
+        "harmonic_saturation": 0.3
+      }
+    },
+    {
+      "id": "dsp_117",
+      "category": "audio_dsp",
+      "name": "DSP Preset 117",
+      "parameters": {
+        "compression_ratio": 3.5,
+        "threshold_db": -12.0,
+        "attack_ms": 18.0,
+        "release_ms": 320.0,
+        "harmonic_saturation": 0.35
+      }
+    },
+    {
+      "id": "dsp_118",
+      "category": "audio_dsp",
+      "name": "DSP Preset 118",
+      "parameters": {
+        "compression_ratio": 4.0,
+        "threshold_db": -11.0,
+        "attack_ms": 19.0,
+        "release_ms": 330.0,
+        "harmonic_saturation": 0.4
+      }
+    },
+    {
+      "id": "dsp_119",
+      "category": "audio_dsp",
+      "name": "DSP Preset 119",
+      "parameters": {
+        "compression_ratio": 4.5,
+        "threshold_db": -10.0,
+        "attack_ms": 20.0,
+        "release_ms": 340.0,
+        "harmonic_saturation": 0.45
+      }
+    },
+    {
+      "id": "dsp_120",
+      "category": "audio_dsp",
+      "name": "DSP Preset 120",
+      "parameters": {
+        "compression_ratio": 1.0,
+        "threshold_db": -24.0,
+        "attack_ms": 21.0,
+        "release_ms": 50.0,
+        "harmonic_saturation": 0.0
+      }
+    },
+    {
+      "id": "eq31_001",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 1",
+      "gains_db": [
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0
+      ]
+    },
+    {
+      "id": "eq31_002",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 2",
+      "gains_db": [
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0
+      ]
+    },
+    {
+      "id": "eq31_003",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 3",
+      "gains_db": [
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0
+      ]
+    },
+    {
+      "id": "eq31_004",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 4",
+      "gains_db": [
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0
+      ]
+    },
+    {
+      "id": "eq31_005",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 5",
+      "gains_db": [
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0
+      ]
+    },
+    {
+      "id": "eq31_006",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 6",
+      "gains_db": [
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0
+      ]
+    },
+    {
+      "id": "eq31_007",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 7",
+      "gains_db": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "eq31_008",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 8",
+      "gains_db": [
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "eq31_009",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 9",
+      "gains_db": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "id": "eq31_010",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 10",
+      "gains_db": [
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "id": "eq31_011",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 11",
+      "gains_db": [
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "id": "eq31_012",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 12",
+      "gains_db": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ]
+    },
+    {
+      "id": "eq31_013",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 13",
+      "gains_db": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ]
+    },
+    {
+      "id": "eq31_014",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 14",
+      "gains_db": [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ]
+    },
+    {
+      "id": "eq31_015",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 15",
+      "gains_db": [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "id": "eq31_016",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 16",
+      "gains_db": [
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0
+      ]
+    },
+    {
+      "id": "eq31_017",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 17",
+      "gains_db": [
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ]
+    },
+    {
+      "id": "eq31_018",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 18",
+      "gains_db": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0
+      ]
+    },
+    {
+      "id": "eq31_019",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 19",
+      "gains_db": [
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0
+      ]
+    },
+    {
+      "id": "eq31_020",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 20",
+      "gains_db": [
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0
+      ]
+    },
+    {
+      "id": "eq31_021",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 21",
+      "gains_db": [
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0
+      ]
+    },
+    {
+      "id": "eq31_022",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 22",
+      "gains_db": [
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0
+      ]
+    },
+    {
+      "id": "eq31_023",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 23",
+      "gains_db": [
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0
+      ]
+    },
+    {
+      "id": "eq31_024",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 24",
+      "gains_db": [
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0
+      ]
+    },
+    {
+      "id": "eq31_025",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 25",
+      "gains_db": [
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0
+      ]
+    },
+    {
+      "id": "eq31_026",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 26",
+      "gains_db": [
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0
+      ]
+    },
+    {
+      "id": "eq31_027",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 27",
+      "gains_db": [
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0
+      ]
+    },
+    {
+      "id": "eq31_028",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 28",
+      "gains_db": [
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0
+      ]
+    },
+    {
+      "id": "eq31_029",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 29",
+      "gains_db": [
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0
+      ]
+    },
+    {
+      "id": "eq31_030",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 30",
+      "gains_db": [
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0
+      ]
+    },
+    {
+      "id": "eq31_031",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 31",
+      "gains_db": [
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0
+      ]
+    },
+    {
+      "id": "eq31_032",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 32",
+      "gains_db": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "eq31_033",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 33",
+      "gains_db": [
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "eq31_034",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 34",
+      "gains_db": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "id": "eq31_035",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 35",
+      "gains_db": [
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "id": "eq31_036",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 36",
+      "gains_db": [
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "id": "eq31_037",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 37",
+      "gains_db": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ]
+    },
+    {
+      "id": "eq31_038",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 38",
+      "gains_db": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ]
+    },
+    {
+      "id": "eq31_039",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 39",
+      "gains_db": [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ]
+    },
+    {
+      "id": "eq31_040",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 40",
+      "gains_db": [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "id": "eq31_041",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 41",
+      "gains_db": [
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0
+      ]
+    },
+    {
+      "id": "eq31_042",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 42",
+      "gains_db": [
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ]
+    },
+    {
+      "id": "eq31_043",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 43",
+      "gains_db": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0
+      ]
+    },
+    {
+      "id": "eq31_044",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 44",
+      "gains_db": [
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0
+      ]
+    },
+    {
+      "id": "eq31_045",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 45",
+      "gains_db": [
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0
+      ]
+    },
+    {
+      "id": "eq31_046",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 46",
+      "gains_db": [
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0
+      ]
+    },
+    {
+      "id": "eq31_047",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 47",
+      "gains_db": [
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0
+      ]
+    },
+    {
+      "id": "eq31_048",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 48",
+      "gains_db": [
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0
+      ]
+    },
+    {
+      "id": "eq31_049",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 49",
+      "gains_db": [
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0
+      ]
+    },
+    {
+      "id": "eq31_050",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 50",
+      "gains_db": [
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0
+      ]
+    },
+    {
+      "id": "eq31_051",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 51",
+      "gains_db": [
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0
+      ]
+    },
+    {
+      "id": "eq31_052",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 52",
+      "gains_db": [
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0
+      ]
+    },
+    {
+      "id": "eq31_053",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 53",
+      "gains_db": [
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0
+      ]
+    },
+    {
+      "id": "eq31_054",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 54",
+      "gains_db": [
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0
+      ]
+    },
+    {
+      "id": "eq31_055",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 55",
+      "gains_db": [
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0
+      ]
+    },
+    {
+      "id": "eq31_056",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 56",
+      "gains_db": [
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0
+      ]
+    },
+    {
+      "id": "eq31_057",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 57",
+      "gains_db": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "eq31_058",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 58",
+      "gains_db": [
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "eq31_059",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 59",
+      "gains_db": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "id": "eq31_060",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 60",
+      "gains_db": [
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "id": "eq31_061",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 61",
+      "gains_db": [
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "id": "eq31_062",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 62",
+      "gains_db": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ]
+    },
+    {
+      "id": "eq31_063",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 63",
+      "gains_db": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ]
+    },
+    {
+      "id": "eq31_064",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 64",
+      "gains_db": [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ]
+    },
+    {
+      "id": "eq31_065",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 65",
+      "gains_db": [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "id": "eq31_066",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 66",
+      "gains_db": [
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0
+      ]
+    },
+    {
+      "id": "eq31_067",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 67",
+      "gains_db": [
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ]
+    },
+    {
+      "id": "eq31_068",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 68",
+      "gains_db": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0
+      ]
+    },
+    {
+      "id": "eq31_069",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 69",
+      "gains_db": [
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0
+      ]
+    },
+    {
+      "id": "eq31_070",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 70",
+      "gains_db": [
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0
+      ]
+    },
+    {
+      "id": "eq31_071",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 71",
+      "gains_db": [
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0
+      ]
+    },
+    {
+      "id": "eq31_072",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 72",
+      "gains_db": [
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0
+      ]
+    },
+    {
+      "id": "eq31_073",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 73",
+      "gains_db": [
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0
+      ]
+    },
+    {
+      "id": "eq31_074",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 74",
+      "gains_db": [
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0
+      ]
+    },
+    {
+      "id": "eq31_075",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 75",
+      "gains_db": [
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0
+      ]
+    },
+    {
+      "id": "eq31_076",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 76",
+      "gains_db": [
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0
+      ]
+    },
+    {
+      "id": "eq31_077",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 77",
+      "gains_db": [
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0
+      ]
+    },
+    {
+      "id": "eq31_078",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 78",
+      "gains_db": [
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0
+      ]
+    },
+    {
+      "id": "eq31_079",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 79",
+      "gains_db": [
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0
+      ]
+    },
+    {
+      "id": "eq31_080",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 80",
+      "gains_db": [
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0
+      ]
+    },
+    {
+      "id": "eq31_081",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 81",
+      "gains_db": [
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0
+      ]
+    },
+    {
+      "id": "eq31_082",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 82",
+      "gains_db": [
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "eq31_083",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 83",
+      "gains_db": [
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "eq31_084",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 84",
+      "gains_db": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "id": "eq31_085",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 85",
+      "gains_db": [
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "id": "eq31_086",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 86",
+      "gains_db": [
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "id": "eq31_087",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 87",
+      "gains_db": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ]
+    },
+    {
+      "id": "eq31_088",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 88",
+      "gains_db": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ]
+    },
+    {
+      "id": "eq31_089",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 89",
+      "gains_db": [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ]
+    },
+    {
+      "id": "eq31_090",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 90",
+      "gains_db": [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "id": "eq31_091",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 91",
+      "gains_db": [
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0
+      ]
+    },
+    {
+      "id": "eq31_092",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 92",
+      "gains_db": [
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ]
+    },
+    {
+      "id": "eq31_093",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 93",
+      "gains_db": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0
+      ]
+    },
+    {
+      "id": "eq31_094",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 94",
+      "gains_db": [
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0
+      ]
+    },
+    {
+      "id": "eq31_095",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 95",
+      "gains_db": [
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0
+      ]
+    },
+    {
+      "id": "eq31_096",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 96",
+      "gains_db": [
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0
+      ]
+    },
+    {
+      "id": "eq31_097",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 97",
+      "gains_db": [
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0
+      ]
+    },
+    {
+      "id": "eq31_098",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 98",
+      "gains_db": [
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0
+      ]
+    },
+    {
+      "id": "eq31_099",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 99",
+      "gains_db": [
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0
+      ]
+    },
+    {
+      "id": "eq31_100",
+      "category": "eq_31band",
+      "name": "31-Band EQ Preset 100",
+      "gains_db": [
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0,
+        -6.0,
+        -5.0,
+        -4.0,
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        -12.0,
+        -11.0,
+        -10.0,
+        -9.0,
+        -8.0,
+        -7.0
+      ]
+    },
+    {
+      "id": "reverb_ir_001",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 1",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 87.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_002",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 2",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 124.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_003",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 3",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 161.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_004",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 4",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 198.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_005",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 5",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 235.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_006",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 6",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 272.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_007",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 7",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 309.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_008",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 8",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 346.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_009",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 9",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 383.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_010",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 10",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 420.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_011",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 11",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 457.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_012",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 12",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 494.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_013",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 13",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 531.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_014",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 14",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 568.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_015",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 15",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 605.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_016",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 16",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 642.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_017",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 17",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 679.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_018",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 18",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 716.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_019",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 19",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 753.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_020",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 20",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 790.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_021",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 21",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 827.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_022",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 22",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 864.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_023",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 23",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 901.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_024",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 24",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 938.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_025",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 25",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 975.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_026",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 26",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 1012.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_027",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 27",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 1049.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_028",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 28",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 1086.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_029",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 29",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 1123.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_030",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 30",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 1160.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_031",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 31",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 1197.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_032",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 32",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 1234.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_033",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 33",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 1271.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_034",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 34",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 1308.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_035",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 35",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 1345.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_036",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 36",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 1382.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_037",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 37",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 1419.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_038",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 38",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 1456.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_039",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 39",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 1493.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_040",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 40",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 1530.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_041",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 41",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 1567.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_042",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 42",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 1604.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_043",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 43",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 1641.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_044",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 44",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 1678.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_045",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 45",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 1715.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_046",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 46",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 1752.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_047",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 47",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 1789.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_048",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 48",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 1826.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_049",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 49",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 1863.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_050",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 50",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 1900.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_051",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 51",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 1937.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_052",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 52",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 1974.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_053",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 53",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 2011.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_054",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 54",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 2048.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_055",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 55",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 2085.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_056",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 56",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 2122.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_057",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 57",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 2159.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_058",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 58",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 2196.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_059",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 59",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 2233.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_060",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 60",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 2270.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_061",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 61",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 2307.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_062",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 62",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 2344.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_063",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 63",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 2381.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_064",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 64",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 2418.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_065",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 65",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 2455.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_066",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 66",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 2492.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_067",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 67",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 2529.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_068",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 68",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 2566.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_069",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 69",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 2603.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_070",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 70",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 2640.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_071",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 71",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 2677.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_072",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 72",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 2714.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_073",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 73",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 2751.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_074",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 74",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 2788.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_075",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 75",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 2825.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_076",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 76",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 2862.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_077",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 77",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 2899.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_078",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 78",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 2936.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_079",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 79",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 2973.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_080",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 80",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 3010.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_081",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 81",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 3047.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_082",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 82",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 3084.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_083",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 83",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 3121.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_084",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 84",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 3158.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_085",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 85",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 3195.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_086",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 86",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 3232.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_087",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 87",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 3269.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_088",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 88",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 3306.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_089",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 89",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 3343.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_090",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 90",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 3380.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_091",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 91",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 3417.0,
+        "early_reflections_db": -19.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_092",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 92",
+      "parameters": {
+        "decay_time_s": 1.7,
+        "room_size_m3": 3454.0,
+        "early_reflections_db": -18.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_093",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 93",
+      "parameters": {
+        "decay_time_s": 2.3,
+        "room_size_m3": 3491.0,
+        "early_reflections_db": -17.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_094",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 94",
+      "parameters": {
+        "decay_time_s": 2.9,
+        "room_size_m3": 3528.0,
+        "early_reflections_db": -16.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_095",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 95",
+      "parameters": {
+        "decay_time_s": 3.5,
+        "room_size_m3": 3565.0,
+        "early_reflections_db": -15.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "reverb_ir_096",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 96",
+      "parameters": {
+        "decay_time_s": 4.1,
+        "room_size_m3": 3602.0,
+        "early_reflections_db": -14.0,
+        "diffusion": 0.6
+      }
+    },
+    {
+      "id": "reverb_ir_097",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 97",
+      "parameters": {
+        "decay_time_s": 4.7,
+        "room_size_m3": 3639.0,
+        "early_reflections_db": -13.0,
+        "diffusion": 0.7
+      }
+    },
+    {
+      "id": "reverb_ir_098",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 98",
+      "parameters": {
+        "decay_time_s": 5.3,
+        "room_size_m3": 3676.0,
+        "early_reflections_db": -12.0,
+        "diffusion": 0.8
+      }
+    },
+    {
+      "id": "reverb_ir_099",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 99",
+      "parameters": {
+        "decay_time_s": 0.5,
+        "room_size_m3": 3713.0,
+        "early_reflections_db": -11.0,
+        "diffusion": 0.9
+      }
+    },
+    {
+      "id": "reverb_ir_100",
+      "category": "reverb_ir",
+      "name": "Reverb IR Preset 100",
+      "parameters": {
+        "decay_time_s": 1.1,
+        "room_size_m3": 3750.0,
+        "early_reflections_db": -20.0,
+        "diffusion": 0.5
+      }
+    },
+    {
+      "id": "spatial_001",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 1",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_002",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 2",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_003",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 3",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_004",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 4",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "spatial_005",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 5",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -3.5,
+        "ch_2": -3.0,
+        "ch_3": -2.5,
+        "ch_4": -2.0,
+        "ch_5": -1.5,
+        "ch_6": -1.0,
+        "ch_7": -0.5,
+        "ch_8": -6.0
+      }
+    },
+    {
+      "id": "spatial_006",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 6",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -3.0,
+        "ch_2": -2.5,
+        "ch_3": -2.0,
+        "ch_4": -1.5,
+        "ch_5": -1.0,
+        "ch_6": -0.5,
+        "ch_7": -6.0,
+        "ch_8": -5.5,
+        "ch_9": -5.0,
+        "ch_10": -4.5,
+        "ch_11": -4.0,
+        "ch_12": -3.5
+      }
+    },
+    {
+      "id": "spatial_007",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 7",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -2.5,
+        "ch_2": -2.0,
+        "ch_3": -1.5,
+        "ch_4": -1.0,
+        "ch_5": -0.5,
+        "ch_6": -6.0,
+        "ch_7": -5.5,
+        "ch_8": -5.0
+      }
+    },
+    {
+      "id": "spatial_008",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 8",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -2.0,
+        "ch_2": -1.5,
+        "ch_3": -1.0,
+        "ch_4": -0.5,
+        "ch_5": -6.0,
+        "ch_6": -5.5,
+        "ch_7": -5.0,
+        "ch_8": -4.5,
+        "ch_9": -4.0,
+        "ch_10": -3.5,
+        "ch_11": -3.0,
+        "ch_12": -2.5
+      }
+    },
+    {
+      "id": "spatial_009",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 9",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -1.5,
+        "ch_2": -1.0,
+        "ch_3": -0.5,
+        "ch_4": -6.0,
+        "ch_5": -5.5,
+        "ch_6": -5.0,
+        "ch_7": -4.5,
+        "ch_8": -4.0
+      }
+    },
+    {
+      "id": "spatial_010",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 10",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -1.0,
+        "ch_2": -0.5,
+        "ch_3": -6.0,
+        "ch_4": -5.5,
+        "ch_5": -5.0,
+        "ch_6": -4.5,
+        "ch_7": -4.0,
+        "ch_8": -3.5,
+        "ch_9": -3.0,
+        "ch_10": -2.5,
+        "ch_11": -2.0,
+        "ch_12": -1.5
+      }
+    },
+    {
+      "id": "spatial_011",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 11",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -0.5,
+        "ch_2": -6.0,
+        "ch_3": -5.5,
+        "ch_4": -5.0,
+        "ch_5": -4.5,
+        "ch_6": -4.0,
+        "ch_7": -3.5,
+        "ch_8": -3.0
+      }
+    },
+    {
+      "id": "spatial_012",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 12",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -6.0,
+        "ch_2": -5.5,
+        "ch_3": -5.0,
+        "ch_4": -4.5,
+        "ch_5": -4.0,
+        "ch_6": -3.5,
+        "ch_7": -3.0,
+        "ch_8": -2.5,
+        "ch_9": -2.0,
+        "ch_10": -1.5,
+        "ch_11": -1.0,
+        "ch_12": -0.5
+      }
+    },
+    {
+      "id": "spatial_013",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 13",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_014",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 14",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_015",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 15",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_016",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 16",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "spatial_017",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 17",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -3.5,
+        "ch_2": -3.0,
+        "ch_3": -2.5,
+        "ch_4": -2.0,
+        "ch_5": -1.5,
+        "ch_6": -1.0,
+        "ch_7": -0.5,
+        "ch_8": -6.0
+      }
+    },
+    {
+      "id": "spatial_018",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 18",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -3.0,
+        "ch_2": -2.5,
+        "ch_3": -2.0,
+        "ch_4": -1.5,
+        "ch_5": -1.0,
+        "ch_6": -0.5,
+        "ch_7": -6.0,
+        "ch_8": -5.5,
+        "ch_9": -5.0,
+        "ch_10": -4.5,
+        "ch_11": -4.0,
+        "ch_12": -3.5
+      }
+    },
+    {
+      "id": "spatial_019",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 19",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -2.5,
+        "ch_2": -2.0,
+        "ch_3": -1.5,
+        "ch_4": -1.0,
+        "ch_5": -0.5,
+        "ch_6": -6.0,
+        "ch_7": -5.5,
+        "ch_8": -5.0
+      }
+    },
+    {
+      "id": "spatial_020",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 20",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -2.0,
+        "ch_2": -1.5,
+        "ch_3": -1.0,
+        "ch_4": -0.5,
+        "ch_5": -6.0,
+        "ch_6": -5.5,
+        "ch_7": -5.0,
+        "ch_8": -4.5,
+        "ch_9": -4.0,
+        "ch_10": -3.5,
+        "ch_11": -3.0,
+        "ch_12": -2.5
+      }
+    },
+    {
+      "id": "spatial_021",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 21",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -1.5,
+        "ch_2": -1.0,
+        "ch_3": -0.5,
+        "ch_4": -6.0,
+        "ch_5": -5.5,
+        "ch_6": -5.0,
+        "ch_7": -4.5,
+        "ch_8": -4.0
+      }
+    },
+    {
+      "id": "spatial_022",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 22",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -1.0,
+        "ch_2": -0.5,
+        "ch_3": -6.0,
+        "ch_4": -5.5,
+        "ch_5": -5.0,
+        "ch_6": -4.5,
+        "ch_7": -4.0,
+        "ch_8": -3.5,
+        "ch_9": -3.0,
+        "ch_10": -2.5,
+        "ch_11": -2.0,
+        "ch_12": -1.5
+      }
+    },
+    {
+      "id": "spatial_023",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 23",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -0.5,
+        "ch_2": -6.0,
+        "ch_3": -5.5,
+        "ch_4": -5.0,
+        "ch_5": -4.5,
+        "ch_6": -4.0,
+        "ch_7": -3.5,
+        "ch_8": -3.0
+      }
+    },
+    {
+      "id": "spatial_024",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 24",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -6.0,
+        "ch_2": -5.5,
+        "ch_3": -5.0,
+        "ch_4": -4.5,
+        "ch_5": -4.0,
+        "ch_6": -3.5,
+        "ch_7": -3.0,
+        "ch_8": -2.5,
+        "ch_9": -2.0,
+        "ch_10": -1.5,
+        "ch_11": -1.0,
+        "ch_12": -0.5
+      }
+    },
+    {
+      "id": "spatial_025",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 25",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_026",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 26",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_027",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 27",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_028",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 28",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "spatial_029",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 29",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -3.5,
+        "ch_2": -3.0,
+        "ch_3": -2.5,
+        "ch_4": -2.0,
+        "ch_5": -1.5,
+        "ch_6": -1.0,
+        "ch_7": -0.5,
+        "ch_8": -6.0
+      }
+    },
+    {
+      "id": "spatial_030",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 30",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -3.0,
+        "ch_2": -2.5,
+        "ch_3": -2.0,
+        "ch_4": -1.5,
+        "ch_5": -1.0,
+        "ch_6": -0.5,
+        "ch_7": -6.0,
+        "ch_8": -5.5,
+        "ch_9": -5.0,
+        "ch_10": -4.5,
+        "ch_11": -4.0,
+        "ch_12": -3.5
+      }
+    },
+    {
+      "id": "spatial_031",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 31",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -2.5,
+        "ch_2": -2.0,
+        "ch_3": -1.5,
+        "ch_4": -1.0,
+        "ch_5": -0.5,
+        "ch_6": -6.0,
+        "ch_7": -5.5,
+        "ch_8": -5.0
+      }
+    },
+    {
+      "id": "spatial_032",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 32",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -2.0,
+        "ch_2": -1.5,
+        "ch_3": -1.0,
+        "ch_4": -0.5,
+        "ch_5": -6.0,
+        "ch_6": -5.5,
+        "ch_7": -5.0,
+        "ch_8": -4.5,
+        "ch_9": -4.0,
+        "ch_10": -3.5,
+        "ch_11": -3.0,
+        "ch_12": -2.5
+      }
+    },
+    {
+      "id": "spatial_033",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 33",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -1.5,
+        "ch_2": -1.0,
+        "ch_3": -0.5,
+        "ch_4": -6.0,
+        "ch_5": -5.5,
+        "ch_6": -5.0,
+        "ch_7": -4.5,
+        "ch_8": -4.0
+      }
+    },
+    {
+      "id": "spatial_034",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 34",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -1.0,
+        "ch_2": -0.5,
+        "ch_3": -6.0,
+        "ch_4": -5.5,
+        "ch_5": -5.0,
+        "ch_6": -4.5,
+        "ch_7": -4.0,
+        "ch_8": -3.5,
+        "ch_9": -3.0,
+        "ch_10": -2.5,
+        "ch_11": -2.0,
+        "ch_12": -1.5
+      }
+    },
+    {
+      "id": "spatial_035",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 35",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -0.5,
+        "ch_2": -6.0,
+        "ch_3": -5.5,
+        "ch_4": -5.0,
+        "ch_5": -4.5,
+        "ch_6": -4.0,
+        "ch_7": -3.5,
+        "ch_8": -3.0
+      }
+    },
+    {
+      "id": "spatial_036",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 36",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -6.0,
+        "ch_2": -5.5,
+        "ch_3": -5.0,
+        "ch_4": -4.5,
+        "ch_5": -4.0,
+        "ch_6": -3.5,
+        "ch_7": -3.0,
+        "ch_8": -2.5,
+        "ch_9": -2.0,
+        "ch_10": -1.5,
+        "ch_11": -1.0,
+        "ch_12": -0.5
+      }
+    },
+    {
+      "id": "spatial_037",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 37",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_038",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 38",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_039",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 39",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_040",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 40",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "spatial_041",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 41",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -3.5,
+        "ch_2": -3.0,
+        "ch_3": -2.5,
+        "ch_4": -2.0,
+        "ch_5": -1.5,
+        "ch_6": -1.0,
+        "ch_7": -0.5,
+        "ch_8": -6.0
+      }
+    },
+    {
+      "id": "spatial_042",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 42",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -3.0,
+        "ch_2": -2.5,
+        "ch_3": -2.0,
+        "ch_4": -1.5,
+        "ch_5": -1.0,
+        "ch_6": -0.5,
+        "ch_7": -6.0,
+        "ch_8": -5.5,
+        "ch_9": -5.0,
+        "ch_10": -4.5,
+        "ch_11": -4.0,
+        "ch_12": -3.5
+      }
+    },
+    {
+      "id": "spatial_043",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 43",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -2.5,
+        "ch_2": -2.0,
+        "ch_3": -1.5,
+        "ch_4": -1.0,
+        "ch_5": -0.5,
+        "ch_6": -6.0,
+        "ch_7": -5.5,
+        "ch_8": -5.0
+      }
+    },
+    {
+      "id": "spatial_044",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 44",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -2.0,
+        "ch_2": -1.5,
+        "ch_3": -1.0,
+        "ch_4": -0.5,
+        "ch_5": -6.0,
+        "ch_6": -5.5,
+        "ch_7": -5.0,
+        "ch_8": -4.5,
+        "ch_9": -4.0,
+        "ch_10": -3.5,
+        "ch_11": -3.0,
+        "ch_12": -2.5
+      }
+    },
+    {
+      "id": "spatial_045",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 45",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -1.5,
+        "ch_2": -1.0,
+        "ch_3": -0.5,
+        "ch_4": -6.0,
+        "ch_5": -5.5,
+        "ch_6": -5.0,
+        "ch_7": -4.5,
+        "ch_8": -4.0
+      }
+    },
+    {
+      "id": "spatial_046",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 46",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -1.0,
+        "ch_2": -0.5,
+        "ch_3": -6.0,
+        "ch_4": -5.5,
+        "ch_5": -5.0,
+        "ch_6": -4.5,
+        "ch_7": -4.0,
+        "ch_8": -3.5,
+        "ch_9": -3.0,
+        "ch_10": -2.5,
+        "ch_11": -2.0,
+        "ch_12": -1.5
+      }
+    },
+    {
+      "id": "spatial_047",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 47",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -0.5,
+        "ch_2": -6.0,
+        "ch_3": -5.5,
+        "ch_4": -5.0,
+        "ch_5": -4.5,
+        "ch_6": -4.0,
+        "ch_7": -3.5,
+        "ch_8": -3.0
+      }
+    },
+    {
+      "id": "spatial_048",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 48",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -6.0,
+        "ch_2": -5.5,
+        "ch_3": -5.0,
+        "ch_4": -4.5,
+        "ch_5": -4.0,
+        "ch_6": -3.5,
+        "ch_7": -3.0,
+        "ch_8": -2.5,
+        "ch_9": -2.0,
+        "ch_10": -1.5,
+        "ch_11": -1.0,
+        "ch_12": -0.5
+      }
+    },
+    {
+      "id": "spatial_049",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 49",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_050",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 50",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_051",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 51",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_052",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 52",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "spatial_053",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 53",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -3.5,
+        "ch_2": -3.0,
+        "ch_3": -2.5,
+        "ch_4": -2.0,
+        "ch_5": -1.5,
+        "ch_6": -1.0,
+        "ch_7": -0.5,
+        "ch_8": -6.0
+      }
+    },
+    {
+      "id": "spatial_054",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 54",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -3.0,
+        "ch_2": -2.5,
+        "ch_3": -2.0,
+        "ch_4": -1.5,
+        "ch_5": -1.0,
+        "ch_6": -0.5,
+        "ch_7": -6.0,
+        "ch_8": -5.5,
+        "ch_9": -5.0,
+        "ch_10": -4.5,
+        "ch_11": -4.0,
+        "ch_12": -3.5
+      }
+    },
+    {
+      "id": "spatial_055",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 55",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -2.5,
+        "ch_2": -2.0,
+        "ch_3": -1.5,
+        "ch_4": -1.0,
+        "ch_5": -0.5,
+        "ch_6": -6.0,
+        "ch_7": -5.5,
+        "ch_8": -5.0
+      }
+    },
+    {
+      "id": "spatial_056",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 56",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -2.0,
+        "ch_2": -1.5,
+        "ch_3": -1.0,
+        "ch_4": -0.5,
+        "ch_5": -6.0,
+        "ch_6": -5.5,
+        "ch_7": -5.0,
+        "ch_8": -4.5,
+        "ch_9": -4.0,
+        "ch_10": -3.5,
+        "ch_11": -3.0,
+        "ch_12": -2.5
+      }
+    },
+    {
+      "id": "spatial_057",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 57",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -1.5,
+        "ch_2": -1.0,
+        "ch_3": -0.5,
+        "ch_4": -6.0,
+        "ch_5": -5.5,
+        "ch_6": -5.0,
+        "ch_7": -4.5,
+        "ch_8": -4.0
+      }
+    },
+    {
+      "id": "spatial_058",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 58",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -1.0,
+        "ch_2": -0.5,
+        "ch_3": -6.0,
+        "ch_4": -5.5,
+        "ch_5": -5.0,
+        "ch_6": -4.5,
+        "ch_7": -4.0,
+        "ch_8": -3.5,
+        "ch_9": -3.0,
+        "ch_10": -2.5,
+        "ch_11": -2.0,
+        "ch_12": -1.5
+      }
+    },
+    {
+      "id": "spatial_059",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 59",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -0.5,
+        "ch_2": -6.0,
+        "ch_3": -5.5,
+        "ch_4": -5.0,
+        "ch_5": -4.5,
+        "ch_6": -4.0,
+        "ch_7": -3.5,
+        "ch_8": -3.0
+      }
+    },
+    {
+      "id": "spatial_060",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 60",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -6.0,
+        "ch_2": -5.5,
+        "ch_3": -5.0,
+        "ch_4": -4.5,
+        "ch_5": -4.0,
+        "ch_6": -3.5,
+        "ch_7": -3.0,
+        "ch_8": -2.5,
+        "ch_9": -2.0,
+        "ch_10": -1.5,
+        "ch_11": -1.0,
+        "ch_12": -0.5
+      }
+    },
+    {
+      "id": "spatial_061",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 61",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_062",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 62",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_063",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 63",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_064",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 64",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "spatial_065",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 65",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -3.5,
+        "ch_2": -3.0,
+        "ch_3": -2.5,
+        "ch_4": -2.0,
+        "ch_5": -1.5,
+        "ch_6": -1.0,
+        "ch_7": -0.5,
+        "ch_8": -6.0
+      }
+    },
+    {
+      "id": "spatial_066",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 66",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -3.0,
+        "ch_2": -2.5,
+        "ch_3": -2.0,
+        "ch_4": -1.5,
+        "ch_5": -1.0,
+        "ch_6": -0.5,
+        "ch_7": -6.0,
+        "ch_8": -5.5,
+        "ch_9": -5.0,
+        "ch_10": -4.5,
+        "ch_11": -4.0,
+        "ch_12": -3.5
+      }
+    },
+    {
+      "id": "spatial_067",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 67",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -2.5,
+        "ch_2": -2.0,
+        "ch_3": -1.5,
+        "ch_4": -1.0,
+        "ch_5": -0.5,
+        "ch_6": -6.0,
+        "ch_7": -5.5,
+        "ch_8": -5.0
+      }
+    },
+    {
+      "id": "spatial_068",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 68",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -2.0,
+        "ch_2": -1.5,
+        "ch_3": -1.0,
+        "ch_4": -0.5,
+        "ch_5": -6.0,
+        "ch_6": -5.5,
+        "ch_7": -5.0,
+        "ch_8": -4.5,
+        "ch_9": -4.0,
+        "ch_10": -3.5,
+        "ch_11": -3.0,
+        "ch_12": -2.5
+      }
+    },
+    {
+      "id": "spatial_069",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 69",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -1.5,
+        "ch_2": -1.0,
+        "ch_3": -0.5,
+        "ch_4": -6.0,
+        "ch_5": -5.5,
+        "ch_6": -5.0,
+        "ch_7": -4.5,
+        "ch_8": -4.0
+      }
+    },
+    {
+      "id": "spatial_070",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 70",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -1.0,
+        "ch_2": -0.5,
+        "ch_3": -6.0,
+        "ch_4": -5.5,
+        "ch_5": -5.0,
+        "ch_6": -4.5,
+        "ch_7": -4.0,
+        "ch_8": -3.5,
+        "ch_9": -3.0,
+        "ch_10": -2.5,
+        "ch_11": -2.0,
+        "ch_12": -1.5
+      }
+    },
+    {
+      "id": "spatial_071",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 71",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -0.5,
+        "ch_2": -6.0,
+        "ch_3": -5.5,
+        "ch_4": -5.0,
+        "ch_5": -4.5,
+        "ch_6": -4.0,
+        "ch_7": -3.5,
+        "ch_8": -3.0
+      }
+    },
+    {
+      "id": "spatial_072",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 72",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -6.0,
+        "ch_2": -5.5,
+        "ch_3": -5.0,
+        "ch_4": -4.5,
+        "ch_5": -4.0,
+        "ch_6": -3.5,
+        "ch_7": -3.0,
+        "ch_8": -2.5,
+        "ch_9": -2.0,
+        "ch_10": -1.5,
+        "ch_11": -1.0,
+        "ch_12": -0.5
+      }
+    },
+    {
+      "id": "spatial_073",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 73",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_074",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 74",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_075",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 75",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_076",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 76",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "spatial_077",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 77",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -3.5,
+        "ch_2": -3.0,
+        "ch_3": -2.5,
+        "ch_4": -2.0,
+        "ch_5": -1.5,
+        "ch_6": -1.0,
+        "ch_7": -0.5,
+        "ch_8": -6.0
+      }
+    },
+    {
+      "id": "spatial_078",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 78",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -3.0,
+        "ch_2": -2.5,
+        "ch_3": -2.0,
+        "ch_4": -1.5,
+        "ch_5": -1.0,
+        "ch_6": -0.5,
+        "ch_7": -6.0,
+        "ch_8": -5.5,
+        "ch_9": -5.0,
+        "ch_10": -4.5,
+        "ch_11": -4.0,
+        "ch_12": -3.5
+      }
+    },
+    {
+      "id": "spatial_079",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 79",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -2.5,
+        "ch_2": -2.0,
+        "ch_3": -1.5,
+        "ch_4": -1.0,
+        "ch_5": -0.5,
+        "ch_6": -6.0,
+        "ch_7": -5.5,
+        "ch_8": -5.0
+      }
+    },
+    {
+      "id": "spatial_080",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 80",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -2.0,
+        "ch_2": -1.5,
+        "ch_3": -1.0,
+        "ch_4": -0.5,
+        "ch_5": -6.0,
+        "ch_6": -5.5,
+        "ch_7": -5.0,
+        "ch_8": -4.5,
+        "ch_9": -4.0,
+        "ch_10": -3.5,
+        "ch_11": -3.0,
+        "ch_12": -2.5
+      }
+    },
+    {
+      "id": "spatial_081",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 81",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -1.5,
+        "ch_2": -1.0,
+        "ch_3": -0.5,
+        "ch_4": -6.0,
+        "ch_5": -5.5,
+        "ch_6": -5.0,
+        "ch_7": -4.5,
+        "ch_8": -4.0
+      }
+    },
+    {
+      "id": "spatial_082",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 82",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -1.0,
+        "ch_2": -0.5,
+        "ch_3": -6.0,
+        "ch_4": -5.5,
+        "ch_5": -5.0,
+        "ch_6": -4.5,
+        "ch_7": -4.0,
+        "ch_8": -3.5,
+        "ch_9": -3.0,
+        "ch_10": -2.5,
+        "ch_11": -2.0,
+        "ch_12": -1.5
+      }
+    },
+    {
+      "id": "spatial_083",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 83",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -0.5,
+        "ch_2": -6.0,
+        "ch_3": -5.5,
+        "ch_4": -5.0,
+        "ch_5": -4.5,
+        "ch_6": -4.0,
+        "ch_7": -3.5,
+        "ch_8": -3.0
+      }
+    },
+    {
+      "id": "spatial_084",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 84",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -6.0,
+        "ch_2": -5.5,
+        "ch_3": -5.0,
+        "ch_4": -4.5,
+        "ch_5": -4.0,
+        "ch_6": -3.5,
+        "ch_7": -3.0,
+        "ch_8": -2.5,
+        "ch_9": -2.0,
+        "ch_10": -1.5,
+        "ch_11": -1.0,
+        "ch_12": -0.5
+      }
+    },
+    {
+      "id": "spatial_085",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 85",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_086",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 86",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_087",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 87",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_088",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 88",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "spatial_089",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 89",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -3.5,
+        "ch_2": -3.0,
+        "ch_3": -2.5,
+        "ch_4": -2.0,
+        "ch_5": -1.5,
+        "ch_6": -1.0,
+        "ch_7": -0.5,
+        "ch_8": -6.0
+      }
+    },
+    {
+      "id": "spatial_090",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 90",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -3.0,
+        "ch_2": -2.5,
+        "ch_3": -2.0,
+        "ch_4": -1.5,
+        "ch_5": -1.0,
+        "ch_6": -0.5,
+        "ch_7": -6.0,
+        "ch_8": -5.5,
+        "ch_9": -5.0,
+        "ch_10": -4.5,
+        "ch_11": -4.0,
+        "ch_12": -3.5
+      }
+    },
+    {
+      "id": "spatial_091",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 91",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -2.5,
+        "ch_2": -2.0,
+        "ch_3": -1.5,
+        "ch_4": -1.0,
+        "ch_5": -0.5,
+        "ch_6": -6.0,
+        "ch_7": -5.5,
+        "ch_8": -5.0
+      }
+    },
+    {
+      "id": "spatial_092",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 92",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -2.0,
+        "ch_2": -1.5,
+        "ch_3": -1.0,
+        "ch_4": -0.5,
+        "ch_5": -6.0,
+        "ch_6": -5.5,
+        "ch_7": -5.0,
+        "ch_8": -4.5,
+        "ch_9": -4.0,
+        "ch_10": -3.5,
+        "ch_11": -3.0,
+        "ch_12": -2.5
+      }
+    },
+    {
+      "id": "spatial_093",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 93",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -1.5,
+        "ch_2": -1.0,
+        "ch_3": -0.5,
+        "ch_4": -6.0,
+        "ch_5": -5.5,
+        "ch_6": -5.0,
+        "ch_7": -4.5,
+        "ch_8": -4.0
+      }
+    },
+    {
+      "id": "spatial_094",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 94",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -1.0,
+        "ch_2": -0.5,
+        "ch_3": -6.0,
+        "ch_4": -5.5,
+        "ch_5": -5.0,
+        "ch_6": -4.5,
+        "ch_7": -4.0,
+        "ch_8": -3.5,
+        "ch_9": -3.0,
+        "ch_10": -2.5,
+        "ch_11": -2.0,
+        "ch_12": -1.5
+      }
+    },
+    {
+      "id": "spatial_095",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 95",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -0.5,
+        "ch_2": -6.0,
+        "ch_3": -5.5,
+        "ch_4": -5.0,
+        "ch_5": -4.5,
+        "ch_6": -4.0,
+        "ch_7": -3.5,
+        "ch_8": -3.0
+      }
+    },
+    {
+      "id": "spatial_096",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 96",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -6.0,
+        "ch_2": -5.5,
+        "ch_3": -5.0,
+        "ch_4": -4.5,
+        "ch_5": -4.0,
+        "ch_6": -3.5,
+        "ch_7": -3.0,
+        "ch_8": -2.5,
+        "ch_9": -2.0,
+        "ch_10": -1.5,
+        "ch_11": -1.0,
+        "ch_12": -0.5
+      }
+    },
+    {
+      "id": "spatial_097",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 97",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -5.5,
+        "ch_2": -5.0,
+        "ch_3": -4.5,
+        "ch_4": -4.0,
+        "ch_5": -3.5,
+        "ch_6": -3.0,
+        "ch_7": -2.5,
+        "ch_8": -2.0
+      }
+    },
+    {
+      "id": "spatial_098",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 98",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -5.0,
+        "ch_2": -4.5,
+        "ch_3": -4.0,
+        "ch_4": -3.5,
+        "ch_5": -3.0,
+        "ch_6": -2.5,
+        "ch_7": -2.0,
+        "ch_8": -1.5,
+        "ch_9": -1.0,
+        "ch_10": -0.5,
+        "ch_11": -6.0,
+        "ch_12": -5.5
+      }
+    },
+    {
+      "id": "spatial_099",
+      "category": "spatial_audio",
+      "name": "Spatial Spatial_7_1_4 Preset 99",
+      "layout": "Spatial_7_1_4",
+      "channel_count": 8,
+      "speaker_gains": {
+        "ch_1": -4.5,
+        "ch_2": -4.0,
+        "ch_3": -3.5,
+        "ch_4": -3.0,
+        "ch_5": -2.5,
+        "ch_6": -2.0,
+        "ch_7": -1.5,
+        "ch_8": -1.0
+      }
+    },
+    {
+      "id": "spatial_100",
+      "category": "spatial_audio",
+      "name": "Spatial IMAX_12Ch Preset 100",
+      "layout": "IMAX_12Ch",
+      "channel_count": 12,
+      "speaker_gains": {
+        "ch_1": -4.0,
+        "ch_2": -3.5,
+        "ch_3": -3.0,
+        "ch_4": -2.5,
+        "ch_5": -2.0,
+        "ch_6": -1.5,
+        "ch_7": -1.0,
+        "ch_8": -0.5,
+        "ch_9": -6.0,
+        "ch_10": -5.5,
+        "ch_11": -5.0,
+        "ch_12": -4.5
+      }
+    },
+    {
+      "id": "dubbing_001",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 1",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_002",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 2",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_003",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 3",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_004",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 4",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_005",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 5",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_006",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 6",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_007",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 7",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_008",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 8",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_009",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 9",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_010",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 10",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_011",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 11",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_012",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 12",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_013",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 13",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_014",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 14",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_015",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 15",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_016",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 16",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_017",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 17",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_018",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 18",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_019",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 19",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_020",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 20",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_021",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 21",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_022",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 22",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_023",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 23",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_024",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 24",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_025",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 25",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_026",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 26",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_027",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 27",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_028",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 28",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_029",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 29",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_030",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 30",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_031",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 31",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_032",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 32",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_033",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 33",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_034",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 34",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_035",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 35",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_036",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 36",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_037",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 37",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_038",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 38",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_039",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 39",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_040",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 40",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_041",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 41",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_042",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 42",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_043",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 43",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_044",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 44",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_045",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 45",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_046",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 46",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_047",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 47",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_048",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 48",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_049",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 49",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_050",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 50",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_051",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 51",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_052",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 52",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_053",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 53",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_054",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 54",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_055",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 55",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_056",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 56",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_057",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 57",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_058",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 58",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_059",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 59",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_060",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 60",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_061",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 61",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_062",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 62",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_063",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 63",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_064",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 64",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_065",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 65",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_066",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 66",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_067",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 67",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_068",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 68",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_069",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 69",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_070",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 70",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_071",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 71",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_072",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 72",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_073",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 73",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_074",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 74",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_075",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 75",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_076",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 76",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_077",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 77",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_078",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 78",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_079",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 79",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_080",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 80",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_081",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 81",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_082",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 82",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_083",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 83",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_084",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 84",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_085",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 85",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_086",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 86",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_087",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 87",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_088",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 88",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_089",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 89",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_090",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 90",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_091",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 91",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_092",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 92",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.6
+      }
+    },
+    {
+      "id": "dubbing_093",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 93",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.7
+      }
+    },
+    {
+      "id": "dubbing_094",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 94",
+      "parameters": {
+        "pitch_shift_semitones": 0.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.8
+      }
+    },
+    {
+      "id": "dubbing_095",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 95",
+      "parameters": {
+        "pitch_shift_semitones": 1.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 7.5,
+        "de_esser_strength": 0.9
+      }
+    },
+    {
+      "id": "dubbing_096",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 96",
+      "parameters": {
+        "pitch_shift_semitones": 2.0,
+        "formant_shift": 0.95,
+        "presence_boost_db": 0.0,
+        "de_esser_strength": 0.2
+      }
+    },
+    {
+      "id": "dubbing_097",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 97",
+      "parameters": {
+        "pitch_shift_semitones": 3.0,
+        "formant_shift": 1.0,
+        "presence_boost_db": 1.5,
+        "de_esser_strength": 0.3
+      }
+    },
+    {
+      "id": "dubbing_098",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 98",
+      "parameters": {
+        "pitch_shift_semitones": -3.0,
+        "formant_shift": 1.05,
+        "presence_boost_db": 3.0,
+        "de_esser_strength": 0.4
+      }
+    },
+    {
+      "id": "dubbing_099",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 99",
+      "parameters": {
+        "pitch_shift_semitones": -2.0,
+        "formant_shift": 1.1,
+        "presence_boost_db": 4.5,
+        "de_esser_strength": 0.5
+      }
+    },
+    {
+      "id": "dubbing_100",
+      "category": "dubbing_voice",
+      "name": "Dubbing Voice Preset 100",
+      "parameters": {
+        "pitch_shift_semitones": -1.0,
+        "formant_shift": 0.9,
+        "presence_boost_db": 6.0,
+        "de_esser_strength": 0.6
+      }
+    }
+  ]
+}

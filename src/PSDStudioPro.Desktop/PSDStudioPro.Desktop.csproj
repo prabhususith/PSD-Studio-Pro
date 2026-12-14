@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>PSDStudioPro</AssemblyName>
+    <RootNamespace>PSDStudioPro.Desktop</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PSDStudioPro.Core\PSDStudioPro.Core.csproj" />
+    <ProjectReference Include="..\PSDStudioPro.Media\PSDStudioPro.Media.csproj" />
+    <ProjectReference Include="..\PSDStudioPro.Timeline\PSDStudioPro.Timeline.csproj" />
+    <ProjectReference Include="..\PSDStudioPro.Animation\PSDStudioPro.Animation.csproj" />
+    <ProjectReference Include="..\PSDStudioPro.VfxAi\PSDStudioPro.VfxAi.csproj" />
+    <ProjectReference Include="..\PSDStudioPro.Audio\PSDStudioPro.Audio.csproj" />
+    <ProjectReference Include="..\PSDStudioPro.ImageStudio\PSDStudioPro.ImageStudio.csproj" />
+  </ItemGroup>
+</Project>

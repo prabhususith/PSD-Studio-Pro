@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.gradle/
+mobile/PSDStudio.Android/app/build/
+mobile/PSDStudio.Android/build/
+mobile/PSDStudio.Android/.gradle/
+mobile/PSDStudio.Android/local.properties
+tools/
+dist/*.exe
+dist/*.zip
+dist/apk/*.apk
+dist/e2e_verify/
+*.user
+*.suo
