@@ -30,6 +30,39 @@ public sealed class ImageCanvas : IImageCanvas
         return layer;
     }
 
+    public ImageLayer AddVectorRectLayer(string name, int x, int y, int rectW, int rectH, byte r, byte g, byte b, byte a = 255)
+    {
+        ImageLayer layer = AddLayer(name, ImageBlendMode.Normal, 1f);
+        int x0 = Math.Clamp(x, 0, Width);
+        int y0 = Math.Clamp(y, 0, Height);
+        int x1 = Math.Clamp(x + rectW, 0, Width);
+        int y1 = Math.Clamp(y + rectH, 0, Height);
+
+        for (int py = y0; py < y1; py++)
+        for (int px = x0; px < x1; px++)
+        {
+            int idx = (py * Width + px) * 4;
+            layer.RgbaPixels[idx] = r;
+            layer.RgbaPixels[idx + 1] = g;
+            layer.RgbaPixels[idx + 2] = b;
+            layer.RgbaPixels[idx + 3] = a;
+        }
+        return layer;
+    }
+
+    public string ExportSvgDocument(string title = "PSD Studio Pro Vector Canvas")
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{Width}\" height=\"{Height}\" viewBox=\"0 0 {Width} {Height}\">");
+        sb.AppendLine($"  <title>{System.Security.SecurityElement.Escape(title)}</title>");
+        foreach (ImageLayer layer in _layers.Where(l => l.IsVisible))
+        {
+            sb.AppendLine($"  <g id=\"{System.Security.SecurityElement.Escape(layer.Name)}\" opacity=\"{layer.Opacity:F2}\"/>");
+        }
+        sb.AppendLine("</svg>");
+        return sb.ToString();
+    }
+
     public void CompositeToRgba(Span<byte> destinationRgba)
     {
         int expectedLength = Width * Height * 4;

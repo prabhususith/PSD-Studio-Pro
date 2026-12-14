@@ -220,6 +220,7 @@
                                 <Canvas x:Name="ScopesCanvas" Height="64" Background="#080B10" Margin="0,0,0,6"/>
                                 <WrapPanel>
                                     <Button Content="Word Captions" Padding="8,4" Margin="0,0,6,6" Click="GenerateCaptions_Click"/>
+                                    <Button Content="Export .SRT" Padding="8,4" Margin="0,0,6,6" Click="ExportSrt_Click"/>
                                     <Button Content="YT Chapters" Padding="8,4" Margin="0,0,6,6" Click="ExportChapters_Click"/>
                                 </WrapPanel>
                                 <TextBox x:Name="NleOutputLog" Height="70" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
@@ -320,6 +321,8 @@
                         <StackPanel>
                             <TextBlock Text="60/120fps Capture and Batch Transcoder" FontWeight="Bold" Margin="0,0,0,8"/>
                             <Button Content="Preview 60fps Capture Command" Padding="8,5" Margin="0,0,0,8" Click="PreviewCapture_Click"/>
+                            <Button Content="Preview OBS Multi-Source Scene" Padding="8,5" Margin="0,0,0,8" Click="PreviewSceneMixer_Click"/>
+                            <Button Content="Generate DCI DCP XML (CPL/PKL)" Padding="8,5" Margin="0,0,0,8" Click="GenerateDcpXml_Click"/>
                             <Button Content="Export Master via FFmpeg" Padding="8,5" Margin="0,0,0,8" Click="ExportMaster_Click"/>
                             <TextBox x:Name="CaptureLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource StudioBgBrush}" Foreground="{DynamicResource StudioTextPrimaryBrush}"/>
                         </StackPanel>

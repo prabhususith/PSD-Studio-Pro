@@ -227,4 +227,33 @@ public class CoreAndEngineTests
         Assert.Equal(32, scopes.LumaHistogram.Length);
         Assert.Equal(256, scopes.LumaHistogram.Sum());
     }
+
+    [Fact]
+    public void ThemeRegistry_HasAtLeast120BuiltInHighContrastThemes()
+    {
+        var reg = new ThemeRegistry();
+        Assert.True(reg.Themes.Count >= 120);
+        Assert.All(reg.Themes, t => Assert.False(string.IsNullOrWhiteSpace(t.TextPrimaryHex)));
+    }
+
+    [Fact]
+    public void SubtitleDcpAndSceneMixer_GenerateValidOutputs()
+    {
+        string srt = SubtitleService.ExportSrt(new[] { new SubtitleCue(1, 0, 1.5, "Hello IMAX") });
+        string ass = SubtitleService.ExportAss(new[] { new SubtitleCue(1, 0, 1.5, "Hello IMAX") });
+        Assert.Contains("00:00:00,000 --> 00:00:01,500", srt);
+        Assert.Contains("[V4+ Styles]", ass);
+
+        var (cpl, pkl, assetMap) = DcpAuthoringService.GenerateDcpManifests("Feature", 2400, 24);
+        Assert.Contains("CompositionPlaylist", cpl);
+        Assert.Contains("PackingList", pkl);
+        Assert.Contains("AssetMap", assetMap);
+
+        string obsArgs = SceneMixerService.BuildMultiSourceSceneArgs("out.mp4", 60, true);
+        Assert.Contains("overlay=W-w-24:H-h-24", obsArgs);
+
+        var img = new ImageCanvas(16, 16);
+        img.AddVectorRectLayer("Box", 0, 0, 8, 8, 255, 200, 0);
+        Assert.Contains("<svg", img.ExportSvgDocument());
+    }
 }

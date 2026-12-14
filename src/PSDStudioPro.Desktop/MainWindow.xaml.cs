@@ -45,7 +45,7 @@ public partial class MainWindow : Window
         ExperienceModeCombo.SelectedIndex = (int)App.ExperienceModes.CurrentMode;
         ApplyExperienceModeVisibility(App.ExperienceModes.CurrentMode);
 
-        ThemeCombo.ItemsSource = App.Themes.Themes.Take(200).ToList();
+        ThemeCombo.ItemsSource = App.Themes.Themes;
         ThemeCombo.SelectedItem = App.Themes.CurrentTheme;
         ApplyThemeBrushes(App.Themes.CurrentTheme);
 
@@ -161,10 +161,34 @@ public partial class MainWindow : Window
                 };
                 Canvas.SetLeft(rect, 130 + clip.StartSeconds * 10);
                 Canvas.SetTop(rect, y);
+                rect.MouseLeftButtonDown += (_, ev) =>
+                {
+                    // Shift clip right by 2s on click-nudge to support quick timeline positioning
+                    if (Keyboard.Modifiers == ModifierKeys.Shift)
+                    {
+                        int idx = track.Clips.IndexOf(clip);
+                        if (idx >= 0)
+                        {
+                            track.Clips[idx] = clip with { StartSeconds = clip.StartSeconds + 2.0 };
+                            RenderTimelineCanvas();
+                        }
+                        ev.Handled = true;
+                    }
+                };
                 TimelineCanvas.Children.Add(rect);
             }
             y += 34;
         }
+        var playhead = new Line
+        {
+            X1 = 130 + App.Timeline.PlayheadSeconds * 10,
+            X2 = 130 + App.Timeline.PlayheadSeconds * 10,
+            Y1 = 0,
+            Y2 = Math.Max(150, y + 10),
+            Stroke = Brushes.OrangeRed,
+            StrokeThickness = 2
+        };
+        TimelineCanvas.Children.Add(playhead);
         TimelineCanvas.Height = Math.Max(150, y + 20);
     }
 
@@ -472,17 +496,27 @@ public partial class MainWindow : Window
             sampleRgba[i + 3] = 255;
         }
         SoftwareFrameProcessor.ApplyGradeAndLut(sampleRgba, (float)LiftSlider.Value, (float)GammaSlider.Value, (float)GainSlider.Value);
-        var scopes = SoftwareFrameProcessor.ComputeScopes(sampleRgba, 48);
+        var scopes = SoftwareFrameProcessor.ComputeScopes(sampleRgba, 32);
         ScopesCanvas.Children.Clear();
-        double max = Math.Max(1, scopes.LumaHistogram.Max());
-        for (int b = 0; b < scopes.LumaHistogram.Length; b++)
+        int[] rH = scopes.RedHistogram;
+        int[] gH = scopes.GreenHistogram;
+        int[] bH = scopes.BlueHistogram;
+        double max = Math.Max(1, Math.Max(rH.Max(), Math.Max(gH.Max(), bH.Max())));
+        for (int b = 0; b < 32; b++)
         {
-            double h = (scopes.LumaHistogram[b] / max) * 58.0;
-            var bar = new Rectangle { Width = 4, Height = h, Fill = new SolidColorBrush(Color.FromArgb(200, 229, 169, 60)) };
-            Canvas.SetLeft(bar, b * 5.5);
-            Canvas.SetTop(bar, 62 - h);
-            ScopesCanvas.Children.Add(bar);
+            DrawScopeBar(b * 2.7, rH[b] / max, Color.FromArgb(210, 239, 68, 68));
+            DrawScopeBar(90 + b * 2.7, gH[b] / max, Color.FromArgb(210, 34, 197, 94));
+            DrawScopeBar(180 + b * 2.7, bH[b] / max, Color.FromArgb(210, 59, 130, 246));
         }
+    }
+
+    private void DrawScopeBar(double x, double norm, Color color)
+    {
+        double h = Math.Max(1, norm * 56.0);
+        var bar = new Rectangle { Width = 2.2, Height = h, Fill = new SolidColorBrush(color) };
+        Canvas.SetLeft(bar, x);
+        Canvas.SetTop(bar, 62 - h);
+        ScopesCanvas.Children.Add(bar);
     }
 
     private void FullscreenHud_Click(object sender, RoutedEventArgs e)
@@ -495,6 +529,22 @@ public partial class MainWindow : Window
     {
         var segs = App.Timeline.GenerateWordCaptions("PSD Studio Pro IMAX and Social Creator Suite", 0.0);
         NleOutputLog.Text = string.Join(Environment.NewLine, segs.Select(s => $"[{s.StartSeconds:F2}s - {s.EndSeconds:F2}s] {s.Word}"));
+    }
+
+    private void ExportSrt_Click(object sender, RoutedEventArgs e)
+    {
+        var segs = App.Timeline.GenerateWordCaptions("PSD Studio Pro IMAX and Social Creator Suite", 0.0);
+        var cues = segs.Select((s, i) => new SubtitleCue(i + 1, s.StartSeconds, s.EndSeconds, s.Word));
+        NleOutputLog.Text = SubtitleService.ExportSrt(cues);
+    }
+
+    private void PreviewSceneMixer_Click(object sender, RoutedEventArgs e) =>
+        CaptureLogBox.Text = $"ffmpeg {PSDStudioPro.Media.SceneMixerService.BuildMultiSourceSceneArgs(System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, "scene_pip.mp4"))}";
+
+    private void GenerateDcpXml_Click(object sender, RoutedEventArgs e)
+    {
+        var (cpl, _, _) = PSDStudioPro.Media.DcpAuthoringService.GenerateDcpManifests(_currentProject.Name, 2400, 24);
+        CaptureLogBox.Text = cpl;
     }
 
     private void ExportChapters_Click(object sender, RoutedEventArgs e) =>
@@ -562,8 +612,26 @@ public partial class MainWindow : Window
         AudioLogBox.Text = App.Spatial.GenerateAdmBwfXml("PSD Studio Pro Master", SpatialBusLayout.Atmos714, App.Spatial.Objects);
     }
 
-    private void TestAdr_Click(object sender, RoutedEventArgs e) =>
-        AudioLogBox.Text = "ADR Punch-In Countdown: " + string.Join(" - ", App.Dubbing.GetPunchInCountdown(3)) + " -> RECORD";
+    private async void TestAdr_Click(object sender, RoutedEventArgs e)
+    {
+        string countdown = string.Join(" - ", App.Dubbing.GetPunchInCountdown(3));
+        string wavPath = System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, $"adr_{DateTime.Now:HHmmss}.wav");
+        try
+        {
+            using var waveIn = new WaveInEvent { WaveFormat = new WaveFormat(48000, 16, 1) };
+            using var writer = new WaveFileWriter(wavPath, waveIn.WaveFormat);
+            waveIn.DataAvailable += (_, a) => writer.Write(a.Buffer, 0, a.BytesRecorded);
+            waveIn.StartRecording();
+            AudioLogBox.Text = $"ADR Punch-In ({countdown}) -> Recording 2s from Microphone...";
+            await Task.Delay(2000);
+            waveIn.StopRecording();
+            AudioLogBox.Text = $"ADR Recorded 2s -> {wavPath}";
+        }
+        catch (Exception ex)
+        {
+            AudioLogBox.Text = $"ADR Countdown: {countdown} -> RECORD (No mic device active: {ex.Message})";
+        }
+    }
 
     private void VerifyVfxDag_Click(object sender, RoutedEventArgs e)
     {

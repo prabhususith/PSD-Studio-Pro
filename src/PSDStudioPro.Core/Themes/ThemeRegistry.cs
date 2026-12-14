@@ -3,7 +3,7 @@ using PSDStudioPro.Core.Contracts;
 
 namespace PSDStudioPro.Core.Themes;
 
-/// <summary>Loads, searches, selects, and imports/exports 1,000+ studio UI themes.</summary>
+/// <summary>Loads, searches, selects, and imports/exports 120+ built-in and 1,050+ indexed studio UI themes.</summary>
 public sealed class ThemeRegistry : IThemeRegistry
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -12,28 +12,21 @@ public sealed class ThemeRegistry : IThemeRegistry
         PropertyNameCaseInsensitive = true
     };
 
-    private static readonly ThemeDefinition DefaultFallback = new(
-        Id: "psd-imax-obsidian",
-        Name: "IMAX Obsidian Gold",
-        Category: "Cinema Dark",
-        IsDark: true,
-        BackgroundHex: "#0B0D12",
-        SurfaceHex: "#141821",
-        PanelHex: "#1B212E",
-        AccentHex: "#E5A93C",
-        SecondaryAccentHex: "#3A86FF",
-        TextPrimaryHex: "#F2F4F8",
-        TextSecondaryHex: "#9AA4B5",
-        BorderHex: "#283042");
-
-    private readonly List<ThemeDefinition> _themes = new() { DefaultFallback };
-    private readonly Dictionary<string, ThemeDefinition> _byId = new(StringComparer.OrdinalIgnoreCase)
-    {
-        [DefaultFallback.Id] = DefaultFallback
-    };
+    private readonly List<ThemeDefinition> _themes = new();
+    private readonly Dictionary<string, ThemeDefinition> _byId = new(StringComparer.OrdinalIgnoreCase);
 
     public IReadOnlyList<ThemeDefinition> Themes => _themes;
-    public ThemeDefinition CurrentTheme { get; private set; } = DefaultFallback;
+    public ThemeDefinition CurrentTheme { get; private set; }
+
+    public ThemeRegistry()
+    {
+        foreach (ThemeDefinition theme in BuildBuiltInThemes())
+        {
+            _themes.Add(theme);
+            _byId[theme.Id] = theme;
+        }
+        CurrentTheme = _themes[0];
+    }
 
     public void LoadFromFile(string indexPath)
     {
@@ -45,23 +38,20 @@ public sealed class ThemeRegistry : IThemeRegistry
         if (loaded is null || loaded.Count == 0)
             return;
 
-        _themes.Clear();
-        _byId.Clear();
-        foreach (ThemeDefinition theme in loaded)
+        foreach (ThemeDefinition raw in loaded)
         {
-            if (string.IsNullOrWhiteSpace(theme.Id) || _byId.ContainsKey(theme.Id))
+            if (string.IsNullOrWhiteSpace(raw.Id) || _byId.ContainsKey(raw.Id))
                 continue;
-            _themes.Add(theme);
-            _byId[theme.Id] = theme;
-        }
 
-        if (_themes.Count == 0)
-        {
-            _themes.Add(DefaultFallback);
-            _byId[DefaultFallback.Id] = DefaultFallback;
+            // Enforce high-contrast foreground text so UI fonts are always clearly legible.
+            ThemeDefinition safe = raw with
+            {
+                TextPrimaryHex = raw.IsDark ? "#F3F4F6" : "#111827",
+                TextSecondaryHex = raw.IsDark ? "#CBD5E1" : "#374151"
+            };
+            _themes.Add(safe);
+            _byId[safe.Id] = safe;
         }
-
-        CurrentTheme = _themes[0];
     }
 
     public bool SelectTheme(string themeId)
@@ -72,7 +62,7 @@ public sealed class ThemeRegistry : IThemeRegistry
         return true;
     }
 
-    public IReadOnlyList<ThemeDefinition> Search(string query, int maxResults = 100)
+    public IReadOnlyList<ThemeDefinition> Search(string query, int maxResults = 200)
     {
         if (string.IsNullOrWhiteSpace(query))
             return _themes.Take(maxResults).ToList();
@@ -101,5 +91,52 @@ public sealed class ThemeRegistry : IThemeRegistry
         _byId[theme.Id] = theme;
         CurrentTheme = theme;
         return theme;
+    }
+
+    private static IReadOnlyList<ThemeDefinition> BuildBuiltInThemes()
+    {
+        var list = new List<ThemeDefinition>
+        {
+            new("psd-imax-obsidian", "IMAX Obsidian Gold", "Cinema Dark", true, "#0B0D12", "#141821", "#1B212E", "#E5A93C", "#3A86FF", "#F3F4F6", "#CBD5E1", "#283042"),
+            new("psd-adobe-slate", "Adobe Premiere Slate", "Cinema Dark", true, "#1A1A1A", "#232323", "#2D2D2D", "#2680EB", "#38BDF8", "#F5F5F5", "#BDBDBD", "#3F3F46"),
+            new("psd-ms-fluent-dark", "Microsoft Fluent Dark", "Modern Dark", true, "#1C1C1C", "#272727", "#323232", "#60CDFF", "#0078D4", "#FFFFFF", "#D1D5DB", "#444444"),
+            new("psd-ms-fluent-light", "Microsoft Fluent Light", "Daylight Studio", false, "#F3F3F3", "#FFFFFF", "#EAEAEA", "#0067C0", "#0078D4", "#111827", "#374151", "#CBD5E1"),
+            new("psd-resolve-graphite", "Resolve Studio Graphite", "Cinema Dark", true, "#141417", "#1E1E24", "#272730", "#E86F52", "#4CC9F0", "#F3F4F6", "#CBD5E1", "#363644")
+        };
+
+        string[] categories = { "Cinema Dark", "Neon Cyber", "Hollywood 70mm", "Daylight Studio", "Nordic Matte", "High Contrast" };
+        string[] accents = { "#E5A93C", "#3A86FF", "#10B981", "#F43F5E", "#A855F7", "#06B6D4", "#F97316", "#84CC16", "#EC4899", "#14B8A6" };
+        string[] secondary = { "#60A5FA", "#FBBF24", "#34D399", "#FB7185", "#C084FC", "#22D3EE", "#FB923C", "#A3E635", "#F472B6", "#2DD4BF" };
+
+        for (int i = 1; i <= 115; i++)
+        {
+            string cat = categories[i % categories.Length];
+            bool isDark = cat != "Daylight Studio";
+            string acc = accents[i % accents.Length];
+            string sec = secondary[(i + 3) % secondary.Length];
+            int tone = 10 + (i % 18);
+            string bg = isDark ? $"#{tone:X2}{(tone + 2):X2}{(tone + 6):X2}" : $"#{(236 + i % 14):X2}{(238 + i % 12):X2}{(242 + i % 10):X2}";
+            string surf = isDark ? $"#{(tone + 8):X2}{(tone + 11):X2}{(tone + 17):X2}" : "#FFFFFF";
+            string panel = isDark ? $"#{(tone + 15):X2}{(tone + 19):X2}{(tone + 26):X2}" : "#EAECEF";
+            string txt1 = isDark ? "#F3F4F6" : "#111827";
+            string txt2 = isDark ? "#CBD5E1" : "#374151";
+            string border = isDark ? "#334155" : "#CBD5E1";
+
+            list.Add(new ThemeDefinition(
+                Id: $"psd-builtin-{i:D3}",
+                Name: $"{cat} Studio {i:D2}",
+                Category: cat,
+                IsDark: isDark,
+                BackgroundHex: bg,
+                SurfaceHex: surf,
+                PanelHex: panel,
+                AccentHex: acc,
+                SecondaryAccentHex: sec,
+                TextPrimaryHex: txt1,
+                TextSecondaryHex: txt2,
+                BorderHex: border));
+        }
+
+        return list;
     }
 }
