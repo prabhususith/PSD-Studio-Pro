@@ -97,6 +97,7 @@ public sealed class ThemeRegistry : IThemeRegistry
     {
         var list = new List<ThemeDefinition>
         {
+            CreateWindowsSystemTheme(),
             new("psd-imax-obsidian", "IMAX Obsidian Gold", "Cinema Dark", true, "#0B0D12", "#141821", "#1B212E", "#E5A93C", "#3A86FF", "#F3F4F6", "#CBD5E1", "#283042"),
             new("psd-adobe-slate", "Adobe Premiere Slate", "Cinema Dark", true, "#1A1A1A", "#232323", "#2D2D2D", "#2680EB", "#38BDF8", "#F5F5F5", "#BDBDBD", "#3F3F46"),
             new("psd-ms-fluent-dark", "Microsoft Fluent Dark", "Modern Dark", true, "#1C1C1C", "#272727", "#323232", "#60CDFF", "#0078D4", "#FFFFFF", "#D1D5DB", "#444444"),
@@ -138,5 +139,30 @@ public sealed class ThemeRegistry : IThemeRegistry
         }
 
         return list;
+    }
+
+    /// <summary>Creates a Windows System Default theme matching OS light/dark preference.</summary>
+    public static ThemeDefinition CreateWindowsSystemTheme(bool? forceLight = null)
+    {
+        bool isLight = forceLight ?? DetectWindowsLightTheme();
+        return isLight
+            ? new ThemeDefinition("psd-windows-default", "Windows System Default", "System", false, "#F3F3F3", "#FFFFFF", "#E5E7EB", "#0067C0", "#0078D4", "#111827", "#374151", "#CBD5E1")
+            : new ThemeDefinition("psd-windows-default", "Windows System Default", "System", true, "#1C1C1C", "#252526", "#2D2D30", "#60CDFF", "#0078D4", "#F8FAFC", "#CBD5E1", "#3F3F46");
+    }
+
+    private static bool DetectWindowsLightTheme()
+    {
+        try
+        {
+            if (!OperatingSystem.IsWindows())
+                return false;
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            object? val = key?.GetValue("AppsUseLightTheme");
+            return val is int i && i == 1;
+        }
+        catch
+        {
+            return false;
+        }
     }
 }

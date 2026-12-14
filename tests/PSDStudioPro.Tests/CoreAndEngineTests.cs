@@ -301,5 +301,20 @@ public class CoreAndEngineTests
         string audArgs = dl.BuildYtDlpArguments(audReq);
         Assert.Contains("--audio-format mp3", audArgs);
         Assert.Contains("--audio-quality 32K", audArgs);
+        Assert.Contains("--no-playlist", audArgs);
+
+        var winSys = ThemeRegistry.CreateWindowsSystemTheme(forceLight: true);
+        Assert.Equal("psd-windows-default", winSys.Id);
+        Assert.False(winSys.IsDark);
+
+        var imgFx = new ImageConverterAndEffectsService();
+        byte[] px = new byte[4 * 4 * 4];
+        Array.Fill(px, (byte)120);
+        byte[] up = imgFx.Upscale(px, 4, 4, 2);
+        Assert.Equal(8 * 8 * 4, up.Length);
+        imgFx.ApplyEffect(up, 8, 8, ImageEffectPreset.Sepia);
+        byte[] rot = imgFx.Rotate90Clockwise(px, 4, 4);
+        Assert.Equal(px.Length, rot.Length);
+        Assert.Contains(".webp", ImageConverterAndEffectsService.SupportedExtensions);
     }
 }

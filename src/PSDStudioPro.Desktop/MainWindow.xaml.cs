@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -5,6 +6,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using Microsoft.Win32;
 using NAudio.Wave;
 using PSDStudioPro.Audio;
@@ -34,6 +36,15 @@ public partial class MainWindow : Window
     private string? _previewStreamUrl;
     private WaveOutEvent? _waveOut;
     private CancellationTokenSource? _downloadCts;
+    private readonly ObservableCollection<DownloadQueueItem> _downloadQueue = new();
+    private readonly DispatcherTimer _proPlayerTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
+    private readonly ImageConverterAndEffectsService _imageFxService = new();
+    private string? _imageFxPath;
+    private byte[]? _imageFxOriginalRgba;
+    private byte[]? _imageFxCurrentRgba;
+    private int _imageFxWidth;
+    private int _imageFxHeight;
+
     private CancellationTokenSource? _inspectCts;
 
     public MainWindow()
@@ -63,6 +74,13 @@ public partial class MainWindow : Window
         RenderFftSpectrum(new float[512]);
         Render3DViewport();
         DownloadOutputPathBox.Text = App.PathResolver.ProjectsDirectory;
+        DownloadQueueList.ItemsSource = _downloadQueue;
+        ImageEffectCombo.ItemsSource = Enum.GetValues<ImageEffectPreset>();
+        ImageEffectCombo.SelectedIndex = 0;
+        ImageTargetExtCombo.ItemsSource = ImageConverterAndEffectsService.SupportedExtensions;
+        ImageTargetExtCombo.SelectedItem = ".png";
+        _proPlayerTimer.Tick += (_, _) => UpdateProPlayerSeek();
+        _proPlayerTimer.Start();
         UpdateToolchainStatus();
     }
 
@@ -80,7 +98,10 @@ public partial class MainWindow : Window
     private void ApplyExperienceModeVisibility(ExperienceMode mode)
     {
         TabDownloader.Visibility = Visibility.Visible;
+        TabProPlayer.Visibility = Visibility.Visible;
         TabNle.Visibility = Visibility.Visible;
+        TabImageConverterFx.Visibility = App.ExperienceModes.IsFeatureEnabled(StudioFeature.BatchConverter)
+            ? Visibility.Visible : Visibility.Collapsed;
         TabImageCapture.Visibility = App.ExperienceModes.IsFeatureEnabled(StudioFeature.BatchConverter)
             ? Visibility.Visible : Visibility.Collapsed;
         TabAnimation.Visibility = App.ExperienceModes.IsFeatureEnabled(StudioFeature.Animation2D3D)
@@ -429,6 +450,15 @@ public partial class MainWindow : Window
             ApplyThemeBrushes(theme);
     }
 
+    private void ApplyWindowsDefaultTheme_Click(object sender, RoutedEventArgs e)
+    {
+        if (App.Themes.SelectTheme("psd-windows-default"))
+        {
+            ThemeCombo.SelectedItem = App.Themes.CurrentTheme;
+            ApplyThemeBrushes(App.Themes.CurrentTheme);
+        }
+    }
+
     private void SetModeBasic_Click(object sender, RoutedEventArgs e) => ExperienceModeCombo.SelectedIndex = 0;
     private void SetModeModerate_Click(object sender, RoutedEventArgs e) => ExperienceModeCombo.SelectedIndex = 1;
     private void SetModeRecommended_Click(object sender, RoutedEventArgs e) => ExperienceModeCombo.SelectedIndex = 2;
@@ -456,13 +486,13 @@ public partial class MainWindow : Window
     private void RippleDelete_Click(object sender, RoutedEventArgs e) => NleOutputLog.Text = "Ripple Delete executed on active track.";
     private void JumpStart_Click(object sender, RoutedEventArgs e) => TimecodeDisplay.Text = "00:00:00:00";
     private void ShuttleRev_Click(object sender, RoutedEventArgs e) { App.Timeline.SetShuttleRate(-2.0); ShuttleRateText.Text = "Rate: -2.0x"; }
-    private void ShuttleStop_Click(object sender, RoutedEventArgs e) { App.Timeline.SetShuttleRate(0.0); ShuttleRateText.Text = "Rate: 0.0x"; ProgramMediaElement.Pause(); _isPlaying = false; PlayPauseBtn.Content = "Play"; }
+    private void ShuttleStop_Click(object sender, RoutedEventArgs e) { App.Timeline.SetShuttleRate(0.0); ShuttleRateText.Text = "Rate: 0.0x"; ProgramMediaElement.Pause(); _isPlaying = false; PlayPauseLabel.Text = "Play"; }
     private void ShuttleFwd_Click(object sender, RoutedEventArgs e) { App.Timeline.SetShuttleRate(2.0); ShuttleRateText.Text = "Rate: 2.0x"; }
 
     private void PlayPause_Click(object sender, RoutedEventArgs e)
     {
         _isPlaying = !_isPlaying;
-        PlayPauseBtn.Content = _isPlaying ? "Pause" : "Play";
+        PlayPauseLabel.Text = _isPlaying ? "Pause" : "Play";
         if (_isPlaying) ProgramMediaElement.Play(); else ProgramMediaElement.Pause();
     }
 
@@ -979,8 +1009,119 @@ public partial class MainWindow : Window
 
     private void AddToDownloadQueue_Click(object sender, RoutedEventArgs e)
     {
-        if (!string.IsNullOrWhiteSpace(DownloadUrlBox.Text))
-            DownloadQueueList.Items.Add(DownloadUrlBox.Text.Trim());
+        string url = DownloadUrlBox.Text.Trim();
+        if (string.IsNullOrWhiteSpace(url)) return;
+        string title = string.IsNullOrWhiteSpace(DownloadMetaTitle.Text) || DownloadMetaTitle.Text.StartsWith("Paste ")
+            ? url : DownloadMetaTitle.Text;
+        _downloadQueue.Add(new DownloadQueueItem(url, BuildCurrentDownloadRequest(url), title));
+    }
+
+    private async void StartQueueItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: DownloadQueueItem item })
+            await RunQueueItemAsync(item);
+    }
+
+    private void PauseQueueItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: DownloadQueueItem item })
+        {
+            item.Cts?.Cancel();
+            item.Status = "Paused (resumable)";
+        }
+    }
+
+    private void StopQueueItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: DownloadQueueItem item })
+        {
+            item.Cts?.Cancel();
+            item.Status = "Stopped";
+            item.ProgressPercent = 0;
+        }
+    }
+
+    private async void StartAllQueue_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (DownloadQueueItem item in _downloadQueue.ToList())
+        {
+            if (item.Status != "Completed" && item.Status != "Downloading")
+                _ = RunQueueItemAsync(item);
+        }
+        await Task.CompletedTask;
+    }
+
+    private void PauseAllQueue_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (DownloadQueueItem item in _downloadQueue)
+        {
+            if (item.Status == "Downloading")
+            {
+                item.Cts?.Cancel();
+                item.Status = "Paused (resumable)";
+            }
+        }
+    }
+
+    private void StopAllQueue_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (DownloadQueueItem item in _downloadQueue)
+        {
+            item.Cts?.Cancel();
+            if (item.Status != "Completed")
+            {
+                item.Status = "Stopped";
+                item.ProgressPercent = 0;
+            }
+        }
+    }
+
+    private void ClearCompletedQueue_Click(object sender, RoutedEventArgs e)
+    {
+        foreach (DownloadQueueItem item in _downloadQueue.Where(i => i.Status == "Completed" || i.Status == "Stopped").ToList())
+            _downloadQueue.Remove(item);
+    }
+
+    private async Task RunQueueItemAsync(DownloadQueueItem item)
+    {
+        if (item.Status == "Downloading") return;
+        item.Cts?.Cancel();
+        item.Cts = new CancellationTokenSource();
+        item.Status = "Downloading";
+
+        var progress = new Progress<PSDStudioPro.Media.DownloadProgressInfo>(info =>
+        {
+            if (info.Percent >= 0)
+            {
+                item.ProgressPercent = info.Percent;
+                item.Speed = info.Speed;
+                item.Eta = info.Eta;
+            }
+        });
+
+        try
+        {
+            DownloadResult res = App.Downloader is PSDStudioPro.Media.DownloaderService svc
+                ? await svc.EnqueueDownloadWithProgressAsync(item.Request, progress, item.Cts.Token)
+                : await App.Downloader.EnqueueDownloadAsync(item.Request, item.Cts.Token);
+
+            if (res.Success)
+            {
+                item.Status = "Completed";
+                item.ProgressPercent = 100;
+                item.OutputPath = res.OutputPath;
+                _lastDownloadedPath = res.OutputPath;
+            }
+            else if (item.Status == "Downloading")
+            {
+                item.Status = $"Error: {res.ErrorMessage}";
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            if (item.Status == "Downloading")
+                item.Status = "Stopped";
+        }
     }
 
     private async void ProbeFormats_Click(object sender, RoutedEventArgs e)
@@ -1001,7 +1142,7 @@ public partial class MainWindow : Window
             {
                 var urls = await svc.ExtractEmbeddedStreamUrlsAsync(DownloadUrlBox.Text.Trim());
                 DownloadLogBox.Text = urls.Count > 0 ? string.Join(Environment.NewLine, urls) : "No direct embedded stream URLs found in page HTML.";
-                foreach (string u in urls.Take(5)) DownloadQueueList.Items.Add(u);
+                foreach (string u in urls.Take(5)) _downloadQueue.Add(new DownloadQueueItem(u, BuildCurrentDownloadRequest(u)));
             }
             catch (Exception ex) { DownloadLogBox.Text = $"Sniff error: {ex.Message}"; }
         }
@@ -1070,11 +1211,198 @@ public partial class MainWindow : Window
         string? tag = mi.Tag?.ToString();
         WorkspaceTabs.SelectedItem = tag switch
         {
+            "ProPlayer" => TabProPlayer,
             "Downloader" => TabDownloader,
+            "ImageConverterFx" => TabImageConverterFx,
             "ImageCapture" => TabImageCapture,
             "AiStudio" => TabAiStudio,
             _ => TabNle
         };
+    }
+
+    // === Inbuilt Pro Video & Audio Player ===
+    private void ProPlayerAddFiles_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFileDialog { Multiselect = true, Filter = "Video and Audio|*.mp4;*.mkv;*.mov;*.avi;*.webm;*.mp3;*.wav;*.flac;*.m4a|All Files|*.*" };
+        if (dlg.ShowDialog() != true) return;
+        foreach (string f in dlg.FileNames) ProPlayerPlaylist.Items.Add(f);
+        if (ProPlayerPlaylist.SelectedIndex < 0 && ProPlayerPlaylist.Items.Count > 0)
+        {
+            ProPlayerPlaylist.SelectedIndex = 0;
+            PlaySelectedProPlayerItem();
+        }
+    }
+
+    private void ProPlayerClear_Click(object sender, RoutedEventArgs e) { ProPlayerMedia.Stop(); ProPlayerPlaylist.Items.Clear(); ProPlayerInfoText.Text = "Playlist cleared."; }
+    private void ProPlayerPlaylist_DoubleClick(object sender, MouseButtonEventArgs e) => PlaySelectedProPlayerItem();
+    private void ProPlayerPlay_Click(object sender, RoutedEventArgs e) { if (ProPlayerMedia.Source is null) PlaySelectedProPlayerItem(); else ProPlayerMedia.Play(); }
+    private void ProPlayerPause_Click(object sender, RoutedEventArgs e) => ProPlayerMedia.Pause();
+    private void ProPlayerStop_Click(object sender, RoutedEventArgs e) => ProPlayerMedia.Stop();
+
+    private void ProPlayerPrev_Click(object sender, RoutedEventArgs e)
+    {
+        if (ProPlayerPlaylist.Items.Count == 0) return;
+        ProPlayerPlaylist.SelectedIndex = Math.Max(0, ProPlayerPlaylist.SelectedIndex - 1);
+        PlaySelectedProPlayerItem();
+    }
+
+    private void ProPlayerNext_Click(object sender, RoutedEventArgs e)
+    {
+        if (ProPlayerPlaylist.Items.Count == 0) return;
+        ProPlayerPlaylist.SelectedIndex = (ProPlayerPlaylist.SelectedIndex + 1) % ProPlayerPlaylist.Items.Count;
+        PlaySelectedProPlayerItem();
+    }
+
+    private void ProPlayerMedia_Ended(object sender, RoutedEventArgs e) => ProPlayerNext_Click(sender, e);
+
+    private async void PlaySelectedProPlayerItem()
+    {
+        if (ProPlayerPlaylist.SelectedItem is not string path || !File.Exists(path)) return;
+        ProPlayerMedia.Source = new Uri(path);
+        ProPlayerMedia.Volume = ProPlayerVolSlider.Value;
+        ProPlayerMedia.Play();
+        try
+        {
+            MediaProbeResult info = await App.MediaEngine.ProbeAsync(path);
+            ProPlayerInfoText.Text = $"{System.IO.Path.GetFileName(path)} | {info.Width}x{info.Height} @ {info.Fps:F2}fps | {info.VideoCodec}/{info.AudioCodec} ({info.SampleRate}Hz)";
+        }
+        catch { ProPlayerInfoText.Text = System.IO.Path.GetFileName(path); }
+    }
+
+    private void ProPlayerSpeed_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (IsLoaded && ProPlayerSpeedCombo.SelectedItem is ComboBoxItem ci && double.TryParse(ci.Tag?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double r))
+            ProPlayerMedia.SpeedRatio = r;
+    }
+
+    private void ProPlayerVol_Changed(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (IsLoaded) ProPlayerMedia.Volume = ProPlayerVolSlider.Value;
+    }
+
+    private void ProPlayerSeek_MouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!ProPlayerMedia.NaturalDuration.HasTimeSpan) return;
+        double total = ProPlayerMedia.NaturalDuration.TimeSpan.TotalSeconds;
+        double target = App.MediaEngine.ComputeSeekPositionSeconds(e.GetPosition(ProPlayerSeekTrack).X, ProPlayerSeekTrack.ActualWidth, total);
+        ProPlayerMedia.Position = TimeSpan.FromSeconds(target);
+        UpdateProPlayerSeek();
+    }
+
+    private void UpdateProPlayerSeek()
+    {
+        if (!ProPlayerMedia.NaturalDuration.HasTimeSpan) return;
+        double total = ProPlayerMedia.NaturalDuration.TimeSpan.TotalSeconds;
+        double pos = ProPlayerMedia.Position.TotalSeconds;
+        if (total > 0 && ProPlayerSeekTrack.ActualWidth > 0)
+            ProPlayerSeekFill.Width = Math.Clamp((pos / total) * ProPlayerSeekTrack.ActualWidth, 0, ProPlayerSeekTrack.ActualWidth);
+        ProPlayerTimeText.Text = $"{ProPlayerMedia.Position:mm\\:ss} / {ProPlayerMedia.NaturalDuration.TimeSpan:mm\\:ss}";
+    }
+
+    private void ProPlayerFullscreen_Click(object sender, RoutedEventArgs e) => new PlayerHudWindow(ProPlayerMedia.Source).ShowDialog();
+
+    // === Universal Image Converter, Upscaler & Pro Effects ===
+    private void OpenImageFx_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFileDialog { Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tiff;*.webp;*.ico;*.tga|All Files|*.*" };
+        if (dlg.ShowDialog() != true) return;
+        _imageFxPath = dlg.FileName;
+        var bmp = new BitmapImage(new Uri(_imageFxPath));
+        var fmt = new FormatConvertedBitmap(bmp, PixelFormats.Bgra32, null, 0);
+        _imageFxWidth = fmt.PixelWidth;
+        _imageFxHeight = fmt.PixelHeight;
+        _imageFxOriginalRgba = new byte[_imageFxWidth * _imageFxHeight * 4];
+        fmt.CopyPixels(_imageFxOriginalRgba, _imageFxWidth * 4, 0);
+        _imageFxCurrentRgba = (byte[])_imageFxOriginalRgba.Clone();
+        ImageFxStatusText.Text = $"Loaded: {System.IO.Path.GetFileName(_imageFxPath)} ({_imageFxWidth}x{_imageFxHeight})";
+        RenderImageFxPreview();
+    }
+
+    private void ImageFxFilter_Changed(object sender, SelectionChangedEventArgs e) => RecomputeImageFx();
+    private void ImageFxSlider_Changed(object sender, RoutedPropertyChangedEventArgs<double> e) => RecomputeImageFx();
+
+    private void RecomputeImageFx()
+    {
+        if (!IsLoaded || _imageFxOriginalRgba is null) return;
+        _imageFxCurrentRgba = (byte[])_imageFxOriginalRgba.Clone();
+        if (ImageEffectCombo.SelectedItem is ImageEffectPreset preset && preset != ImageEffectPreset.None)
+            _imageFxService.ApplyEffect(_imageFxCurrentRgba, _imageFxWidth, _imageFxHeight, preset);
+        _imageFxService.AdjustBrightnessContrast(_imageFxCurrentRgba, (float)ImageBrightSlider.Value, (float)ImageContrastSlider.Value);
+        RenderImageFxPreview();
+    }
+
+    private void RotateImageFx_Click(object sender, RoutedEventArgs e)
+    {
+        if (_imageFxCurrentRgba is null) return;
+        _imageFxCurrentRgba = _imageFxService.Rotate90Clockwise(_imageFxCurrentRgba, _imageFxWidth, _imageFxHeight);
+        (_imageFxWidth, _imageFxHeight) = (_imageFxHeight, _imageFxWidth);
+        RenderImageFxPreview();
+    }
+
+    private void FlipHImageFx_Click(object sender, RoutedEventArgs e)
+    {
+        if (_imageFxCurrentRgba is null) return;
+        _imageFxService.FlipHorizontal(_imageFxCurrentRgba, _imageFxWidth, _imageFxHeight);
+        RenderImageFxPreview();
+    }
+
+    private void FlipVImageFx_Click(object sender, RoutedEventArgs e)
+    {
+        if (_imageFxCurrentRgba is null) return;
+        _imageFxService.FlipVertical(_imageFxCurrentRgba, _imageFxWidth, _imageFxHeight);
+        RenderImageFxPreview();
+    }
+
+    private void ResetImageFx_Click(object sender, RoutedEventArgs e)
+    {
+        if (_imageFxOriginalRgba is null) return;
+        ImageEffectCombo.SelectedIndex = 0;
+        ImageBrightSlider.Value = 0;
+        ImageContrastSlider.Value = 1.0;
+        _imageFxCurrentRgba = (byte[])_imageFxOriginalRgba.Clone();
+        RenderImageFxPreview();
+    }
+
+    private void RenderImageFxPreview()
+    {
+        if (_imageFxCurrentRgba is null || _imageFxWidth <= 0 || _imageFxHeight <= 0) return;
+        ImageFxPreview.Source = BitmapSource.Create(_imageFxWidth, _imageFxHeight, 96, 96, PixelFormats.Bgra32, null, _imageFxCurrentRgba, _imageFxWidth * 4);
+    }
+
+    private async void ConvertAndSaveImage_Click(object sender, RoutedEventArgs e)
+    {
+        if (_imageFxCurrentRgba is null) return;
+        string ext = ImageTargetExtCombo.SelectedItem?.ToString() ?? ".png";
+        var dlg = new SaveFileDialog { Filter = $"Target Image (*{ext})|*{ext}|All Files|*.*", FileName = $"PSD_Converted{ext}" };
+        if (dlg.ShowDialog() != true) return;
+
+        int scale = int.TryParse((ImageUpscaleCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out int s) ? s : 1;
+        byte[] finalPixels = scale > 1
+            ? _imageFxService.Upscale(_imageFxCurrentRgba, _imageFxWidth, _imageFxHeight, scale)
+            : _imageFxCurrentRgba;
+        int outW = _imageFxWidth * scale;
+        int outH = _imageFxHeight * scale;
+
+        string tmpPng = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"psd_img_{Guid.NewGuid():N}.png");
+        try
+        {
+            var bmp = BitmapSource.Create(outW, outH, 96, 96, PixelFormats.Bgra32, null, finalPixels, outW * 4);
+            var enc = new PngBitmapEncoder();
+            enc.Frames.Add(BitmapFrame.Create(bmp));
+            using (var fs = File.Create(tmpPng)) enc.Save(fs);
+
+            if (ext.Equals(".png", StringComparison.OrdinalIgnoreCase))
+            {
+                File.Copy(tmpPng, dlg.FileName, true);
+                ImageFxStatusText.Text = $"Saved {outW}x{outH} PNG -> {dlg.FileName}";
+            }
+            else
+            {
+                bool ok = await _imageFxService.ConvertViaFfmpegAsync(tmpPng, dlg.FileName, outW, outH, App.MediaEngine.ResolveFfmpegExecutable());
+                ImageFxStatusText.Text = ok ? $"Converted {outW}x{outH} {ext} -> {dlg.FileName}" : $"FFmpeg conversion to {ext} failed.";
+            }
+        }
+        finally { if (File.Exists(tmpPng)) File.Delete(tmpPng); }
     }
 
     private void CheckToolchain_Click(object sender, RoutedEventArgs e) =>

@@ -14,6 +14,20 @@
         <SolidColorBrush x:Key="StudioBorderBrush" Color="#334155"/>
         <FontFamily x:Key="StudioFontFamily">Segoe UI</FontFamily>
 
+        <!-- Crisp Vector Icons (Zero Emojis) -->
+        <Geometry x:Key="IconPlay">M8,5 L19,12 L8,19 Z</Geometry>
+        <Geometry x:Key="IconPause">M6,5 H10 V19 H6 Z M14,5 H18 V19 H14 Z</Geometry>
+        <Geometry x:Key="IconStop">M6,6 H18 V18 H6 Z</Geometry>
+        <Geometry x:Key="IconDownload">M12,3 V15 M7,10 L12,15 L17,10 M5,19 H19</Geometry>
+        <Geometry x:Key="IconFolder">M3,6 H9 L11,8 H21 V19 H3 Z</Geometry>
+        <Geometry x:Key="IconFilm">M4,5 H20 V19 H4 Z M8,5 V19 M16,5 V19 M4,10 H8 M16,10 H20 M4,14 H8 M16,14 H20</Geometry>
+        <Geometry x:Key="IconMusic">M9,17 A2.5,2.5 0 1,1 6.5,14.5 A2.5,2.5 0 0,1 9,17 Z M9,17 V6 L19,4 V15 M19,15 A2.5,2.5 0 1,1 16.5,12.5 A2.5,2.5 0 0,1 19,15 Z</Geometry>
+        <Geometry x:Key="IconImage">M3,5 H21 V19 H3 Z M7,16 L11,11 L14,14 L17,10 L20,16</Geometry>
+        <Geometry x:Key="IconSave">M5,4 H17 L20,7 V20 H4 V4 Z M8,4 V9 H15 V4 M8,14 H16 V20 H8 Z</Geometry>
+        <Geometry x:Key="IconScissors">M6,7 A2.5,2.5 0 1,1 6,12 A2.5,2.5 0 1,1 6,7 Z M6,14 A2.5,2.5 0 1,1 6,19 A2.5,2.5 0 1,1 6,14 Z M8,10 L19,17 M8,16 L19,9</Geometry>
+        <Geometry x:Key="IconSliders">M4,7 H20 M4,12 H20 M4,17 H20 M9,5 V9 M15,10 V14 M11,15 V19</Geometry>
+        <Geometry x:Key="IconPalette">M12,3 A9,9 0 1,0 21,12 C21,10.5 19.5,10 18,10 H16 A2,2 0 0,1 14,8 V6 C14,4 13,3 12,3 Z</Geometry>
+
         <Style TargetType="Window">
             <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
             <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>

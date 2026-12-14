@@ -74,10 +74,20 @@ public sealed partial class DownloaderService : IDownloaderService
         if (request.RemoveSponsorBlock)
             args.Add("--sponsorblock-remove all");
         if (!string.IsNullOrWhiteSpace(request.PlaylistItems))
+        {
+            args.Add("--yes-playlist");
             args.Add($"--playlist-items \"{request.PlaylistItems.Trim()}\"");
+        }
+        else
+        {
+            // Prevent downloading entire Mix/Playlist when a single video URL contains &list=...
+            args.Add("--no-playlist");
+        }
         if (request.UseAria2c)
             args.Add("--downloader aria2c");
 
+        args.Add("--continue");
+        args.Add("--no-mtime");
         args.Add($"\"{request.Url}\"");
         return string.Join(" ", args);
     }
