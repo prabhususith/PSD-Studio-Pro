@@ -382,19 +382,49 @@
                             <TextBox x:Name="DownloadOutputPathBox" Height="28" VerticalContentAlignment="Center"/>
                         </DockPanel>
 
-                        <!-- Auto-Inspected Thumbnail & Media Info Card -->
+                        <!-- Auto-Inspected Thumbnail & Playable Video Preview Card -->
                         <Border Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,8">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="210"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Border Grid.Column="0" Height="90" Background="#05070A" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1">
-                                    <Image x:Name="DownloadThumbnailImage" Stretch="Uniform"/>
-                                </Border>
+                                <StackPanel Grid.Column="0">
+                                    <Border Height="118" Background="#05070A" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1">
+                                        <Grid>
+                                            <Image x:Name="DownloadThumbnailImage" Stretch="Uniform"/>
+                                            <MediaElement x:Name="DownloadPreviewMedia" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform" Visibility="Collapsed"/>
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                        <Button x:Name="PlayPreviewBtn" Content="Play Preview" Padding="8,2" Margin="0,0,4,0" Click="PlayDownloadPreview_Click"/>
+                                        <Button Content="Stop" Padding="8,2" Click="StopDownloadPreview_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock x:Name="DownloadMetaTitle" Text="Paste a URL above to auto-load thumbnail, resolutions (240p-16K), FPS, and audio rates" FontWeight="Bold" TextWrapping="Wrap"/>
-                                    <TextBlock x:Name="DownloadMetaSub" Text="Waiting for URL..." Foreground="{DynamicResource StudioTextSecondaryBrush}" FontSize="11.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="DownloadMetaTitle" Text="Paste a URL above to auto-load thumbnail, preview video, resolutions (240p-16K), FPS, and audio rates" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="DownloadMetaSub" Text="Waiting for URL..." Foreground="{DynamicResource StudioTextSecondaryBrush}" FontSize="11.5" Margin="0,4,0,6" TextWrapping="Wrap"/>
+                                    <WrapPanel>
+                                        <TextBlock Text="Quick Preset Tier:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <ComboBox x:Name="DownloadPresetTierCombo" Width="210" SelectionChanged="DownloadPresetTierCombo_SelectionChanged">
+                                            <ComboBoxItem Content="Video: 16K Master (8640p)" Tag="video:mp4:8640:320"/>
+                                            <ComboBoxItem Content="Video: 8K UltraHD (4320p)" Tag="video:mp4:4320:320"/>
+                                            <ComboBoxItem Content="Video: 4K UltraHD (2160p)" Tag="video:mp4:2160:320"/>
+                                            <ComboBoxItem Content="Video: 2K QHD (1440p)" Tag="video:mp4:1440:256"/>
+                                            <ComboBoxItem Content="Video: Full HD (1080p)" Tag="video:mp4:1080:192" IsSelected="True"/>
+                                            <ComboBoxItem Content="Video: HD (720p)" Tag="video:mp4:720:192"/>
+                                            <ComboBoxItem Content="Video: SD (480p)" Tag="video:mp4:480:128"/>
+                                            <ComboBoxItem Content="Video: Low SD (360p)" Tag="video:mp4:360:96"/>
+                                            <ComboBoxItem Content="Video: Mobile SD (240p)" Tag="video:mp4:240:64"/>
+                                            <ComboBoxItem Content="Audio: Lossless FLAC" Tag="audio:flac:0:320"/>
+                                            <ComboBoxItem Content="Audio: Lossless WAV" Tag="audio:wav:0:320"/>
+                                            <ComboBoxItem Content="Audio: Studio MP3 (320 kbps)" Tag="audio:mp3:0:320"/>
+                                            <ComboBoxItem Content="Audio: High MP3 (192 kbps)" Tag="audio:mp3:0:192"/>
+                                            <ComboBoxItem Content="Audio: Standard MP3 (128 kbps)" Tag="audio:mp3:0:128"/>
+                                            <ComboBoxItem Content="Audio: Compact MP3 (64 kbps)" Tag="audio:mp3:0:64"/>
+                                            <ComboBoxItem Content="Audio: Voice MP3 (32 kbps)" Tag="audio:mp3:0:32"/>
+                                        </ComboBox>
+                                    </WrapPanel>
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -459,10 +489,12 @@
                             <TextBlock Text="Playlist:" VerticalAlignment="Center" Margin="4,0,4,6"/>
                             <TextBox x:Name="PlaylistItemsBox" Width="64" ToolTip="e.g. 1-5" Margin="0,0,8,6"/>
                             <CheckBox x:Name="SponsorBlockCheck" Content="SponsorBlock" Margin="0,0,10,6"/>
-                            <CheckBox x:Name="Aria2cCheck" Content="aria2c" Margin="0,0,8,6"/>
+                            <CheckBox x:Name="Aria2cCheck" Content="aria2c" Margin="0,0,10,6"/>
+                            <CheckBox x:Name="AutoDownloadCheck" Content="Auto Download on Paste" Margin="0,0,8,6"/>
                         </WrapPanel>
                         <WrapPanel Margin="0,0,0,8">
                             <Button Content="Inspect URL" Margin="0,0,6,6" Click="InspectUrl_Click"/>
+                            <Button Content="Auto Download" Margin="0,0,6,6" Click="AutoDownloadNow_Click"/>
                             <Button Content="Build Command" Margin="0,0,6,6" Click="BuildDownloadCmd_Click"/>
                             <Button Content="Probe Formats (-F)" Margin="0,0,6,6" Click="ProbeFormats_Click"/>
                             <Button Content="Sniff Embedded" Margin="0,0,6,6" Click="SniffEmbedded_Click"/>

@@ -31,6 +31,7 @@ public partial class MainWindow : Window
     private double _yaw3D = 0.45;
     private double _pitch3D = 0.35;
     private string? _lastDownloadedPath;
+    private string? _previewStreamUrl;
     private WaveOutEvent? _waveOut;
     private CancellationTokenSource? _downloadCts;
     private CancellationTokenSource? _inspectCts;
@@ -836,20 +837,28 @@ public partial class MainWindow : Window
     private async Task InspectUrlInternalAsync(string url, CancellationToken ct)
     {
         if (App.Downloader is not PSDStudioPro.Media.DownloaderService svc) return;
-        DownloadMetaTitle.Text = "Inspecting URL (thumbnail, 240p-16K formats, FPS, audio)...";
+        DownloadMetaTitle.Text = "Inspecting URL (thumbnail, preview stream, 240p-16K formats, FPS)...";
         DownloadMetaSub.Text = url;
+        _previewStreamUrl = null;
+        StopDownloadPreview_Click(this, new RoutedEventArgs());
+
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeoutCts.CancelAfter(TimeSpan.FromSeconds(25));
+
         try
         {
-            var meta = await svc.InspectMediaUrlAsync(url, ct);
+            var meta = await svc.InspectMediaUrlAsync(url, timeoutCts.Token);
             DownloadMetaTitle.Text = meta.Title;
+            _previewStreamUrl = meta.PreviewStreamUrl;
             string heightsText = meta.AvailableHeights.Count > 0 ? string.Join(", ", meta.AvailableHeights.Select(h => $"{h}p")) : "Auto";
             string fpsText = meta.AvailableFpsRates.Count > 0 ? string.Join(", ", meta.AvailableFpsRates.Select(f => $"{f}fps")) : "Auto";
-            DownloadMetaSub.Text = $"Uploader: {meta.Uploader} | Duration: {TimeSpan.FromSeconds(meta.DurationSeconds):mm\\:ss} | Resolutions: {heightsText} | FPS: {fpsText}";
+            string previewStatus = string.IsNullOrWhiteSpace(_previewStreamUrl) ? "Thumbnail Ready" : "Preview Ready";
+            DownloadMetaSub.Text = $"Uploader: {meta.Uploader} | {TimeSpan.FromSeconds(meta.DurationSeconds):mm\\:ss} | {previewStatus} | Res: {heightsText} | FPS: {fpsText}";
 
             if (!string.IsNullOrWhiteSpace(meta.ThumbnailUrl))
             {
-                using var http = new System.Net.Http.HttpClient();
-                byte[] imgBytes = await http.GetByteArrayAsync(meta.ThumbnailUrl, ct);
+                using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+                byte[] imgBytes = await http.GetByteArrayAsync(meta.ThumbnailUrl, timeoutCts.Token);
                 using var ms = new MemoryStream(imgBytes);
                 var bmp = new BitmapImage();
                 bmp.BeginInit();
@@ -859,12 +868,74 @@ public partial class MainWindow : Window
                 bmp.Freeze();
                 DownloadThumbnailImage.Source = bmp;
             }
+
+            if (AutoDownloadCheck.IsChecked == true && !ct.IsCancellationRequested)
+                _ = ExecuteSingleDownloadAsync(url);
+        }
+        catch (OperationCanceledException)
+        {
+            DownloadMetaTitle.Text = "Inspection cancelled or timed out.";
         }
         catch (Exception ex)
         {
             DownloadMetaTitle.Text = "URL Inspection Note";
             DownloadMetaSub.Text = ex.Message;
         }
+    }
+
+    private void PlayDownloadPreview_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_previewStreamUrl))
+        {
+            DownloadMetaSub.Text = "No direct preview stream URL available yet. Paste a URL or click Inspect URL first.";
+            return;
+        }
+        DownloadPreviewMedia.Visibility = Visibility.Visible;
+        DownloadPreviewMedia.Source = new Uri(_previewStreamUrl);
+        DownloadPreviewMedia.Play();
+    }
+
+    private void StopDownloadPreview_Click(object sender, RoutedEventArgs e)
+    {
+        DownloadPreviewMedia.Stop();
+        DownloadPreviewMedia.Source = null;
+        DownloadPreviewMedia.Visibility = Visibility.Collapsed;
+    }
+
+    private void DownloadPresetTierCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded || DownloadPresetTierCombo.SelectedItem is not ComboBoxItem item) return;
+        string? tag = item.Tag?.ToString();
+        if (string.IsNullOrWhiteSpace(tag)) return;
+
+        string[] parts = tag.Split(':');
+        if (parts.Length != 4) return;
+        string fmtTag = $"{parts[0]}:{parts[1]}";
+        SelectComboByTag(DownloadFormatCombo, fmtTag);
+        SelectComboByTag(DownloadResCombo, parts[2]);
+        SelectComboByTag(DownloadAudioRateCombo, parts[3]);
+    }
+
+    private static void SelectComboByTag(ComboBox combo, string tagValue)
+    {
+        foreach (object item in combo.Items)
+        {
+            if (item is ComboBoxItem ci && string.Equals(ci.Tag?.ToString(), tagValue, StringComparison.OrdinalIgnoreCase))
+            {
+                combo.SelectedItem = ci;
+                return;
+            }
+        }
+    }
+
+    private async void AutoDownloadNow_Click(object sender, RoutedEventArgs e)
+    {
+        string url = DownloadUrlBox.Text.Trim();
+        if (string.IsNullOrWhiteSpace(url)) return;
+        _inspectCts?.Cancel();
+        _inspectCts = new CancellationTokenSource();
+        await InspectUrlInternalAsync(url, _inspectCts.Token);
+        await ExecuteSingleDownloadAsync(url);
     }
 
     private DownloadRequest BuildCurrentDownloadRequest(string url)

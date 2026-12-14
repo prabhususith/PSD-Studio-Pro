@@ -63,8 +63,12 @@ public sealed class MediaEngine : IMediaEngine
         };
 
         using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start ffprobe.");
-        string stdout = await proc.StandardOutput.ReadToEndAsync(ct);
+        using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+        Task<string> outTask = proc.StandardOutput.ReadToEndAsync(ct);
+        Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
+        await Task.WhenAll(outTask, errTask);
         await proc.WaitForExitAsync(ct);
+        string stdout = outTask.Result;
 
         if (proc.ExitCode != 0 || string.IsNullOrWhiteSpace(stdout))
             throw new InvalidOperationException($"ffprobe failed with exit code {proc.ExitCode}.");
@@ -131,6 +135,8 @@ public sealed class MediaEngine : IMediaEngine
         };
 
         using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start ffmpeg.");
+        using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+        _ = proc.StandardError.ReadToEndAsync(ct);
         await proc.WaitForExitAsync(ct);
         return proc.ExitCode == 0;
     }

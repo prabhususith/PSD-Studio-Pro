@@ -13,6 +13,7 @@ public sealed record MediaUrlMetadata(
     string Uploader,
     double DurationSeconds,
     string ThumbnailUrl,
+    string? PreviewStreamUrl,
     IReadOnlyList<int> AvailableHeights,
     IReadOnlyList<int> AvailableFpsRates);
 
@@ -93,45 +94,63 @@ public sealed partial class DownloaderService : IDownloaderService
 
     public async Task<MediaUrlMetadata> InspectMediaUrlAsync(string url, CancellationToken ct = default)
     {
-        var psi = new ProcessStartInfo
+        return await Task.Run(async () =>
         {
-            FileName = ResolveYtDlp(),
-            Arguments = $"--dump-single-json --no-warnings --skip-download --no-playlist \"{url}\"",
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-            CreateNoWindow = true
-        };
-
-        using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Unable to launch yt-dlp.");
-        string json = await proc.StandardOutput.ReadToEndAsync(ct);
-        string err = await proc.StandardError.ReadToEndAsync(ct);
-        await proc.WaitForExitAsync(ct);
-
-        if (proc.ExitCode != 0 || string.IsNullOrWhiteSpace(json))
-            throw new InvalidOperationException(string.IsNullOrWhiteSpace(err) ? "Metadata probe failed." : err);
-
-        using JsonDocument doc = JsonDocument.Parse(json);
-        JsonElement root = doc.RootElement;
-        string title = root.TryGetProperty("title", out var tEl) ? tEl.GetString() ?? "Untitled" : "Untitled";
-        string uploader = root.TryGetProperty("uploader", out var uEl) ? uEl.GetString() ?? "Unknown" : "Unknown";
-        double dur = root.TryGetProperty("duration", out var dEl) && dEl.TryGetDouble(out double d) ? d : 0;
-        string thumb = root.TryGetProperty("thumbnail", out var thEl) ? thEl.GetString() ?? string.Empty : string.Empty;
-
-        var heights = new SortedSet<int>();
-        var fpsRates = new SortedSet<int>();
-        if (root.TryGetProperty("formats", out var formats) && formats.ValueKind == JsonValueKind.Array)
-        {
-            foreach (JsonElement f in formats.EnumerateArray())
+            var psi = new ProcessStartInfo
             {
-                if (f.TryGetProperty("height", out var hEl) && hEl.ValueKind == JsonValueKind.Number && hEl.TryGetInt32(out int h) && h >= 144)
-                    heights.Add(h);
-                if (f.TryGetProperty("fps", out var fEl) && fEl.ValueKind == JsonValueKind.Number && fEl.TryGetDouble(out double fps) && fps >= 10)
-                    fpsRates.Add((int)Math.Round(fps));
-            }
-        }
+                FileName = ResolveYtDlp(),
+                Arguments = $"--dump-single-json --no-warnings --skip-download --no-playlist \"{url}\"",
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
 
-        return new MediaUrlMetadata(title, uploader, dur, thumb, heights.ToList(), fpsRates.ToList());
+            using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Unable to launch yt-dlp.");
+            using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+
+            Task<string> outTask = proc.StandardOutput.ReadToEndAsync(ct);
+            Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
+            await Task.WhenAll(outTask, errTask);
+            await proc.WaitForExitAsync(ct);
+
+            string json = outTask.Result;
+            string err = errTask.Result;
+            if (proc.ExitCode != 0 || string.IsNullOrWhiteSpace(json))
+                throw new InvalidOperationException(string.IsNullOrWhiteSpace(err) ? "Metadata probe failed." : err);
+
+            using JsonDocument doc = JsonDocument.Parse(json);
+            JsonElement root = doc.RootElement;
+            string title = root.TryGetProperty("title", out var tEl) ? tEl.GetString() ?? "Untitled" : "Untitled";
+            string uploader = root.TryGetProperty("uploader", out var uEl) ? uEl.GetString() ?? "Unknown" : "Unknown";
+            double dur = root.TryGetProperty("duration", out var dEl) && dEl.TryGetDouble(out double d) ? d : 0;
+            string thumb = root.TryGetProperty("thumbnail", out var thEl) ? thEl.GetString() ?? string.Empty : string.Empty;
+            string? previewUrl = root.TryGetProperty("url", out var pEl) ? pEl.GetString() : null;
+
+            var heights = new SortedSet<int>();
+            var fpsRates = new SortedSet<int>();
+            if (root.TryGetProperty("formats", out var formats) && formats.ValueKind == JsonValueKind.Array)
+            {
+                foreach (JsonElement f in formats.EnumerateArray())
+                {
+                    if (f.TryGetProperty("height", out var hEl) && hEl.ValueKind == JsonValueKind.Number && hEl.TryGetInt32(out int h) && h >= 144)
+                        heights.Add(h);
+                    if (f.TryGetProperty("fps", out var fEl) && fEl.ValueKind == JsonValueKind.Number && fEl.TryGetDouble(out double fps) && fps >= 10)
+                        fpsRates.Add((int)Math.Round(fps));
+
+                    if (string.IsNullOrWhiteSpace(previewUrl) &&
+                        f.TryGetProperty("ext", out var extEl) && extEl.GetString() == "mp4" &&
+                        f.TryGetProperty("acodec", out var acEl) && acEl.GetString() != "none" &&
+                        f.TryGetProperty("vcodec", out var vcEl) && vcEl.GetString() != "none" &&
+                        f.TryGetProperty("url", out var fUrlEl))
+                    {
+                        previewUrl = fUrlEl.GetString();
+                    }
+                }
+            }
+
+            return new MediaUrlMetadata(title, uploader, dur, thumb, previewUrl, heights.ToList(), fpsRates.ToList());
+        }, ct);
     }
 
     public Task<DownloadResult> EnqueueDownloadAsync(DownloadRequest request, CancellationToken ct = default) =>
@@ -162,59 +181,70 @@ public sealed partial class DownloaderService : IDownloaderService
             CreateNoWindow = true
         };
 
-        try
+        return await Task.Run(async () =>
         {
-            using var proc = Process.Start(psi);
-            if (proc is null)
-                return new DownloadResult(false, string.Empty, string.Empty, "Unable to launch yt-dlp.");
-
-            string lastOutPath = request.OutputDirectory;
-            while (!proc.StandardOutput.EndOfStream)
+            try
             {
-                ct.ThrowIfCancellationRequested();
-                string? line = await proc.StandardOutput.ReadLineAsync(ct);
-                if (line is null) continue;
+                using var proc = Process.Start(psi);
+                if (proc is null)
+                    return new DownloadResult(false, string.Empty, string.Empty, "Unable to launch yt-dlp.");
 
-                if (line.Contains("Destination:", StringComparison.OrdinalIgnoreCase))
-                    lastOutPath = line.Split("Destination:", 2)[1].Trim();
-                else if (line.Contains("Merging formats into", StringComparison.OrdinalIgnoreCase))
-                    lastOutPath = line.Split("Merging formats into", 2)[1].Trim().Trim('"');
+                using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+                Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
 
-                if (TryParseProgress(line, out DownloadProgressInfo? info) && info is not null)
-                    progress?.Report(info);
-                else
-                    progress?.Report(new DownloadProgressInfo(-1, string.Empty, string.Empty, line));
+                string lastOutPath = request.OutputDirectory;
+                while (!proc.StandardOutput.EndOfStream)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    string? line = await proc.StandardOutput.ReadLineAsync(ct);
+                    if (line is null) continue;
+
+                    if (line.Contains("Destination:", StringComparison.OrdinalIgnoreCase))
+                        lastOutPath = line.Split("Destination:", 2)[1].Trim();
+                    else if (line.Contains("Merging formats into", StringComparison.OrdinalIgnoreCase))
+                        lastOutPath = line.Split("Merging formats into", 2)[1].Trim().Trim('"');
+
+                    if (TryParseProgress(line, out DownloadProgressInfo? info) && info is not null)
+                        progress?.Report(info);
+                    else
+                        progress?.Report(new DownloadProgressInfo(-1, string.Empty, string.Empty, line));
+                }
+
+                string stderr = await errTask;
+                await proc.WaitForExitAsync(ct);
+
+                return proc.ExitCode == 0
+                    ? new DownloadResult(true, lastOutPath, uri.Host, null)
+                    : new DownloadResult(false, string.Empty, uri.Host, stderr);
             }
-
-            string stderr = await proc.StandardError.ReadToEndAsync(ct);
-            await proc.WaitForExitAsync(ct);
-
-            return proc.ExitCode == 0
-                ? new DownloadResult(true, lastOutPath, uri.Host, null)
-                : new DownloadResult(false, string.Empty, uri.Host, stderr);
-        }
-        catch (Exception ex)
-        {
-            return new DownloadResult(false, string.Empty, uri.Host, ex.Message);
-        }
+            catch (Exception ex)
+            {
+                return new DownloadResult(false, string.Empty, uri.Host, ex.Message);
+            }
+        }, ct);
     }
 
     public async Task<string> ProbeFormatsAsync(string url, CancellationToken ct = default)
     {
-        var psi = new ProcessStartInfo
+        return await Task.Run(async () =>
         {
-            FileName = ResolveYtDlp(),
-            Arguments = $"--no-warnings -F \"{url}\"",
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-            CreateNoWindow = true
-        };
-        using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Unable to launch yt-dlp.");
-        string stdout = await proc.StandardOutput.ReadToEndAsync(ct);
-        string stderr = await proc.StandardError.ReadToEndAsync(ct);
-        await proc.WaitForExitAsync(ct);
-        return string.IsNullOrWhiteSpace(stdout) ? stderr : stdout;
+            var psi = new ProcessStartInfo
+            {
+                FileName = ResolveYtDlp(),
+                Arguments = $"--no-warnings -F \"{url}\"",
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Unable to launch yt-dlp.");
+            using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+            Task<string> outTask = proc.StandardOutput.ReadToEndAsync(ct);
+            Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
+            await Task.WhenAll(outTask, errTask);
+            await proc.WaitForExitAsync(ct);
+            return string.IsNullOrWhiteSpace(outTask.Result) ? errTask.Result : outTask.Result;
+        }, ct);
     }
 
     public async Task<IReadOnlyList<string>> ExtractEmbeddedStreamUrlsAsync(string webpageUrl, CancellationToken ct = default)
