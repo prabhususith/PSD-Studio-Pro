@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using PSDStudioPro.Core.Contracts;
 
@@ -7,13 +8,22 @@ namespace PSDStudioPro.Media;
 
 public sealed record DownloadProgressInfo(double Percent, string Speed, string Eta, string RawLine);
 
+public sealed record MediaUrlMetadata(
+    string Title,
+    string Uploader,
+    double DurationSeconds,
+    string ThumbnailUrl,
+    IReadOnlyList<int> AvailableHeights,
+    IReadOnlyList<int> AvailableFpsRates);
+
 /// <summary>
-/// Built-in yt-dlp + FFmpeg downloader supporting YouTube, Instagram, X, TikTok, Vimeo, Twitch,
-/// embedded HLS/M3U8/DASH streams, browser cookies, SponsorBlock, playlist ranges, aria2c, and live progress.
+/// Built-in yt-dlp + FFmpeg downloader supporting 240p-16K video, 32-320kbps audio,
+/// FPS filtering, auto thumbnail/metadata inspection, cookies, SponsorBlock, aria2c, and embedded stream sniffing.
 /// </summary>
 public sealed partial class DownloaderService : IDownloaderService
 {
     private static readonly HttpClient SnifferHttp = new() { Timeout = TimeSpan.FromSeconds(15) };
+    private readonly MediaEngine _mediaEngine = new();
 
     public IReadOnlyList<string> SupportedPlatforms { get; } = new[]
     {
@@ -30,19 +40,28 @@ public sealed partial class DownloaderService : IDownloaderService
             "-o", "\"%(title)s [%(id)s].%(ext)s\""
         };
 
+        string ffmpegPath = _mediaEngine.ResolveFfmpegExecutable();
+        if (File.Exists(ffmpegPath))
+            args.Add($"--ffmpeg-location \"{Path.GetDirectoryName(ffmpegPath)}\"");
+
         if (request.AudioOnly)
         {
-            string fmt = string.IsNullOrWhiteSpace(request.AudioFormat) ? "mp3" : request.AudioFormat;
+            string fmt = string.IsNullOrWhiteSpace(request.AudioFormat) ? "mp3" : request.AudioFormat.ToLowerInvariant();
             args.Add("-x");
             args.Add("--audio-format");
             args.Add(fmt);
+            if (request.AudioBitrateKbps is > 0 && fmt is "mp3" or "m4a" or "aac" or "opus")
+                args.Add($"--audio-quality {request.AudioBitrateKbps.Value}K");
         }
         else
         {
+            string selector = BuildVideoFormatSelector(request);
             args.Add("-f");
-            args.Add($"\"{request.QualityProfile}\"");
-            args.Add("--merge-output-format");
-            args.Add("mp4");
+            args.Add($"\"{selector}\"");
+            string container = string.IsNullOrWhiteSpace(request.OutputContainer) ? "mp4" : request.OutputContainer.ToLowerInvariant();
+            args.Add($"--merge-output-format {container}");
+            if (request.AudioBitrateKbps is > 0)
+                args.Add($"--postprocessor-args \"ffmpeg:-b:a {request.AudioBitrateKbps.Value}k\"");
         }
 
         if (request.EmbedSubtitles)
@@ -60,6 +79,59 @@ public sealed partial class DownloaderService : IDownloaderService
 
         args.Add($"\"{request.Url}\"");
         return string.Join(" ", args);
+    }
+
+    private static string BuildVideoFormatSelector(DownloadRequest request)
+    {
+        if (request.MaxHeight is null && request.TargetFps is null)
+            return request.QualityProfile;
+
+        string heightFilter = request.MaxHeight is > 0 ? $"[height<={request.MaxHeight.Value}]" : string.Empty;
+        string fpsFilter = request.TargetFps is > 0 ? $"[fps<={request.TargetFps.Value}]" : string.Empty;
+        return $"bestvideo{heightFilter}{fpsFilter}+bestaudio/best{heightFilter}{fpsFilter}/best";
+    }
+
+    public async Task<MediaUrlMetadata> InspectMediaUrlAsync(string url, CancellationToken ct = default)
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = ResolveYtDlp(),
+            Arguments = $"--dump-single-json --no-warnings --skip-download --no-playlist \"{url}\"",
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true
+        };
+
+        using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Unable to launch yt-dlp.");
+        string json = await proc.StandardOutput.ReadToEndAsync(ct);
+        string err = await proc.StandardError.ReadToEndAsync(ct);
+        await proc.WaitForExitAsync(ct);
+
+        if (proc.ExitCode != 0 || string.IsNullOrWhiteSpace(json))
+            throw new InvalidOperationException(string.IsNullOrWhiteSpace(err) ? "Metadata probe failed." : err);
+
+        using JsonDocument doc = JsonDocument.Parse(json);
+        JsonElement root = doc.RootElement;
+        string title = root.TryGetProperty("title", out var tEl) ? tEl.GetString() ?? "Untitled" : "Untitled";
+        string uploader = root.TryGetProperty("uploader", out var uEl) ? uEl.GetString() ?? "Unknown" : "Unknown";
+        double dur = root.TryGetProperty("duration", out var dEl) && dEl.TryGetDouble(out double d) ? d : 0;
+        string thumb = root.TryGetProperty("thumbnail", out var thEl) ? thEl.GetString() ?? string.Empty : string.Empty;
+
+        var heights = new SortedSet<int>();
+        var fpsRates = new SortedSet<int>();
+        if (root.TryGetProperty("formats", out var formats) && formats.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement f in formats.EnumerateArray())
+            {
+                if (f.TryGetProperty("height", out var hEl) && hEl.ValueKind == JsonValueKind.Number && hEl.TryGetInt32(out int h) && h >= 144)
+                    heights.Add(h);
+                if (f.TryGetProperty("fps", out var fEl) && fEl.ValueKind == JsonValueKind.Number && fEl.TryGetDouble(out double fps) && fps >= 10)
+                    fpsRates.Add((int)Math.Round(fps));
+            }
+        }
+
+        return new MediaUrlMetadata(title, uploader, dur, thumb, heights.ToList(), fpsRates.ToList());
     }
 
     public Task<DownloadResult> EnqueueDownloadAsync(DownloadRequest request, CancellationToken ct = default) =>
@@ -167,12 +239,13 @@ public sealed partial class DownloaderService : IDownloaderService
         return false;
     }
 
-    private static string ResolveYtDlp()
+    public static string ResolveYtDlp()
     {
         string[] candidates =
         {
             Path.Combine(AppContext.BaseDirectory, "yt-dlp.exe"),
             Path.Combine(AppContext.BaseDirectory, "tools", "yt-dlp.exe"),
+            Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "tools", "yt-dlp.exe")),
             Path.Combine(Environment.CurrentDirectory, "tools", "yt-dlp.exe")
         };
         return candidates.FirstOrDefault(File.Exists) ?? "yt-dlp.exe";

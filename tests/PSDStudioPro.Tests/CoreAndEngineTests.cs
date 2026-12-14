@@ -279,5 +279,27 @@ public class CoreAndEngineTests
         Assert.Equal(45.2, info!.Percent, 1);
         Assert.Equal("8.40MiB/s", info.Speed);
         Assert.Equal("00:08", info.Eta);
+
+        var resReq = new DownloadRequest(
+            Url: "https://www.youtube.com/watch?v=test",
+            OutputDirectory: "C:\\out",
+            MaxHeight: 8640,
+            TargetFps: 120,
+            AudioBitrateKbps: 320,
+            OutputContainer: "mkv");
+        string resArgs = dl.BuildYtDlpArguments(resReq);
+        Assert.Contains("[height<=8640][fps<=120]", resArgs);
+        Assert.Contains("--merge-output-format mkv", resArgs);
+        Assert.Contains("-b:a 320k", resArgs);
+
+        var audReq = new DownloadRequest(
+            Url: "https://www.youtube.com/watch?v=test",
+            OutputDirectory: "C:\\out",
+            AudioOnly: true,
+            AudioFormat: "mp3",
+            AudioBitrateKbps: 32);
+        string audArgs = dl.BuildYtDlpArguments(audReq);
+        Assert.Contains("--audio-format mp3", audArgs);
+        Assert.Contains("--audio-quality 32K", audArgs);
     }
 }

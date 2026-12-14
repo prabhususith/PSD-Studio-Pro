@@ -25,6 +25,7 @@ public sealed class MediaEngine : IMediaEngine
     {
         Path.Combine(AppContext.BaseDirectory, "ffmpeg.exe"),
         Path.Combine(AppContext.BaseDirectory, "tools", "ffmpeg.exe"),
+        Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "tools", "ffmpeg.exe")),
         Path.Combine(Environment.CurrentDirectory, "tools", "ffmpeg.exe"),
         @"C:\Program Files\KMPlayer\ffmpeg.exe"
     });
@@ -33,6 +34,7 @@ public sealed class MediaEngine : IMediaEngine
     {
         Path.Combine(AppContext.BaseDirectory, "ffprobe.exe"),
         Path.Combine(AppContext.BaseDirectory, "tools", "ffprobe.exe"),
+        Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "tools", "ffprobe.exe")),
         Path.Combine(Environment.CurrentDirectory, "tools", "ffprobe.exe")
     });
 

@@ -371,19 +371,86 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" Margin="0,0,12,0">
                         <TextBlock Text="Online Video and Embedded Stream Downloader (yt-dlp + FFmpeg)" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
-                        <DockPanel Margin="0,0,0,8">
-                            <TextBlock Text="Media URL:" Width="85" VerticalAlignment="Center"/>
+                        <DockPanel Margin="0,0,0,6">
+                            <TextBlock Text="Media URL:" Width="90" VerticalAlignment="Center"/>
                             <Button DockPanel.Dock="Right" Content="+ Queue" Margin="6,0,0,0" Click="AddToDownloadQueue_Click"/>
-                            <TextBox x:Name="DownloadUrlBox" Height="28" VerticalContentAlignment="Center" Text="https://www.youtube.com/watch?v=dQw4w9WgXcQ"/>
+                            <TextBox x:Name="DownloadUrlBox" Height="28" VerticalContentAlignment="Center" TextChanged="DownloadUrlBox_TextChanged" ToolTip="Paste any YouTube, Instagram, X, TikTok, or embedded stream URL to auto-inspect"/>
                         </DockPanel>
-                        <WrapPanel Margin="0,0,0,8">
-                            <ComboBox x:Name="DownloadQualityCombo" Width="180" Margin="0,0,8,6">
-                                <ComboBoxItem Content="Best 8K/4K MP4" Tag="bestvideo+bestaudio/best" IsSelected="True"/>
-                                <ComboBoxItem Content="1080p HD MP4" Tag="bestvideo[height&lt;=1080]+bestaudio/best"/>
-                                <ComboBoxItem Content="Audio Only (MP3/FLAC)" Tag="bestaudio/best"/>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="Save Folder:" Width="90" VerticalAlignment="Center"/>
+                            <Button DockPanel.Dock="Right" Content="Browse..." Margin="6,0,0,0" Click="BrowseDownloadPath_Click"/>
+                            <TextBox x:Name="DownloadOutputPathBox" Height="28" VerticalContentAlignment="Center"/>
+                        </DockPanel>
+
+                        <!-- Auto-Inspected Thumbnail & Media Info Card -->
+                        <Border Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Height="90" Background="#05070A" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1">
+                                    <Image x:Name="DownloadThumbnailImage" Stretch="Uniform"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="DownloadMetaTitle" Text="Paste a URL above to auto-load thumbnail, resolutions (240p-16K), FPS, and audio rates" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="DownloadMetaSub" Text="Waiting for URL..." Foreground="{DynamicResource StudioTextSecondaryBrush}" FontSize="11.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Conversion, Resolution (240p-16K), FPS, Audio Bitrate (32-320kbps) -->
+                        <WrapPanel Margin="0,0,0,6">
+                            <TextBlock Text="Format:" VerticalAlignment="Center" Margin="0,0,4,6"/>
+                            <ComboBox x:Name="DownloadFormatCombo" Width="150" Margin="0,0,8,6">
+                                <ComboBoxItem Content="Video MP4" Tag="video:mp4" IsSelected="True"/>
+                                <ComboBoxItem Content="Video MKV" Tag="video:mkv"/>
+                                <ComboBoxItem Content="Video MOV" Tag="video:mov"/>
+                                <ComboBoxItem Content="Video WEBM" Tag="video:webm"/>
+                                <ComboBoxItem Content="Audio MP3" Tag="audio:mp3"/>
+                                <ComboBoxItem Content="Audio M4A/AAC" Tag="audio:m4a"/>
+                                <ComboBoxItem Content="Audio OPUS" Tag="audio:opus"/>
+                                <ComboBoxItem Content="Audio FLAC" Tag="audio:flac"/>
+                                <ComboBoxItem Content="Audio WAV" Tag="audio:wav"/>
                             </ComboBox>
-                            <TextBlock Text="Cookies:" VerticalAlignment="Center" Margin="4,0,4,6"/>
-                            <ComboBox x:Name="CookiesCombo" Width="110" Margin="0,0,8,6">
+                            <TextBlock Text="Resolution:" VerticalAlignment="Center" Margin="0,0,4,6"/>
+                            <ComboBox x:Name="DownloadResCombo" Width="135" Margin="0,0,8,6">
+                                <ComboBoxItem Content="Best Available" Tag="0" IsSelected="True"/>
+                                <ComboBoxItem Content="16K (8640p)" Tag="8640"/>
+                                <ComboBoxItem Content="8K (4320p)" Tag="4320"/>
+                                <ComboBoxItem Content="4K (2160p)" Tag="2160"/>
+                                <ComboBoxItem Content="2K (1440p)" Tag="1440"/>
+                                <ComboBoxItem Content="1080p HD" Tag="1080"/>
+                                <ComboBoxItem Content="720p HD" Tag="720"/>
+                                <ComboBoxItem Content="480p SD" Tag="480"/>
+                                <ComboBoxItem Content="360p" Tag="360"/>
+                                <ComboBoxItem Content="240p" Tag="240"/>
+                            </ComboBox>
+                            <TextBlock Text="FPS:" VerticalAlignment="Center" Margin="0,0,4,6"/>
+                            <ComboBox x:Name="DownloadFpsCombo" Width="95" Margin="0,0,8,6">
+                                <ComboBoxItem Content="Best FPS" Tag="0" IsSelected="True"/>
+                                <ComboBoxItem Content="120 fps" Tag="120"/>
+                                <ComboBoxItem Content="60 fps" Tag="60"/>
+                                <ComboBoxItem Content="50 fps" Tag="50"/>
+                                <ComboBoxItem Content="48 fps" Tag="48"/>
+                                <ComboBoxItem Content="30 fps" Tag="30"/>
+                                <ComboBoxItem Content="25 fps" Tag="25"/>
+                                <ComboBoxItem Content="24 fps" Tag="24"/>
+                            </ComboBox>
+                            <TextBlock Text="Audio Rate:" VerticalAlignment="Center" Margin="0,0,4,6"/>
+                            <ComboBox x:Name="DownloadAudioRateCombo" Width="110" Margin="0,0,8,6">
+                                <ComboBoxItem Content="320 kbps" Tag="320" IsSelected="True"/>
+                                <ComboBoxItem Content="256 kbps" Tag="256"/>
+                                <ComboBoxItem Content="192 kbps" Tag="192"/>
+                                <ComboBoxItem Content="128 kbps" Tag="128"/>
+                                <ComboBoxItem Content="96 kbps" Tag="96"/>
+                                <ComboBoxItem Content="64 kbps" Tag="64"/>
+                                <ComboBoxItem Content="32 kbps" Tag="32"/>
+                            </ComboBox>
+                        </WrapPanel>
+                        <WrapPanel Margin="0,0,0,6">
+                            <TextBlock Text="Cookies:" VerticalAlignment="Center" Margin="0,0,4,6"/>
+                            <ComboBox x:Name="CookiesCombo" Width="105" Margin="0,0,8,6">
                                 <ComboBoxItem Content="None" IsSelected="True"/>
                                 <ComboBoxItem Content="edge"/>
                                 <ComboBoxItem Content="chrome"/>
@@ -395,16 +462,17 @@
                             <CheckBox x:Name="Aria2cCheck" Content="aria2c" Margin="0,0,8,6"/>
                         </WrapPanel>
                         <WrapPanel Margin="0,0,0,8">
+                            <Button Content="Inspect URL" Margin="0,0,6,6" Click="InspectUrl_Click"/>
                             <Button Content="Build Command" Margin="0,0,6,6" Click="BuildDownloadCmd_Click"/>
                             <Button Content="Probe Formats (-F)" Margin="0,0,6,6" Click="ProbeFormats_Click"/>
-                            <Button Content="Sniff Embedded (.m3u8/.mp4)" Margin="0,0,6,6" Click="SniffEmbedded_Click"/>
+                            <Button Content="Sniff Embedded" Margin="0,0,6,6" Click="SniffEmbedded_Click"/>
                             <Button Content="Run Download" Margin="0,0,6,6" Click="RunDownloadNow_Click"/>
                             <Button Content="Cancel" Margin="0,0,6,6" Click="CancelDownload_Click"/>
                             <Button Content="Send to Timeline" Margin="0,0,6,6" Click="SendDownloadedToTimeline_Click"/>
                         </WrapPanel>
                         <ProgressBar x:Name="DownloadProgressBar" Height="16" Minimum="0" Maximum="100" Margin="0,0,0,4"/>
                         <TextBlock x:Name="DownloadProgressText" Text="Idle" FontSize="11.5" Margin="0,0,0,6"/>
-                        <TextBox x:Name="DownloadLogBox" Height="220" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                        <TextBox x:Name="DownloadLogBox" Height="130" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                     </StackPanel>
                     <Border Grid.Column="1" Background="{DynamicResource StudioSurfaceBrush}" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="10">
                         <DockPanel>

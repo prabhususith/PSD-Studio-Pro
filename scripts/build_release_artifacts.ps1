@@ -27,6 +27,8 @@ $peX64 = Get-PeMachineType $exeX64
 Write-Output "win-x64 PE Machine Type: $peX64"
 if ($peX64 -ne "0x8664") { throw "Expected 0x8664 for win-x64, got $peX64" }
 Copy-Item $exeX64 "dist\PSDStudioPro.exe" -Force
+New-Item -ItemType Directory -Force -Path "dist\tools" | Out-Null
+Copy-Item "tools\*" "dist\tools\" -Recurse -Force
 
 Write-Output "=== 2. Building Portable win-x64 ZIP ==="
 $portX64 = Join-Path $Root "dist\_portable_x64"

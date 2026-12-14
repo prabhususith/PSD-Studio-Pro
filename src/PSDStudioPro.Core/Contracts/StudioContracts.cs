@@ -116,7 +116,11 @@ public sealed record DownloadRequest(
     string? CookiesFromBrowser = null,
     bool RemoveSponsorBlock = false,
     string? PlaylistItems = null,
-    bool UseAria2c = false);
+    bool UseAria2c = false,
+    int? MaxHeight = null,
+    int? TargetFps = null,
+    int? AudioBitrateKbps = null,
+    string? OutputContainer = null);
 
 public sealed record DownloadResult(
     bool Success,

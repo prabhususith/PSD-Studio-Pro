@@ -33,6 +33,7 @@ public partial class MainWindow : Window
     private string? _lastDownloadedPath;
     private WaveOutEvent? _waveOut;
     private CancellationTokenSource? _downloadCts;
+    private CancellationTokenSource? _inspectCts;
 
     public MainWindow()
     {
@@ -60,6 +61,7 @@ public partial class MainWindow : Window
         RenderScopes();
         RenderFftSpectrum(new float[512]);
         Render3DViewport();
+        DownloadOutputPathBox.Text = App.PathResolver.ProjectsDirectory;
         UpdateToolchainStatus();
     }
 
@@ -795,22 +797,110 @@ public partial class MainWindow : Window
         AnimationLogBox.Text = $"Parsed {frames.Count} BVH frame(s). Root Joint: {frames[0].Joints[0]}";
     }
 
+    private void BrowseDownloadPath_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new OpenFolderDialog
+        {
+            Title = "Select Download Output Folder",
+            InitialDirectory = Directory.Exists(DownloadOutputPathBox.Text) ? DownloadOutputPathBox.Text : App.PathResolver.ProjectsDirectory
+        };
+        if (dlg.ShowDialog() == true)
+            DownloadOutputPathBox.Text = dlg.FolderName;
+    }
+
+    private async void DownloadUrlBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (!IsLoaded) return;
+        string url = DownloadUrlBox.Text.Trim();
+        if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+            return;
+
+        _inspectCts?.Cancel();
+        _inspectCts = new CancellationTokenSource();
+        CancellationToken ct = _inspectCts.Token;
+        try
+        {
+            await Task.Delay(500, ct);
+            await InspectUrlInternalAsync(url, ct);
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    private async void InspectUrl_Click(object sender, RoutedEventArgs e)
+    {
+        _inspectCts?.Cancel();
+        _inspectCts = new CancellationTokenSource();
+        await InspectUrlInternalAsync(DownloadUrlBox.Text.Trim(), _inspectCts.Token);
+    }
+
+    private async Task InspectUrlInternalAsync(string url, CancellationToken ct)
+    {
+        if (App.Downloader is not PSDStudioPro.Media.DownloaderService svc) return;
+        DownloadMetaTitle.Text = "Inspecting URL (thumbnail, 240p-16K formats, FPS, audio)...";
+        DownloadMetaSub.Text = url;
+        try
+        {
+            var meta = await svc.InspectMediaUrlAsync(url, ct);
+            DownloadMetaTitle.Text = meta.Title;
+            string heightsText = meta.AvailableHeights.Count > 0 ? string.Join(", ", meta.AvailableHeights.Select(h => $"{h}p")) : "Auto";
+            string fpsText = meta.AvailableFpsRates.Count > 0 ? string.Join(", ", meta.AvailableFpsRates.Select(f => $"{f}fps")) : "Auto";
+            DownloadMetaSub.Text = $"Uploader: {meta.Uploader} | Duration: {TimeSpan.FromSeconds(meta.DurationSeconds):mm\\:ss} | Resolutions: {heightsText} | FPS: {fpsText}";
+
+            if (!string.IsNullOrWhiteSpace(meta.ThumbnailUrl))
+            {
+                using var http = new System.Net.Http.HttpClient();
+                byte[] imgBytes = await http.GetByteArrayAsync(meta.ThumbnailUrl, ct);
+                using var ms = new MemoryStream(imgBytes);
+                var bmp = new BitmapImage();
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.StreamSource = ms;
+                bmp.EndInit();
+                bmp.Freeze();
+                DownloadThumbnailImage.Source = bmp;
+            }
+        }
+        catch (Exception ex)
+        {
+            DownloadMetaTitle.Text = "URL Inspection Note";
+            DownloadMetaSub.Text = ex.Message;
+        }
+    }
+
     private DownloadRequest BuildCurrentDownloadRequest(string url)
     {
-        string quality = (DownloadQualityCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "bestvideo+bestaudio/best";
+        string fmtTag = (DownloadFormatCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "video:mp4";
+        string[] fmtParts = fmtTag.Split(':');
+        bool audioOnly = fmtParts[0] == "audio";
+        string ext = fmtParts.Length > 1 ? fmtParts[1] : "mp4";
+
+        int maxH = int.TryParse((DownloadResCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out int hVal) ? hVal : 0;
+        int fps = int.TryParse((DownloadFpsCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out int fVal) ? fVal : 0;
+        int audioKbps = int.TryParse((DownloadAudioRateCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out int aVal) ? aVal : 320;
+
+        string outDir = string.IsNullOrWhiteSpace(DownloadOutputPathBox.Text)
+            ? App.PathResolver.ProjectsDirectory
+            : DownloadOutputPathBox.Text.Trim();
+
         string? cookies = (CookiesCombo.SelectedItem as ComboBoxItem)?.Content?.ToString();
         if (string.Equals(cookies, "None", StringComparison.OrdinalIgnoreCase)) cookies = null;
+
         return new DownloadRequest(
             Url: url,
-            OutputDirectory: App.PathResolver.ProjectsDirectory,
-            QualityProfile: quality,
-            AudioOnly: quality.Contains("bestaudio") && !quality.Contains("bestvideo"),
+            OutputDirectory: outDir,
+            QualityProfile: "bestvideo+bestaudio/best",
+            AudioOnly: audioOnly,
+            AudioFormat: audioOnly ? ext : null,
             EmbedSubtitles: true,
             EmbedChapters: true,
             CookiesFromBrowser: cookies,
             RemoveSponsorBlock: SponsorBlockCheck.IsChecked == true,
             PlaylistItems: string.IsNullOrWhiteSpace(PlaylistItemsBox.Text) ? null : PlaylistItemsBox.Text.Trim(),
-            UseAria2c: Aria2cCheck.IsChecked == true);
+            UseAria2c: Aria2cCheck.IsChecked == true,
+            MaxHeight: maxH > 0 ? maxH : null,
+            TargetFps: fps > 0 ? fps : null,
+            AudioBitrateKbps: audioKbps,
+            OutputContainer: audioOnly ? null : ext);
     }
 
     private void BuildDownloadCmd_Click(object sender, RoutedEventArgs e) =>

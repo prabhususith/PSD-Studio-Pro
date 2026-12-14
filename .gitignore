@@ -7,6 +7,7 @@ mobile/PSDStudio.Android/build/
 mobile/PSDStudio.Android/.gradle/
 mobile/PSDStudio.Android/local.properties
 tools/
+dist/tools/
 dist/*.exe
 dist/*.zip
 dist/apk/*.apk
