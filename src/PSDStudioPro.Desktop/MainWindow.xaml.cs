@@ -1079,7 +1079,8 @@ public partial class MainWindow : Window
             MaxHeight: maxH > 0 ? maxH : null,
             TargetFps: fps > 0 ? fps : null,
             AudioBitrateKbps: audioKbps,
-            OutputContainer: audioOnly ? null : ext);
+            OutputContainer: audioOnly ? null : ext,
+            EnsureUniversalH264Aac: UniversalH264Check.IsChecked == true);
     }
 
     private void BuildDownloadCmd_Click(object sender, RoutedEventArgs e) =>
@@ -1243,6 +1244,30 @@ public partial class MainWindow : Window
         }
     }
 
+    private async void DownloadVideoNow_Click(object sender, RoutedEventArgs e)
+    {
+        var req = BuildCurrentDownloadRequest(DownloadUrlBox.Text.Trim()) with
+        {
+            AudioOnly = false,
+            AudioFormat = null,
+            OutputContainer = "mp4"
+        };
+        await ExecuteDownloadRequestAsync(req);
+    }
+
+    private async void DownloadAudioNow_Click(object sender, RoutedEventArgs e)
+    {
+        var baseReq = BuildCurrentDownloadRequest(DownloadUrlBox.Text.Trim());
+        string audioFmt = baseReq.AudioOnly && !string.IsNullOrWhiteSpace(baseReq.AudioFormat) ? baseReq.AudioFormat : "mp3";
+        var req = baseReq with
+        {
+            AudioOnly = true,
+            AudioFormat = audioFmt,
+            OutputContainer = null
+        };
+        await ExecuteDownloadRequestAsync(req);
+    }
+
     private async void RunDownloadNow_Click(object sender, RoutedEventArgs e) => await ExecuteSingleDownloadAsync(DownloadUrlBox.Text.Trim());
 
     private async void ProcessDownloadQueue_Click(object sender, RoutedEventArgs e)
@@ -1255,13 +1280,17 @@ public partial class MainWindow : Window
 
     private void CancelDownload_Click(object sender, RoutedEventArgs e) => _downloadCts?.Cancel();
 
-    private async Task ExecuteSingleDownloadAsync(string url)
+    private Task ExecuteSingleDownloadAsync(string url) =>
+        ExecuteDownloadRequestAsync(BuildCurrentDownloadRequest(url));
+
+    private async Task ExecuteDownloadRequestAsync(DownloadRequest req)
     {
         _downloadCts?.Cancel();
+        _downloadCts?.Dispose();
         _downloadCts = new CancellationTokenSource();
-        var req = BuildCurrentDownloadRequest(url);
         DownloadProgressBar.Value = 0;
-        DownloadLogBox.Text = $"Starting download: {url}{Environment.NewLine}";
+        DownloadProgressText.Text = "Starting (0%)...";
+        DownloadLogBox.Text = $"Starting download: {req.Url}{Environment.NewLine}";
 
         var progress = new Progress<PSDStudioPro.Media.DownloadProgressInfo>(info =>
         {

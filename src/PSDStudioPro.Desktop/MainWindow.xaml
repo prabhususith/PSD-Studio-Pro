@@ -477,19 +477,23 @@
                                 <TextBox x:Name="PlaylistItemsBox" Width="60" ToolTip="Leave empty for single video (--no-playlist)" Margin="0,0,8,6"/>
                                 <CheckBox x:Name="SponsorBlockCheck" Content="SponsorBlock" Margin="0,0,8,6"/>
                                 <CheckBox x:Name="Aria2cCheck" Content="aria2c" Margin="0,0,8,6"/>
+                                <CheckBox x:Name="UniversalH264Check" Content="Universal H.264+AAC" IsChecked="True" ToolTip="Ensures YouTube VP9/AV1 videos play with video+audio on all Windows/Android players" Margin="0,0,8,6"/>
                                 <CheckBox x:Name="AutoDownloadCheck" Content="Auto Download" Margin="0,0,8,6"/>
                             </WrapPanel>
                             <WrapPanel Margin="0,0,0,6">
                                 <Button Content="Inspect URL" Margin="0,0,6,6" Click="InspectUrl_Click"/>
+                                <Button Content="Download Video" FontWeight="Bold" Margin="0,0,6,6" Click="DownloadVideoNow_Click"/>
+                                <Button Content="Download Audio" FontWeight="Bold" Margin="0,0,6,6" Click="DownloadAudioNow_Click"/>
                                 <Button Content="Auto Download" Margin="0,0,6,6" Click="AutoDownloadNow_Click"/>
                                 <Button Content="Probe Formats" Margin="0,0,6,6" Click="ProbeFormats_Click"/>
                                 <Button Content="Sniff Embedded" Margin="0,0,6,6" Click="SniffEmbedded_Click"/>
-                                <Button Content="Run Download" Margin="0,0,6,6" Click="RunDownloadNow_Click"/>
                                 <Button Content="Cancel" Margin="0,0,6,6" Click="CancelDownload_Click"/>
                                 <Button Content="Send to Timeline" Margin="0,0,6,6" Click="SendDownloadedToTimeline_Click"/>
                             </WrapPanel>
-                            <ProgressBar x:Name="DownloadProgressBar" Height="14" Minimum="0" Maximum="100" Margin="0,0,0,4"/>
-                            <TextBlock x:Name="DownloadProgressText" Text="Idle" FontSize="11.5" Margin="0,0,0,6"/>
+                            <Grid Margin="0,0,0,6">
+                                <ProgressBar x:Name="DownloadProgressBar" Height="22" Minimum="0" Maximum="100" Foreground="{DynamicResource StudioAccentBrush}" Background="{DynamicResource StudioPanelBrush}"/>
+                                <TextBlock x:Name="DownloadProgressText" Text="Idle (0%)" FontSize="11.5" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
                             <TextBox x:Name="DownloadLogBox" Height="120" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                         </StackPanel>
                     </ScrollViewer>

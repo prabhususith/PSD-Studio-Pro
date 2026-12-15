@@ -97,11 +97,20 @@ public sealed partial class DownloaderService : IDownloaderService
 
     private static string BuildVideoFormatSelector(DownloadRequest request)
     {
+        string heightFilter = request.MaxHeight is > 0 ? $"[height<={request.MaxHeight.Value}]" : string.Empty;
+        string fpsFilter = request.TargetFps is > 0 ? $"[fps<={request.TargetFps.Value}]" : string.Empty;
+
+        if (request.EnsureUniversalH264Aac)
+        {
+            // Prefer H.264 (avc1) + AAC (mp4a) first so Windows/Android players render video natively without black screen.
+            return $"bestvideo[vcodec^=avc1]{heightFilter}{fpsFilter}+bestaudio[acodec^=mp4a]/" +
+                   $"bestvideo{heightFilter}{fpsFilter}+bestaudio/" +
+                   $"best{heightFilter}{fpsFilter}/best";
+        }
+
         if (request.MaxHeight is null && request.TargetFps is null)
             return request.QualityProfile;
 
-        string heightFilter = request.MaxHeight is > 0 ? $"[height<={request.MaxHeight.Value}]" : string.Empty;
-        string fpsFilter = request.TargetFps is > 0 ? $"[fps<={request.TargetFps.Value}]" : string.Empty;
         return $"bestvideo{heightFilter}{fpsFilter}+bestaudio/best{heightFilter}{fpsFilter}/best";
     }
 
@@ -230,15 +239,72 @@ public sealed partial class DownloaderService : IDownloaderService
                 string stderr = await errTask;
                 await proc.WaitForExitAsync(ct);
 
-                return proc.ExitCode == 0
-                    ? new DownloadResult(true, lastOutPath, uri.Host, null)
-                    : new DownloadResult(false, string.Empty, uri.Host, stderr);
+                if (proc.ExitCode != 0)
+                    return new DownloadResult(false, string.Empty, uri.Host, stderr);
+
+                if (!request.AudioOnly && request.EnsureUniversalH264Aac && File.Exists(lastOutPath))
+                    lastOutPath = await EnsurePlayableH264AacAsync(lastOutPath, progress, ct);
+
+                return new DownloadResult(true, lastOutPath, uri.Host, null);
             }
             catch (Exception ex)
             {
                 return new DownloadResult(false, string.Empty, uri.Host, ex.Message);
             }
         }, ct);
+    }
+
+    private async Task<string> EnsurePlayableH264AacAsync(
+        string filePath,
+        IProgress<DownloadProgressInfo>? progress,
+        CancellationToken ct)
+    {
+        try
+        {
+            MediaProbeResult probe = await _mediaEngine.ProbeAsync(filePath, ct);
+            bool videoOk = probe.VideoCodec.Equals("h264", StringComparison.OrdinalIgnoreCase);
+            bool audioOk = probe.AudioCodec.Equals("aac", StringComparison.OrdinalIgnoreCase) || probe.AudioCodec.Equals("none", StringComparison.OrdinalIgnoreCase);
+            if (videoOk && audioOk)
+                return filePath;
+
+            progress?.Report(new DownloadProgressInfo(95, "Transcoding", "00:05",
+                $"[encode] Converting {probe.VideoCodec}/{probe.AudioCodec} -> H.264/AAC for universal playback..."));
+
+            string dir = Path.GetDirectoryName(filePath) ?? Environment.CurrentDirectory;
+            string stem = Path.GetFileNameWithoutExtension(filePath);
+            string ext = Path.GetExtension(filePath);
+            string encodedPath = Path.Combine(dir, $"{stem}_h264{ext}");
+
+            string ffmpeg = _mediaEngine.ResolveFfmpegExecutable();
+            string vPart = videoOk ? "-c:v copy" : "-c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p";
+            string aPart = audioOk ? "-c:a copy" : "-c:a aac -b:a 192k";
+            var psi = new ProcessStartInfo
+            {
+                FileName = ffmpeg,
+                Arguments = $"-y -i \"{filePath}\" {vPart} {aPart} -movflags +faststart \"{encodedPath}\"",
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+
+            using var proc = Process.Start(psi);
+            if (proc is null) return filePath;
+            using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+            await proc.StandardError.ReadToEndAsync(ct);
+            await proc.WaitForExitAsync(ct);
+
+            if (proc.ExitCode == 0 && File.Exists(encodedPath))
+            {
+                File.Delete(filePath);
+                File.Move(encodedPath, filePath, overwrite: true);
+                progress?.Report(new DownloadProgressInfo(100, "Done", "00:00", "[encode] H.264/AAC conversion complete."));
+            }
+        }
+        catch
+        {
+            // Keep original downloaded file if ffprobe/ffmpeg transcode is unavailable.
+        }
+        return filePath;
     }
 
     public async Task<string> ProbeFormatsAsync(string url, CancellationToken ct = default)

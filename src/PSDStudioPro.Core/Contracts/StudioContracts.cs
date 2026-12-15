@@ -120,7 +120,8 @@ public sealed record DownloadRequest(
     int? MaxHeight = null,
     int? TargetFps = null,
     int? AudioBitrateKbps = null,
-    string? OutputContainer = null);
+    string? OutputContainer = null,
+    bool EnsureUniversalH264Aac = true);
 
 public sealed record DownloadResult(
     bool Success,

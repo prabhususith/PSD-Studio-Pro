@@ -288,6 +288,8 @@ public class CoreAndEngineTests
             AudioBitrateKbps: 320,
             OutputContainer: "mkv");
         string resArgs = dl.BuildYtDlpArguments(resReq);
+        Assert.Contains("vcodec^=avc1", resArgs);
+        Assert.Contains("acodec^=mp4a", resArgs);
         Assert.Contains("[height<=8640][fps<=120]", resArgs);
         Assert.Contains("--merge-output-format mkv", resArgs);
         Assert.Contains("-b:a 320k", resArgs);
