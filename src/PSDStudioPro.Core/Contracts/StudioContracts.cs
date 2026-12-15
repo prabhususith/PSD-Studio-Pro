@@ -111,7 +111,7 @@ public sealed record DownloadRequest(
     string QualityProfile = "bestvideo+bestaudio/best",
     bool AudioOnly = false,
     string? AudioFormat = null,
-    bool EmbedSubtitles = true,
+    bool EmbedSubtitles = false,
     bool EmbedChapters = true,
     string? CookiesFromBrowser = null,
     bool RemoveSponsorBlock = false,

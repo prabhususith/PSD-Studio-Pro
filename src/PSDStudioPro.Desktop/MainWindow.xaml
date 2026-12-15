@@ -476,6 +476,7 @@
                                 <TextBlock Text="Playlist:" VerticalAlignment="Center" Margin="0,0,4,6"/>
                                 <TextBox x:Name="PlaylistItemsBox" Width="60" ToolTip="Leave empty for single video (--no-playlist)" Margin="0,0,8,6"/>
                                 <CheckBox x:Name="SponsorBlockCheck" Content="SponsorBlock" Margin="0,0,8,6"/>
+                                <CheckBox x:Name="SubtitlesCheck" Content="Subtitles" IsChecked="False" ToolTip="Download auto-subtitles (may fail on rate-limited videos)" Margin="0,0,8,6"/>
                                 <CheckBox x:Name="Aria2cCheck" Content="aria2c" Margin="0,0,8,6"/>
                                 <CheckBox x:Name="UniversalH264Check" Content="Universal H.264+AAC" IsChecked="True" ToolTip="Ensures YouTube VP9/AV1 videos play with video+audio on all Windows/Android players" Margin="0,0,8,6"/>
                                 <CheckBox x:Name="AutoDownloadCheck" Content="Auto Download" Margin="0,0,8,6"/>

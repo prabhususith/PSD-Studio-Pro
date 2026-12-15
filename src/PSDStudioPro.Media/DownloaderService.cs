@@ -64,12 +64,14 @@ public sealed partial class DownloaderService : IDownloaderService
             args.Add($"\"{selector}\"");
             string container = string.IsNullOrWhiteSpace(request.OutputContainer) ? "mp4" : request.OutputContainer.ToLowerInvariant();
             args.Add($"--merge-output-format {container}");
-            if (request.AudioBitrateKbps is > 0)
-                args.Add($"--postprocessor-args \"ffmpeg:-b:a {request.AudioBitrateKbps.Value}k\"");
         }
 
         if (request.EmbedSubtitles)
+        {
             args.Add("--write-auto-subs");
+            args.Add("--sub-langs \"en.*,en\"");
+            args.Add("--ignore-errors");
+        }
         if (request.EmbedChapters)
             args.Add("--embed-chapters");
         if (!string.IsNullOrWhiteSpace(request.CookiesFromBrowser))

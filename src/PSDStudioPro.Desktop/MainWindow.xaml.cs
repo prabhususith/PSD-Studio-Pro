@@ -1070,7 +1070,7 @@ public partial class MainWindow : Window
             QualityProfile: "bestvideo+bestaudio/best",
             AudioOnly: audioOnly,
             AudioFormat: audioOnly ? ext : null,
-            EmbedSubtitles: true,
+            EmbedSubtitles: SubtitlesCheck.IsChecked == true,
             EmbedChapters: true,
             CookiesFromBrowser: cookies,
             RemoveSponsorBlock: SponsorBlockCheck.IsChecked == true,
