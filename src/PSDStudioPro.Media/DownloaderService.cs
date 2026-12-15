@@ -26,6 +26,8 @@ public sealed partial class DownloaderService : IDownloaderService
     private static readonly HttpClient SnifferHttp = new() { Timeout = TimeSpan.FromSeconds(15) };
     private readonly MediaEngine _mediaEngine = new();
 
+    public string CustomYtDlpPath { get; set; } = string.Empty;
+
     public IReadOnlyList<string> SupportedPlatforms { get; } = new[]
     {
         "YouTube", "YouTube Shorts", "Instagram Reels", "X (Twitter)", "TikTok", "Vimeo", "Twitch VOD", "HLS/M3U8", "DASH/MP4"
@@ -33,11 +35,12 @@ public sealed partial class DownloaderService : IDownloaderService
 
     public string BuildYtDlpArguments(DownloadRequest request)
     {
+        string cleanOutDir = request.OutputDirectory.TrimEnd('\\', '/');
         var args = new List<string>
         {
             "--no-warnings",
             "--newline",
-            "-P", $"\"{request.OutputDirectory}\"",
+            "-P", $"\"{cleanOutDir}\"",
             "-o", "\"%(title)s [%(id)s].%(ext)s\""
         };
 
@@ -104,11 +107,15 @@ public sealed partial class DownloaderService : IDownloaderService
 
     public async Task<MediaUrlMetadata> InspectMediaUrlAsync(string url, CancellationToken ct = default)
     {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) ||
+            (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+            throw new ArgumentException("Invalid HTTP/HTTPS URL.");
+
         return await Task.Run(async () =>
         {
             var psi = new ProcessStartInfo
             {
-                FileName = ResolveYtDlp(),
+                FileName = ResolveYtDlp(CustomYtDlpPath),
                 Arguments = $"--dump-single-json --no-warnings --skip-download --no-playlist \"{url}\"",
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -279,19 +286,20 @@ public sealed partial class DownloaderService : IDownloaderService
         return false;
     }
 
-    public static string ResolveYtDlp()
+    public static string ResolveYtDlp(string? customPath = null)
     {
         string[] candidates =
         {
+            customPath ?? string.Empty,
             Path.Combine(AppContext.BaseDirectory, "yt-dlp.exe"),
             Path.Combine(AppContext.BaseDirectory, "tools", "yt-dlp.exe"),
             Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "tools", "yt-dlp.exe")),
             Path.Combine(Environment.CurrentDirectory, "tools", "yt-dlp.exe")
         };
-        return candidates.FirstOrDefault(File.Exists) ?? "yt-dlp.exe";
+        return candidates.FirstOrDefault(c => !string.IsNullOrWhiteSpace(c) && File.Exists(c)) ?? "yt-dlp.exe";
     }
 
-    [GeneratedRegex(@"\[download\]\s+(\d+(?:\.\d+)?)%.*?at\s+(\S+).*?ETA\s+(\S+)", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\[download\]\s+(\d+(?:\.\d+)?)%(?:.*?at\s+(\S+))?(?:.*?ETA\s+(\S+))?", RegexOptions.IgnoreCase)]
     private static partial Regex ProgressRegex();
 
     [GeneratedRegex(@"https?://[^\s""'<>]+?\.(?:m3u8|mpd|mp4|webm)(?:\?[^\s""'<>]*)?", RegexOptions.IgnoreCase)]

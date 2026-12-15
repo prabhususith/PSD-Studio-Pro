@@ -42,12 +42,13 @@ class MobileStudioEngine {
     }
 
     fun resolveMobileExportSize(aspect: MobileAspectMode, longEdge: Int = 1920): Pair<Int, Int> {
+        val safeEdge = ((longEdge.coerceAtLeast(128)) / 2) * 2
         return if (aspect.ratio >= 1.0) {
-            val h = ((longEdge / aspect.ratio) / 2.0).toInt() * 2
-            longEdge to h
+            val h = ((safeEdge / aspect.ratio) / 2.0).toInt().coerceAtLeast(64) * 2
+            safeEdge to h
         } else {
-            val w = ((longEdge * aspect.ratio) / 2.0).toInt() * 2
-            w to longEdge
+            val w = ((safeEdge * aspect.ratio) / 2.0).toInt().coerceAtLeast(64) * 2
+            w to safeEdge
         }
     }
 

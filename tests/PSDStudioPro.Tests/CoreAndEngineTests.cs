@@ -316,5 +316,15 @@ public class CoreAndEngineTests
         byte[] rot = imgFx.Rotate90Clockwise(px, 4, 4);
         Assert.Equal(px.Length, rot.Length);
         Assert.Contains(".webp", ImageConverterAndEffectsService.SupportedExtensions);
+
+        var f2050 = new FutureMedia2050Service();
+        string c2pa = f2050.SignC2paProvenanceManifest("sample.mp4", "Prabhu Kannan", "PSD Technologies");
+        Assert.Contains("sha256", c2pa);
+        Assert.Contains("Prabhu Kannan", c2pa);
+        Assert.Contains("master.m3u8", f2050.GenerateAdaptiveStreamingLadderArgs("in.mp4", "out"));
+        Assert.Contains("hstack", f2050.BuildStereoscopicXr180Args("l.mp4", "r.mp4", "xr.mp4"));
+        Assert.Contains("format ascii 1.0", f2050.Generate3DGaussianSplatMetadata("Scene", 100));
+        Assert.Equal("SetAspectRatio", f2050.ParseNaturalLanguageCommand("imax 1.90").Action);
+        Assert.Equal("SetTheme", f2050.ParseNaturalLanguageCommand("windows theme").Action);
     }
 }

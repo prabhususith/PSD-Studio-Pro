@@ -39,6 +39,10 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<DownloadQueueItem> _downloadQueue = new();
     private readonly DispatcherTimer _proPlayerTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private readonly ImageConverterAndEffectsService _imageFxService = new();
+    private readonly FutureMedia2050Service _future2050 = new();
+    private readonly SemaphoreSlim _queueGate = new(2, 2);
+    private MemoryStream? _eqAudioStream;
+    private RawSourceWaveStream? _eqWaveStream;
     private string? _imageFxPath;
     private byte[]? _imageFxOriginalRgba;
     private byte[]? _imageFxCurrentRgba;
@@ -317,18 +321,23 @@ public partial class MainWindow : Window
     private void OpenProject_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new OpenFileDialog { Filter = "PSD Studio Pro Project (*.psdproj)|*.psdproj|JSON (*.json)|*.json" };
-        if (dlg.ShowDialog() == true)
+        if (dlg.ShowDialog() != true) return;
+        try
         {
             _currentProject = PsdProjectDocument.FromJson(File.ReadAllText(dlg.FileName));
             ProjectTitleBanner.Text = $"Project: {_currentProject.Name} ({_currentProject.Fps:F1} fps)";
+            SetAspect(_currentProject.AspectMode, _currentProject.AspectMode.ToString());
+            RenderTimelineCanvas();
         }
+        catch (Exception ex) { MessageBox.Show($"Failed to open project: {ex.Message}", "Open Project", MessageBoxButton.OK, MessageBoxImage.Warning); }
     }
 
     private void SaveProject_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new SaveFileDialog { Filter = "PSD Studio Pro Project (*.psdproj)|*.psdproj", FileName = $"{_currentProject.Name}.psdproj" };
-        if (dlg.ShowDialog() == true)
-            File.WriteAllText(dlg.FileName, _currentProject.ToJson());
+        if (dlg.ShowDialog() != true) return;
+        try { File.WriteAllText(dlg.FileName, _currentProject.ToJson()); }
+        catch (Exception ex) { MessageBox.Show($"Failed to save project: {ex.Message}", "Save Project", MessageBoxButton.OK, MessageBoxImage.Warning); }
     }
 
     private async void ImportMedia_Click(object sender, RoutedEventArgs e)
@@ -368,8 +377,15 @@ public partial class MainWindow : Window
     private void ImportCubeLut_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new OpenFileDialog { Filter = "3D LUT (*.cube)|*.cube" };
-        if (dlg.ShowDialog() == true && App.Compositor.TryParseCubeLut(File.ReadAllText(dlg.FileName), out int size, out float[] rgb))
-            VfxLogBox.Text = $"Loaded .cube 3D LUT: {System.IO.Path.GetFileName(dlg.FileName)} | Size: {size}x{size}x{size} ({rgb.Length / 3} entries)";
+        if (dlg.ShowDialog() != true) return;
+        try
+        {
+            if (App.Compositor.TryParseCubeLut(File.ReadAllText(dlg.FileName), out int size, out float[] rgb))
+                VfxLogBox.Text = $"Loaded .cube 3D LUT: {System.IO.Path.GetFileName(dlg.FileName)} | Size: {size}x{size}x{size} ({rgb.Length / 3} entries)";
+            else
+                VfxLogBox.Text = $"Invalid or unsupported .cube LUT file: {System.IO.Path.GetFileName(dlg.FileName)}";
+        }
+        catch (Exception ex) { VfxLogBox.Text = $"LUT import error: {ex.Message}"; }
     }
 
     private async void ExportMaster_Click(object sender, RoutedEventArgs e)
@@ -393,12 +409,15 @@ public partial class MainWindow : Window
     private void ExportAdmBwf_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new SaveFileDialog { Filter = "ADM BWF Spatial WAV (*.wav)|*.wav", FileName = "PSD_Spatial_714_ADM.wav" };
-        if (dlg.ShowDialog() == true)
+        if (dlg.ShowDialog() != true) return;
+        try
         {
+            int sr = App.Preferences.AudioSampleRate;
             string xml = App.Spatial.GenerateAdmBwfXml(_currentProject.Name, App.Preferences.DefaultSpatialBus, App.Spatial.Objects);
-            App.Spatial.WriteAdmBwfWav(dlg.FileName, new float[4800 * 12], 12, 48000, xml);
-            AudioLogBox.Text = $"Exported ITU-R BS.2076 ADM BWF WAV: {dlg.FileName}";
+            App.Spatial.WriteAdmBwfWav(dlg.FileName, new float[(sr / 10) * 12], 12, sr, xml);
+            AudioLogBox.Text = $"Exported ITU-R BS.2076 ADM BWF WAV ({sr}Hz): {dlg.FileName}";
         }
+        catch (Exception ex) { AudioLogBox.Text = $"ADM BWF export error: {ex.Message}"; }
     }
 
     private void Preferences_Click(object sender, RoutedEventArgs e)
@@ -447,7 +466,11 @@ public partial class MainWindow : Window
     private void ThemeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (IsLoaded && ThemeCombo.SelectedItem is ThemeDefinition theme && App.Themes.SelectTheme(theme.Id))
+        {
             ApplyThemeBrushes(theme);
+            App.Preferences.SelectedThemeId = theme.Id;
+            App.Preferences.Save(App.PathResolver.SettingsDirectory);
+        }
     }
 
     private void ApplyWindowsDefaultTheme_Click(object sender, RoutedEventArgs e)
@@ -456,6 +479,8 @@ public partial class MainWindow : Window
         {
             ThemeCombo.SelectedItem = App.Themes.CurrentTheme;
             ApplyThemeBrushes(App.Themes.CurrentTheme);
+            App.Preferences.SelectedThemeId = App.Themes.CurrentTheme.Id;
+            App.Preferences.Save(App.PathResolver.SettingsDirectory);
         }
     }
 
@@ -482,8 +507,30 @@ public partial class MainWindow : Window
         if (_redoStack.Count > 0) _undoStack.Push(_redoStack.Pop());
     }
 
-    private void RazorCut_Click(object sender, RoutedEventArgs e) => NleOutputLog.Text = $"Razor Cut executed at {TimecodeDisplay.Text}";
-    private void RippleDelete_Click(object sender, RoutedEventArgs e) => NleOutputLog.Text = "Ripple Delete executed on active track.";
+    private void RazorCut_Click(object sender, RoutedEventArgs e)
+    {
+        if (App.Timeline.Tracks.Count == 0 || App.Timeline.Tracks[0].Clips.Count == 0) return;
+        TimelineTrack track = App.Timeline.Tracks[0];
+        TimelineClip clip = track.Clips[0];
+        if (clip.DurationSeconds > 2.0)
+        {
+            double half = clip.DurationSeconds / 2.0;
+            track.Clips[0] = clip with { DurationSeconds = half };
+            App.Timeline.AddClip(track.Id, clip.MediaPath, clip.StartSeconds + half, half);
+            RenderTimelineCanvas();
+        }
+        NleOutputLog.Text = $"Razor Cut executed at {TimecodeDisplay.Text}";
+    }
+
+    private void RippleDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if (App.Timeline.Tracks.Count > 0 && App.Timeline.Tracks[0].Clips.Count > 0)
+        {
+            App.Timeline.RippleDeleteClip(App.Timeline.Tracks[0].Id, App.Timeline.Tracks[0].Clips[0].Id);
+            RenderTimelineCanvas();
+        }
+        NleOutputLog.Text = "Ripple Delete executed on active track.";
+    }
     private void JumpStart_Click(object sender, RoutedEventArgs e) => TimecodeDisplay.Text = "00:00:00:00";
     private void ShuttleRev_Click(object sender, RoutedEventArgs e) { App.Timeline.SetShuttleRate(-2.0); ShuttleRateText.Text = "Rate: -2.0x"; }
     private void ShuttleStop_Click(object sender, RoutedEventArgs e) { App.Timeline.SetShuttleRate(0.0); ShuttleRateText.Text = "Rate: 0.0x"; ProgramMediaElement.Pause(); _isPlaying = false; PlayPauseLabel.Text = "Play"; }
@@ -505,7 +552,16 @@ public partial class MainWindow : Window
         TimecodeDisplay.Text = TimeSpan.FromSeconds(targetSec).ToString(@"hh\:mm\:ss") + ":00";
     }
 
-    private void TimelineCanvas_MouseDown(object sender, MouseButtonEventArgs e) => SeekbarTrack_MouseLeftButtonDown(sender, e);
+    private void TimelineCanvas_MouseDown(object sender, MouseButtonEventArgs e)
+    {
+        double x = e.GetPosition(TimelineCanvas).X;
+        double sec = Math.Max(0.0, (x - 130.0) / 10.0);
+        if (App.Timeline is TimelineEngine te) te.Seek(sec);
+        TimecodeDisplay.Text = TimeSpan.FromSeconds(sec).ToString(@"hh\:mm\:ss") + ":00";
+        if (ProgramMediaElement.NaturalDuration.HasTimeSpan)
+            ProgramMediaElement.Position = TimeSpan.FromSeconds(Math.Min(sec, ProgramMediaElement.NaturalDuration.TimeSpan.TotalSeconds));
+        RenderTimelineCanvas();
+    }
     private void AddVideoTrack_Click(object sender, RoutedEventArgs e) { App.Timeline.AddTrack($"V{App.Timeline.Tracks.Count + 1}", TimelineTrackKind.Video); RenderTimelineCanvas(); }
     private void AddAudioTrack_Click(object sender, RoutedEventArgs e) { App.Timeline.AddTrack($"A{App.Timeline.Tracks.Count + 1}", TimelineTrackKind.Audio); RenderTimelineCanvas(); }
     private void AddDemoClip_Click(object sender, RoutedEventArgs e) { if (App.Timeline.Tracks.Count > 0) { App.Timeline.AddClip(App.Timeline.Tracks[0].Id, $"Clip_{DateTime.Now:ss}.mp4", 45, 12); RenderTimelineCanvas(); } }
@@ -608,11 +664,23 @@ public partial class MainWindow : Window
             pcm[i * 2 + 1] = (byte)((s >> 8) & 0xFF);
         }
 
-        _waveOut?.Dispose();
-        _waveOut = new WaveOutEvent();
-        _waveOut.Init(new RawSourceWaveStream(new MemoryStream(pcm), new WaveFormat(sr, 16, 1)));
-        _waveOut.Play();
-        AudioLogBox.Text = $"Playing 31-Band EQ audio via WASAPI/WaveOut | LUFS: {App.AudioDsp.CalculateIntegratedLufs(buf, 1):F2}";
+        try
+        {
+            _waveOut?.Stop();
+            _waveOut?.Dispose();
+            _eqWaveStream?.Dispose();
+            _eqAudioStream?.Dispose();
+            _eqAudioStream = new MemoryStream(pcm);
+            _eqWaveStream = new RawSourceWaveStream(_eqAudioStream, new WaveFormat(sr, 16, 1));
+            _waveOut = new WaveOutEvent();
+            _waveOut.Init(_eqWaveStream);
+            _waveOut.Play();
+            AudioLogBox.Text = $"Playing 31-Band EQ audio via WASAPI/WaveOut | LUFS: {App.AudioDsp.CalculateIntegratedLufs(buf, 1):F2}";
+        }
+        catch (Exception ex)
+        {
+            AudioLogBox.Text = $"Audio output device error: {ex.Message}";
+        }
     }
 
     private void RenderFftSpectrum(float[] monoSamples)
@@ -806,10 +874,14 @@ public partial class MainWindow : Window
 
     private void SendDownloadedToTimeline_Click(object sender, RoutedEventArgs e)
     {
-        string path = _lastDownloadedPath ?? DownloadUrlBox.Text;
+        if (string.IsNullOrWhiteSpace(_lastDownloadedPath) || !File.Exists(_lastDownloadedPath))
+        {
+            DownloadLogBox.AppendText($"Download a valid media file first before sending to timeline.{Environment.NewLine}");
+            return;
+        }
         if (App.Timeline.Tracks.Count > 0)
         {
-            App.Timeline.AddClip(App.Timeline.Tracks[0].Id, path, 48, 20);
+            App.Timeline.AddClip(App.Timeline.Tracks[0].Id, _lastDownloadedPath, 48, 20);
             RenderTimelineCanvas();
             WorkspaceTabs.SelectedItem = TabNle;
         }
@@ -847,12 +919,13 @@ public partial class MainWindow : Window
             return;
 
         _inspectCts?.Cancel();
+        _inspectCts?.Dispose();
         _inspectCts = new CancellationTokenSource();
         CancellationToken ct = _inspectCts.Token;
         try
         {
             await Task.Delay(500, ct);
-            await InspectUrlInternalAsync(url, ct);
+            await InspectUrlInternalAsync(url, ct, allowAutoDownload: true);
         }
         catch (OperationCanceledException) { }
     }
@@ -860,11 +933,12 @@ public partial class MainWindow : Window
     private async void InspectUrl_Click(object sender, RoutedEventArgs e)
     {
         _inspectCts?.Cancel();
+        _inspectCts?.Dispose();
         _inspectCts = new CancellationTokenSource();
-        await InspectUrlInternalAsync(DownloadUrlBox.Text.Trim(), _inspectCts.Token);
+        await InspectUrlInternalAsync(DownloadUrlBox.Text.Trim(), _inspectCts.Token, allowAutoDownload: false);
     }
 
-    private async Task InspectUrlInternalAsync(string url, CancellationToken ct)
+    private async Task InspectUrlInternalAsync(string url, CancellationToken ct, bool allowAutoDownload = false)
     {
         if (App.Downloader is not PSDStudioPro.Media.DownloaderService svc) return;
         DownloadMetaTitle.Text = "Inspecting URL (thumbnail, preview stream, 240p-16K formats, FPS)...";
@@ -878,6 +952,7 @@ public partial class MainWindow : Window
         try
         {
             var meta = await svc.InspectMediaUrlAsync(url, timeoutCts.Token);
+            if (ct.IsCancellationRequested) return;
             DownloadMetaTitle.Text = meta.Title;
             _previewStreamUrl = meta.PreviewStreamUrl;
             string heightsText = meta.AvailableHeights.Count > 0 ? string.Join(", ", meta.AvailableHeights.Select(h => $"{h}p")) : "Auto";
@@ -899,12 +974,13 @@ public partial class MainWindow : Window
                 DownloadThumbnailImage.Source = bmp;
             }
 
-            if (AutoDownloadCheck.IsChecked == true && !ct.IsCancellationRequested)
-                _ = ExecuteSingleDownloadAsync(url);
+            if (allowAutoDownload && AutoDownloadCheck.IsChecked == true && !ct.IsCancellationRequested)
+                await ExecuteSingleDownloadAsync(url);
         }
         catch (OperationCanceledException)
         {
-            DownloadMetaTitle.Text = "Inspection cancelled or timed out.";
+            if (!ct.IsCancellationRequested)
+                DownloadMetaTitle.Text = "Inspection timed out after 25s.";
         }
         catch (Exception ex)
         {
@@ -963,9 +1039,11 @@ public partial class MainWindow : Window
         string url = DownloadUrlBox.Text.Trim();
         if (string.IsNullOrWhiteSpace(url)) return;
         _inspectCts?.Cancel();
+        _inspectCts?.Dispose();
         _inspectCts = new CancellationTokenSource();
-        await InspectUrlInternalAsync(url, _inspectCts.Token);
-        await ExecuteSingleDownloadAsync(url);
+        await InspectUrlInternalAsync(url, _inspectCts.Token, allowAutoDownload: false);
+        if (!_inspectCts.IsCancellationRequested)
+            await ExecuteSingleDownloadAsync(url);
     }
 
     private DownloadRequest BuildCurrentDownloadRequest(string url)
@@ -1024,7 +1102,7 @@ public partial class MainWindow : Window
 
     private void PauseQueueItem_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is FrameworkElement { Tag: DownloadQueueItem item })
+        if (sender is FrameworkElement { Tag: DownloadQueueItem item } && item.Status == "Downloading")
         {
             item.Cts?.Cancel();
             item.Status = "Paused (resumable)";
@@ -1086,7 +1164,11 @@ public partial class MainWindow : Window
     {
         if (item.Status == "Downloading") return;
         item.Cts?.Cancel();
+        item.Cts?.Dispose();
         item.Cts = new CancellationTokenSource();
+        item.Status = "Queued (waiting slot)";
+
+        await _queueGate.WaitAsync(item.Cts.Token);
         item.Status = "Downloading";
 
         var progress = new Progress<PSDStudioPro.Media.DownloadProgressInfo>(info =>
@@ -1122,14 +1204,27 @@ public partial class MainWindow : Window
             if (item.Status == "Downloading")
                 item.Status = "Stopped";
         }
+        catch (Exception ex)
+        {
+            item.Status = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            _queueGate.Release();
+            item.Cts?.Dispose();
+            item.Cts = null;
+        }
     }
 
     private async void ProbeFormats_Click(object sender, RoutedEventArgs e)
     {
+        string url = DownloadUrlBox.Text.Trim();
+        if (string.IsNullOrWhiteSpace(url)) { DownloadLogBox.Text = "Enter a valid URL first."; return; }
         if (App.Downloader is PSDStudioPro.Media.DownloaderService svc)
         {
             DownloadLogBox.Text = "Probing formats with yt-dlp -F...";
-            DownloadLogBox.Text = await svc.ProbeFormatsAsync(DownloadUrlBox.Text.Trim());
+            try { DownloadLogBox.Text = await svc.ProbeFormatsAsync(url); }
+            catch (Exception ex) { DownloadLogBox.Text = $"Format probe error: {ex.Message}"; }
         }
     }
 
@@ -1233,7 +1328,15 @@ public partial class MainWindow : Window
         }
     }
 
-    private void ProPlayerClear_Click(object sender, RoutedEventArgs e) { ProPlayerMedia.Stop(); ProPlayerPlaylist.Items.Clear(); ProPlayerInfoText.Text = "Playlist cleared."; }
+    private void ProPlayerClear_Click(object sender, RoutedEventArgs e)
+    {
+        ProPlayerMedia.Stop();
+        ProPlayerMedia.Source = null;
+        ProPlayerPlaylist.Items.Clear();
+        ProPlayerSeekFill.Width = 0;
+        ProPlayerTimeText.Text = "00:00 / 00:00";
+        ProPlayerInfoText.Text = "Playlist cleared.";
+    }
     private void ProPlayerPlaylist_DoubleClick(object sender, MouseButtonEventArgs e) => PlaySelectedProPlayerItem();
     private void ProPlayerPlay_Click(object sender, RoutedEventArgs e) { if (ProPlayerMedia.Source is null) PlaySelectedProPlayerItem(); else ProPlayerMedia.Play(); }
     private void ProPlayerPause_Click(object sender, RoutedEventArgs e) => ProPlayerMedia.Pause();
@@ -1253,13 +1356,31 @@ public partial class MainWindow : Window
         PlaySelectedProPlayerItem();
     }
 
-    private void ProPlayerMedia_Ended(object sender, RoutedEventArgs e) => ProPlayerNext_Click(sender, e);
+    private void ProPlayerMedia_Ended(object sender, RoutedEventArgs e)
+    {
+        if (ProPlayerPlaylist.SelectedIndex + 1 < ProPlayerPlaylist.Items.Count)
+        {
+            ProPlayerPlaylist.SelectedIndex++;
+            PlaySelectedProPlayerItem();
+        }
+        else
+        {
+            ProPlayerMedia.Stop();
+        }
+    }
 
     private async void PlaySelectedProPlayerItem()
     {
-        if (ProPlayerPlaylist.SelectedItem is not string path || !File.Exists(path)) return;
+        if (ProPlayerPlaylist.SelectedItem is not string path) return;
+        if (!File.Exists(path))
+        {
+            ProPlayerInfoText.Text = $"File not found: {path}";
+            return;
+        }
         ProPlayerMedia.Source = new Uri(path);
         ProPlayerMedia.Volume = ProPlayerVolSlider.Value;
+        if (ProPlayerSpeedCombo.SelectedItem is ComboBoxItem ci && double.TryParse(ci.Tag?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double r))
+            ProPlayerMedia.SpeedRatio = r;
         ProPlayerMedia.Play();
         try
         {
@@ -1306,16 +1427,20 @@ public partial class MainWindow : Window
     {
         var dlg = new OpenFileDialog { Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tiff;*.webp;*.ico;*.tga|All Files|*.*" };
         if (dlg.ShowDialog() != true) return;
-        _imageFxPath = dlg.FileName;
-        var bmp = new BitmapImage(new Uri(_imageFxPath));
-        var fmt = new FormatConvertedBitmap(bmp, PixelFormats.Bgra32, null, 0);
-        _imageFxWidth = fmt.PixelWidth;
-        _imageFxHeight = fmt.PixelHeight;
-        _imageFxOriginalRgba = new byte[_imageFxWidth * _imageFxHeight * 4];
-        fmt.CopyPixels(_imageFxOriginalRgba, _imageFxWidth * 4, 0);
-        _imageFxCurrentRgba = (byte[])_imageFxOriginalRgba.Clone();
-        ImageFxStatusText.Text = $"Loaded: {System.IO.Path.GetFileName(_imageFxPath)} ({_imageFxWidth}x{_imageFxHeight})";
-        RenderImageFxPreview();
+        try
+        {
+            _imageFxPath = dlg.FileName;
+            var bmp = new BitmapImage(new Uri(_imageFxPath));
+            var fmt = new FormatConvertedBitmap(bmp, PixelFormats.Bgra32, null, 0);
+            _imageFxWidth = fmt.PixelWidth;
+            _imageFxHeight = fmt.PixelHeight;
+            _imageFxOriginalRgba = new byte[_imageFxWidth * _imageFxHeight * 4];
+            fmt.CopyPixels(_imageFxOriginalRgba, _imageFxWidth * 4, 0);
+            _imageFxCurrentRgba = (byte[])_imageFxOriginalRgba.Clone();
+            ImageFxStatusText.Text = $"Loaded: {System.IO.Path.GetFileName(_imageFxPath)} ({_imageFxWidth}x{_imageFxHeight})";
+            RenderImageFxPreview();
+        }
+        catch (Exception ex) { ImageFxStatusText.Text = $"Unable to decode image directly: {ex.Message}"; }
     }
 
     private void ImageFxFilter_Changed(object sender, SelectionChangedEventArgs e) => RecomputeImageFx();
@@ -1333,24 +1458,24 @@ public partial class MainWindow : Window
 
     private void RotateImageFx_Click(object sender, RoutedEventArgs e)
     {
-        if (_imageFxCurrentRgba is null) return;
-        _imageFxCurrentRgba = _imageFxService.Rotate90Clockwise(_imageFxCurrentRgba, _imageFxWidth, _imageFxHeight);
+        if (_imageFxOriginalRgba is null) return;
+        _imageFxOriginalRgba = _imageFxService.Rotate90Clockwise(_imageFxOriginalRgba, _imageFxWidth, _imageFxHeight);
         (_imageFxWidth, _imageFxHeight) = (_imageFxHeight, _imageFxWidth);
-        RenderImageFxPreview();
+        RecomputeImageFx();
     }
 
     private void FlipHImageFx_Click(object sender, RoutedEventArgs e)
     {
-        if (_imageFxCurrentRgba is null) return;
-        _imageFxService.FlipHorizontal(_imageFxCurrentRgba, _imageFxWidth, _imageFxHeight);
-        RenderImageFxPreview();
+        if (_imageFxOriginalRgba is null) return;
+        _imageFxService.FlipHorizontal(_imageFxOriginalRgba, _imageFxWidth, _imageFxHeight);
+        RecomputeImageFx();
     }
 
     private void FlipVImageFx_Click(object sender, RoutedEventArgs e)
     {
-        if (_imageFxCurrentRgba is null) return;
-        _imageFxService.FlipVertical(_imageFxCurrentRgba, _imageFxWidth, _imageFxHeight);
-        RenderImageFxPreview();
+        if (_imageFxOriginalRgba is null) return;
+        _imageFxService.FlipVertical(_imageFxOriginalRgba, _imageFxWidth, _imageFxHeight);
+        RecomputeImageFx();
     }
 
     private void ResetImageFx_Click(object sender, RoutedEventArgs e)
@@ -1396,13 +1521,94 @@ public partial class MainWindow : Window
                 File.Copy(tmpPng, dlg.FileName, true);
                 ImageFxStatusText.Text = $"Saved {outW}x{outH} PNG -> {dlg.FileName}";
             }
+            else if (ext.Equals(".svg", StringComparison.OrdinalIgnoreCase) && App.ImageCanvas is ImageCanvas ic)
+            {
+                File.WriteAllText(dlg.FileName, ic.ExportSvgDocument(System.IO.Path.GetFileNameWithoutExtension(dlg.FileName)));
+                ImageFxStatusText.Text = $"Exported SVG -> {dlg.FileName}";
+            }
             else
             {
                 bool ok = await _imageFxService.ConvertViaFfmpegAsync(tmpPng, dlg.FileName, outW, outH, App.MediaEngine.ResolveFfmpegExecutable());
                 ImageFxStatusText.Text = ok ? $"Converted {outW}x{outH} {ext} -> {dlg.FileName}" : $"FFmpeg conversion to {ext} failed.";
             }
         }
+        catch (Exception ex) { ImageFxStatusText.Text = $"Save error: {ex.Message}"; }
         finally { if (File.Exists(tmpPng)) File.Delete(tmpPng); }
+    }
+
+    private void MediaElement_MediaFailed(object? sender, ExceptionRoutedEventArgs e) =>
+        StatusToolchainText.Text = $"Media error: {e.ErrorException?.Message}";
+
+    private void CopilotPromptBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter) { RunCopilotCommand_Click(sender, e); e.Handled = true; }
+    }
+
+    private void RunCopilotCommand_Click(object sender, RoutedEventArgs e)
+    {
+        StudioIntent intent = _future2050.ParseNaturalLanguageCommand(CopilotPromptBox.Text);
+        switch (intent.Action)
+        {
+            case "SetWorkspaceMode":
+                string m = intent.Parameters.GetValueOrDefault("mode", "recommended");
+                ExperienceModeCombo.SelectedIndex = m == "basic" ? 0 : (m == "pro" ? 3 : 2);
+                break;
+            case "SetAspectRatio":
+                string ratio = intent.Parameters.GetValueOrDefault("ratio", "1.90:1");
+                AspectRatioMode mode = ratio == "9:16" ? AspectRatioMode.Vertical916 : AspectRatioMode.Imax190;
+                SetAspect(mode, ratio);
+                break;
+            case "OpenTool":
+                string tool = intent.Parameters.GetValueOrDefault("tool", "nle");
+                WorkspaceTabs.SelectedItem = tool switch
+                {
+                    "downloader" => TabDownloader,
+                    "player" => TabProPlayer,
+                    "image-converter" => TabImageConverterFx,
+                    "future2050" => TabFuture2050,
+                    _ => TabNle
+                };
+                break;
+            case "ExportSubtitles":
+                WorkspaceTabs.SelectedItem = TabNle;
+                ExportSrt_Click(sender, e);
+                break;
+            case "SetTheme":
+                ApplyWindowsDefaultTheme_Click(sender, e);
+                break;
+            default:
+                StatusModeText.Text = $"Copilot: {intent.Action} ({intent.NormalizedPrompt})";
+                break;
+        }
+    }
+
+    private void SignC2pa_Click(object sender, RoutedEventArgs e)
+    {
+        string target = MediaPoolList.SelectedItem as string ?? _currentProject.Name;
+        Future2050LogBox.Text = _future2050.SignC2paProvenanceManifest(target, "Prabhu Kannan", "PSD Technologies");
+    }
+
+    private void GenerateAv1Ladder_Click(object sender, RoutedEventArgs e) =>
+        Future2050LogBox.Text = _future2050.GenerateAdaptiveStreamingLadderArgs("input.mp4", App.PathResolver.ProjectsDirectory);
+
+    private void BuildXr180_Click(object sender, RoutedEventArgs e) =>
+        Future2050LogBox.Text = _future2050.BuildStereoscopicXr180Args("left_eye.mp4", "right_eye.mp4", "xr180_mvhevc.mp4");
+
+    private void Generate3Dgs_Click(object sender, RoutedEventArgs e) =>
+        Future2050LogBox.Text = _future2050.Generate3DGaussianSplatMetadata(_currentProject.Name, 50000);
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _proPlayerTimer.Stop();
+        _inspectCts?.Cancel();
+        _inspectCts?.Dispose();
+        _downloadCts?.Cancel();
+        _downloadCts?.Dispose();
+        _waveOut?.Stop();
+        _waveOut?.Dispose();
+        _eqWaveStream?.Dispose();
+        _eqAudioStream?.Dispose();
+        base.OnClosed(e);
     }
 
     private void CheckToolchain_Click(object sender, RoutedEventArgs e) =>

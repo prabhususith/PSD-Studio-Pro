@@ -21,8 +21,11 @@ public sealed class MediaEngine : IMediaEngine
             [HardwareEncoderBackend.DciDcpJpeg2000] = ("libopenjpeg", "-pix_fmt xyz12le")
         };
 
+    public string CustomFfmpegPath { get; set; } = string.Empty;
+
     public string ResolveFfmpegExecutable() => ResolveBinary("ffmpeg.exe", new[]
     {
+        CustomFfmpegPath,
         Path.Combine(AppContext.BaseDirectory, "ffmpeg.exe"),
         Path.Combine(AppContext.BaseDirectory, "tools", "ffmpeg.exe"),
         Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "tools", "ffmpeg.exe")),
@@ -69,9 +72,10 @@ public sealed class MediaEngine : IMediaEngine
         await Task.WhenAll(outTask, errTask);
         await proc.WaitForExitAsync(ct);
         string stdout = outTask.Result;
+        string stderr = errTask.Result;
 
         if (proc.ExitCode != 0 || string.IsNullOrWhiteSpace(stdout))
-            throw new InvalidOperationException($"ffprobe failed with exit code {proc.ExitCode}.");
+            throw new InvalidOperationException($"ffprobe failed (exit {proc.ExitCode}): {stderr}");
 
         using JsonDocument doc = JsonDocument.Parse(stdout);
         double duration = 0;
@@ -136,8 +140,9 @@ public sealed class MediaEngine : IMediaEngine
 
         using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start ffmpeg.");
         using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
-        _ = proc.StandardError.ReadToEndAsync(ct);
+        Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
         await proc.WaitForExitAsync(ct);
+        await errTask;
         return proc.ExitCode == 0;
     }
 

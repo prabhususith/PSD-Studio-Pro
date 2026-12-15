@@ -40,9 +40,20 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        DispatcherUnhandledException += (_, args) =>
+        {
+            MessageBox.Show($"Handled Studio Error:\n{args.Exception.Message}", "PSD Studio Pro", MessageBoxButton.OK, MessageBoxImage.Warning);
+            args.Handled = true;
+        };
+
         PathResolver = new PortablePathResolver(AppContext.BaseDirectory, e.Args);
         PathResolver.EnsureDirectoriesCreated();
         Preferences = StudioPreferences.Load(PathResolver.SettingsDirectory);
+
+        if (MediaEngine is MediaEngine me && !string.IsNullOrWhiteSpace(Preferences.CustomFfmpegPath))
+            me.CustomFfmpegPath = Preferences.CustomFfmpegPath;
+        if (Downloader is DownloaderService ds && !string.IsNullOrWhiteSpace(Preferences.CustomYtDlpPath))
+            ds.CustomYtDlpPath = Preferences.CustomYtDlpPath;
 
         string themeIndex = FindSharedFile("themes", "themes.index.json");
         if (File.Exists(themeIndex))

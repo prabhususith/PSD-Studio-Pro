@@ -11,6 +11,8 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 
@@ -18,9 +20,11 @@ class MainActivity : AppCompatActivity() {
     private val engine = MobileStudioEngine()
     private val buffer = ChunkedMediaBuffer()
     private var exoPlayer: ExoPlayer? = null
+    private var currentMediaUri: Uri? = null
 
-    private val pickMediaLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+    private val pickMediaLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
+            currentMediaUri = uri
             exoPlayer?.setMediaItem(MediaItem.fromUri(uri))
             exoPlayer?.prepare()
             exoPlayer?.playWhenReady = true
@@ -32,17 +36,32 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val playerView = findViewById<PlayerView>(R.id.playerView)
+        val statusText = findViewById<TextView>(R.id.statusText)
         exoPlayer = ExoPlayer.Builder(this).build().also { player ->
+            player.addListener(object : Player.Listener {
+                override fun onPlayerError(error: PlaybackException) {
+                    statusText.append("\nPlayback error: ${error.localizedMessage}")
+                }
+            })
             playerView.player = player
         }
 
         findViewById<Button>(R.id.pickMediaBtn).setOnClickListener {
-            pickMediaLauncher.launch("video/*")
+            pickMediaLauncher.launch(arrayOf("video/*", "audio/*"))
         }
 
         val modeSpinner = findViewById<Spinner>(R.id.modeSpinner)
         val aspectSpinner = findViewById<Spinner>(R.id.aspectSpinner)
-        val statusText = findViewById<TextView>(R.id.statusText)
+
+        if (savedInstanceState != null) {
+            engine.setExperienceMode(MobileExperienceMode.values()[savedInstanceState.getInt("mode", MobileExperienceMode.Recommended.ordinal)])
+            engine.currentAspect = MobileAspectMode.values()[savedInstanceState.getInt("aspect", MobileAspectMode.Vertical916.ordinal)]
+            savedInstanceState.getString("mediaUri")?.let { u ->
+                currentMediaUri = Uri.parse(u)
+                exoPlayer?.setMediaItem(MediaItem.fromUri(currentMediaUri!!))
+                exoPlayer?.prepare()
+            }
+        }
 
         val modes = MobileExperienceMode.values().map { it.name }
         modeSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, modes)
@@ -82,6 +101,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         refreshStatus()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("mode", engine.currentMode.ordinal)
+        outState.putInt("aspect", engine.currentAspect.ordinal)
+        currentMediaUri?.let { outState.putString("mediaUri", it.toString()) }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        exoPlayer?.pause()
     }
 
     override fun onDestroy() {

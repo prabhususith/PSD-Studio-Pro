@@ -131,6 +131,24 @@
             <Setter Property="Background" Value="{DynamicResource StudioSurfaceBrush}"/>
         </Style>
 
+        <Style TargetType="ComboBox">
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="Background" Value="#F1F5F9"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StudioBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,3"/>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="FontFamily" Value="{DynamicResource StudioFontFamily}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+
         <Style TargetType="TabControl">
             <Setter Property="Background" Value="{DynamicResource StudioBgBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource StudioTextPrimaryBrush}"/>

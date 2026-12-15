@@ -65,6 +65,9 @@ public partial class PlayerHudWindow : Window
 
     private void Exit_Click(object sender, RoutedEventArgs e) => Close();
 
+    private void HudMedia_MediaFailed(object? sender, ExceptionRoutedEventArgs e) =>
+        HudTimeText.Text = $"Playback error: {e.ErrorException?.Message}";
+
     protected override void OnClosed(EventArgs e)
     {
         _idleTimer.Stop();

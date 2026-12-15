@@ -38,6 +38,8 @@ public partial class ThemeStudioWindow : Window
         if (ThemesList.SelectedItem is ThemeDefinition t)
         {
             App.Themes.SelectTheme(t.Id);
+            App.Preferences.SelectedThemeId = t.Id;
+            App.Preferences.Save(App.PathResolver.SettingsDirectory);
             LoadEditor(t);
             _applyCallback(t);
         }

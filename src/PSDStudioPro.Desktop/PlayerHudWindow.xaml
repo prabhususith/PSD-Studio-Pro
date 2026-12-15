@@ -5,7 +5,7 @@
         WindowStyle="None" WindowState="Maximized" Background="Black"
         MouseMove="Window_MouseMove" KeyDown="Window_KeyDown">
     <Grid>
-        <MediaElement x:Name="HudMedia" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform"/>
+        <MediaElement x:Name="HudMedia" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform" MediaFailed="HudMedia_MediaFailed"/>
         <Border x:Name="HudOverlay" VerticalAlignment="Bottom" Background="#CC0B0D12" Padding="18,12">
             <StackPanel>
                 <Border x:Name="HudSeekTrack" Height="16" Background="#334155" CornerRadius="4" MouseLeftButtonDown="HudSeekTrack_MouseLeftButtonDown" Cursor="Hand" Margin="0,0,0,10">
