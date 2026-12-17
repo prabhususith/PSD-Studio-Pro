@@ -223,7 +223,8 @@
                                 <TextBlock DockPanel.Dock="Top" Text="Project Media Pool" FontWeight="Bold" Margin="0,0,0,6"/>
                                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
                                     <Button Content="Import File" Margin="0,0,4,4" Click="ImportMedia_Click"/>
-                                    <Button Content="Add to Timeline" Margin="0,0,0,4" Click="AddSelectedPoolClip_Click"/>
+                                    <Button Content="Add to Timeline" Margin="0,0,4,4" Click="AddSelectedPoolClip_Click"/>
+                                    <Button Content="Batch Export (3 Aspects)" Margin="0,0,0,4" Click="BatchExportThreeAspects_Click"/>
                                 </WrapPanel>
                                 <ListBox x:Name="MediaPoolList"/>
                             </DockPanel>
@@ -626,6 +627,7 @@
                                 <Button Content="Export ADM BWF (.wav)" Margin="0,0,6,6" Click="ExportAdmBwf_Click"/>
                                 <Button Content="Preview ADM XML" Margin="0,0,6,6" Click="PreviewAdmBwf_Click"/>
                                 <Button Content="ADR 3-2-1 Mic Record" Margin="0,0,6,6" Click="TestAdr_Click"/>
+                                <Button Content="Normalize -14 LUFS" Margin="0,0,6,6" Click="NormalizeLufs_Click"/>
                             </WrapPanel>
                             <TextBox x:Name="AudioLogBox" Height="130" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                         </StackPanel>

@@ -91,6 +91,14 @@ public sealed partial class DownloaderService : IDownloaderService
         if (request.UseAria2c)
             args.Add("--downloader aria2c");
 
+        if (Uri.TryCreate(request.Url, UriKind.Absolute, out Uri? u) &&
+            (u.Host.Contains("youtube.com", StringComparison.OrdinalIgnoreCase) ||
+             u.Host.Contains("youtu.be", StringComparison.OrdinalIgnoreCase)))
+        {
+            args.Add("--extractor-args \"youtube:player_client=android_vr,web\"");
+        }
+
+        args.Add("--no-check-certificates");
         args.Add("--continue");
         args.Add("--no-mtime");
         args.Add($"\"{request.Url}\"");
@@ -124,10 +132,12 @@ public sealed partial class DownloaderService : IDownloaderService
 
         return await Task.Run(async () =>
         {
+            string ytExtra = (uri.Host.Contains("youtube.com", StringComparison.OrdinalIgnoreCase) || uri.Host.Contains("youtu.be", StringComparison.OrdinalIgnoreCase))
+                ? "--extractor-args \"youtube:player_client=android_vr,web\" " : string.Empty;
             var psi = new ProcessStartInfo
             {
                 FileName = ResolveYtDlp(CustomYtDlpPath),
-                Arguments = $"--dump-single-json --no-warnings --skip-download --no-playlist \"{url}\"",
+                Arguments = $"--dump-single-json --no-warnings --skip-download --no-playlist --no-check-certificates {ytExtra}\"{url}\"",
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,
@@ -231,6 +241,10 @@ public sealed partial class DownloaderService : IDownloaderService
                         lastOutPath = line.Split("Destination:", 2)[1].Trim();
                     else if (line.Contains("Merging formats into", StringComparison.OrdinalIgnoreCase))
                         lastOutPath = line.Split("Merging formats into", 2)[1].Trim().Trim('"');
+                    else if (line.Contains("has already been downloaded", StringComparison.OrdinalIgnoreCase))
+                        lastOutPath = line.Replace("[download]", string.Empty, StringComparison.OrdinalIgnoreCase)
+                                          .Replace("has already been downloaded", string.Empty, StringComparison.OrdinalIgnoreCase)
+                                          .Trim();
 
                     if (TryParseProgress(line, out DownloadProgressInfo? info) && info is not null)
                         progress?.Report(info);
@@ -242,7 +256,14 @@ public sealed partial class DownloaderService : IDownloaderService
                 await proc.WaitForExitAsync(ct);
 
                 if (proc.ExitCode != 0)
+                {
+                    // Automatic FFmpeg direct/HLS fallback if yt-dlp fails on embedded or direct stream URLs
+                    string? fallbackOut = await TryFfmpegDirectFallbackAsync(request, progress, ct);
+                    if (!string.IsNullOrWhiteSpace(fallbackOut))
+                        return new DownloadResult(true, fallbackOut, uri.Host, null);
+
                     return new DownloadResult(false, string.Empty, uri.Host, stderr);
+                }
 
                 if (!request.AudioOnly && request.EnsureUniversalH264Aac && File.Exists(lastOutPath))
                     lastOutPath = await EnsurePlayableH264AacAsync(lastOutPath, progress, ct);
@@ -254,6 +275,43 @@ public sealed partial class DownloaderService : IDownloaderService
                 return new DownloadResult(false, string.Empty, uri.Host, ex.Message);
             }
         }, ct);
+    }
+
+    private async Task<string?> TryFfmpegDirectFallbackAsync(
+        DownloadRequest request,
+        IProgress<DownloadProgressInfo>? progress,
+        CancellationToken ct)
+    {
+        try
+        {
+            string targetUrl = request.Url;
+            if (!targetUrl.Contains(".m3u8", StringComparison.OrdinalIgnoreCase) &&
+                !targetUrl.Contains(".mpd", StringComparison.OrdinalIgnoreCase) &&
+                !targetUrl.Contains(".mp4", StringComparison.OrdinalIgnoreCase))
+            {
+                var sniffed = await ExtractEmbeddedStreamUrlsAsync(targetUrl, ct);
+                if (sniffed.Count == 0) return null;
+                targetUrl = sniffed[0];
+            }
+
+            string ext = request.AudioOnly ? (request.AudioFormat ?? "mp3") : (request.OutputContainer ?? "mp4");
+            string outFile = Path.Combine(request.OutputDirectory, $"PSD_Stream_{DateTime.Now:yyyyMMdd_HHmmss}.{ext}");
+            progress?.Report(new DownloadProgressInfo(50, "FFmpeg Fallback", "00:10", $"[fallback] Direct stream capture -> {outFile}"));
+
+            string ffmpeg = _mediaEngine.ResolveFfmpegExecutable();
+            string args = request.AudioOnly
+                ? $"-y -i \"{targetUrl}\" -vn -b:a {request.AudioBitrateKbps ?? 192}k \"{outFile}\""
+                : $"-y -i \"{targetUrl}\" -c:v libx264 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart \"{outFile}\"";
+
+            var psi = new ProcessStartInfo { FileName = ffmpeg, Arguments = args, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+            using var proc = Process.Start(psi);
+            if (proc is null) return null;
+            using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+            await proc.StandardError.ReadToEndAsync(ct);
+            await proc.WaitForExitAsync(ct);
+            return proc.ExitCode == 0 && File.Exists(outFile) ? outFile : null;
+        }
+        catch { return null; }
     }
 
     private async Task<string> EnsurePlayableH264AacAsync(

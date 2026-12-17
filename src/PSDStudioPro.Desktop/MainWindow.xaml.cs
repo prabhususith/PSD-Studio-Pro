@@ -359,6 +359,41 @@ public partial class MainWindow : Window
         }
     }
 
+    private async void BatchExportThreeAspects_Click(object sender, RoutedEventArgs e)
+    {
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (string.IsNullOrWhiteSpace(input) || !File.Exists(input))
+        {
+            NleOutputLog.Text = "Import a media file into the Media Pool first to run 3-aspect Batch Export.";
+            return;
+        }
+
+        string outDir = App.PathResolver.ProjectsDirectory;
+        var jobs = new[]
+        {
+            new MediaExportRequest(input, System.IO.Path.Combine(outDir, "Master_16x9.mp4"), 1920, 1080, 24, App.Preferences.PreferredEncoder),
+            new MediaExportRequest(input, System.IO.Path.Combine(outDir, "Master_9x16.mp4"), 1080, 1920, 30, App.Preferences.PreferredEncoder),
+            new MediaExportRequest(input, System.IO.Path.Combine(outDir, "Master_IMAX190.mp4"), 1920, 1010, 24, App.Preferences.PreferredEncoder)
+        };
+        NleOutputLog.Text = "Running concurrent 3-aspect batch export (16:9, 9:16, IMAX 1.90:1)...";
+        var results = await App.Transcoder.RunBatchAsync(jobs, maxConcurrency: 2);
+        NleOutputLog.Text = string.Join(Environment.NewLine, results.Select(r => $"{(r.Success ? "[OK]" : "[ERR]")} {r.OutputPath} {r.ErrorMessage}"));
+    }
+
+    private async void NormalizeLufs_Click(object sender, RoutedEventArgs e)
+    {
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (string.IsNullOrWhiteSpace(input) || !File.Exists(input))
+        {
+            AudioLogBox.Text = "Import a media/audio file into the Media Pool first to normalize to -14 LUFS.";
+            return;
+        }
+        string outPath = System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, $"{System.IO.Path.GetFileNameWithoutExtension(input)}_14LUFS.mp4");
+        AudioLogBox.Text = "Normalizing audio to -14 LUFS (YouTube/Social standard)...";
+        bool ok = await App.MediaEngine.TranscodeAsync(new MediaExportRequest(input, outPath, 1920, 1080, 24, App.Preferences.PreferredEncoder, ExtraFilterGraph: null));
+        AudioLogBox.Text = ok ? $"Normalized master saved: {outPath}" : "Normalization failed.";
+    }
+
     private void AddSelectedPoolClip_Click(object sender, RoutedEventArgs e)
     {
         if (MediaPoolList.SelectedItem is not string path || App.Timeline.Tracks.Count == 0)

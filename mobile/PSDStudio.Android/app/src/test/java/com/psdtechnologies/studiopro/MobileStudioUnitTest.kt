@@ -40,4 +40,95 @@ class MobileStudioUnitTest {
         val cap = ChunkedMediaBuffer.computeSafeBitmapCacheBytes(128L * 1024L * 1024L)
         assertEquals(16 * 1024 * 1024, cap)
     }
+
+    @Test
+    fun imageFxProcessor_appliesColorAndSharpenEffects() {
+        val src = intArrayOf(
+            (0xFF shl 24) or (200 shl 16) or (100 shl 8) or 50,
+            (0xFF shl 24) or (40 shl 16) or (80 shl 8) or 160,
+            (0xFF shl 24) or (10 shl 16) or (20 shl 8) or 30,
+            (0xFF shl 24) or (250 shl 16) or (240 shl 8) or 230
+        )
+
+        val gray = MobileImageFxProcessor.applyEffectToPixels(src, 2, 2, ImageFxEffect.GRAYSCALE)
+        val g0 = gray[0]
+        assertEquals((g0 ushr 16) and 0xFF, (g0 ushr 8) and 0xFF)
+        assertEquals((g0 ushr 8) and 0xFF, g0 and 0xFF)
+
+        val inverted = MobileImageFxProcessor.applyEffectToPixels(src, 2, 2, ImageFxEffect.INVERT)
+        assertEquals(55, (inverted[0] ushr 16) and 0xFF)
+        assertEquals(155, (inverted[0] ushr 8) and 0xFF)
+        assertEquals(205, inverted[0] and 0xFF)
+
+        val sepia = MobileImageFxProcessor.applyEffectToPixels(src, 2, 2, ImageFxEffect.SEPIA)
+        assertTrue(((sepia[0] ushr 16) and 0xFF) >= (sepia[0] and 0xFF))
+
+        val warm = MobileImageFxProcessor.applyEffectToPixels(src, 2, 2, ImageFxEffect.WARM_CINEMA)
+        assertTrue(((warm[0] ushr 16) and 0xFF) > 200)
+
+        val cool = MobileImageFxProcessor.applyEffectToPixels(src, 2, 2, ImageFxEffect.COOL_CYBER)
+        assertTrue((cool[1] and 0xFF) > 160)
+
+        val sharp = MobileImageFxProcessor.applyEffectToPixels(src, 2, 2, ImageFxEffect.SHARPEN)
+        assertEquals(4, sharp.size)
+    }
+
+    @Test
+    fun imageFxProcessor_rotatesFlipsAndUpscales2x() {
+        // 2x3 image:
+        // [1, 2]
+        // [3, 4]
+        // [5, 6]
+        val src = intArrayOf(1, 2, 3, 4, 5, 6)
+
+        val rotated = MobileImageFxProcessor.rotate90Pixels(src, 2, 3)
+        // Expected 3x2:
+        // [5, 3, 1]
+        // [6, 4, 2]
+        assertEquals(listOf(5, 3, 1, 6, 4, 2), rotated.toList())
+
+        val flipH = MobileImageFxProcessor.flipHorizontalPixels(src, 2, 3)
+        assertEquals(listOf(2, 1, 4, 3, 6, 5), flipH.toList())
+
+        val flipV = MobileImageFxProcessor.flipVerticalPixels(src, 2, 3)
+        assertEquals(listOf(5, 6, 3, 4, 1, 2), flipV.toList())
+
+        val whiteBlack = intArrayOf(
+            (0xFF shl 24) or 0x000000,
+            (0xFF shl 24) or 0xFFFFFF,
+            (0xFF shl 24) or 0x000000,
+            (0xFF shl 24) or 0xFFFFFF
+        )
+        val upscaled = MobileImageFxProcessor.upscale2xBilinearPixels(whiteBlack, 2, 2)
+        assertEquals(16, upscaled.size)
+        assertEquals(0xFF000000.toInt(), upscaled[0])
+        assertEquals(0xFFFFFFFF.toInt(), upscaled[3])
+    }
+
+    @Test
+    fun mobileDownloader_extractsEmbeddedM3u8AndMp4Links() {
+        val html = """
+            <html>
+              <body>
+                <script>
+                  var hls = "https:\/\/cdn.example.com\/live\/master.m3u8?token=abc&amp;v=1";
+                  var fallback = "//media.example.com/clips/intro.mp4";
+                </script>
+                <video src="/streams/trailer.mp4"></video>
+                <source src="https://cdn.example.com/live/master.m3u8?token=abc&amp;v=1" />
+              </body>
+            </html>
+        """.trimIndent()
+
+        val links = MobileDownloader.extractEmbeddedMediaLinks(html, "https://www.example.com/watch/123")
+        assertEquals(3, links.size)
+        assertEquals("https://cdn.example.com/live/master.m3u8?token=abc&v=1", links[0])
+        assertEquals("https://media.example.com/clips/intro.mp4", links[1])
+        assertEquals("https://www.example.com/streams/trailer.mp4", links[2])
+
+        assertEquals(
+            "sample_clip.mp4",
+            MobileDownloader.deriveFileName("https://example.com/videos/sample_clip.mp4?dl=1")
+        )
+    }
 }

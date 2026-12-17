@@ -1,0 +1,344 @@
+package com.psdtechnologies.studiopro
+
+import android.content.ContentValues
+import android.content.Context
+import android.graphics.Bitmap
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
+import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStream
+import kotlin.math.floor
+
+enum class ImageFxEffect(val label: String) {
+    NONE("Original"),
+    GRAYSCALE("Grayscale"),
+    SEPIA("Sepia"),
+    INVERT("Invert"),
+    WARM_CINEMA("WarmCinema"),
+    COOL_CYBER("CoolCyber"),
+    SHARPEN("Sharpen")
+}
+
+enum class ImageExportFormat(val extension: String, val mimeType: String) {
+    PNG("png", "image/png"),
+    JPEG("jpg", "image/jpeg"),
+    WEBP("webp", "image/webp")
+}
+
+/**
+ * Pure Android Bitmap / IntArray pixel processor for low-RAM devices (Redmi Note 4, minSdk 23).
+ * Core pixel operations work directly on ARGB_8888 IntArrays for zero-overhead processing and JVM testing.
+ */
+object MobileImageFxProcessor {
+
+    fun applyEffect(source: Bitmap, effect: ImageFxEffect): Bitmap {
+        val width = source.width
+        val height = source.height
+        val pixels = IntArray(width * height)
+        source.getPixels(pixels, 0, width, 0, 0, width, height)
+        val processed = applyEffectToPixels(pixels, width, height, effect)
+        return Bitmap.createBitmap(processed, width, height, Bitmap.Config.ARGB_8888)
+    }
+
+    fun rotate90(source: Bitmap): Bitmap {
+        val width = source.width
+        val height = source.height
+        val pixels = IntArray(width * height)
+        source.getPixels(pixels, 0, width, 0, 0, width, height)
+        val rotated = rotate90Pixels(pixels, width, height)
+        return Bitmap.createBitmap(rotated, height, width, Bitmap.Config.ARGB_8888)
+    }
+
+    fun flipHorizontal(source: Bitmap): Bitmap {
+        val width = source.width
+        val height = source.height
+        val pixels = IntArray(width * height)
+        source.getPixels(pixels, 0, width, 0, 0, width, height)
+        val flipped = flipHorizontalPixels(pixels, width, height)
+        return Bitmap.createBitmap(flipped, width, height, Bitmap.Config.ARGB_8888)
+    }
+
+    fun flipVertical(source: Bitmap): Bitmap {
+        val width = source.width
+        val height = source.height
+        val pixels = IntArray(width * height)
+        source.getPixels(pixels, 0, width, 0, 0, width, height)
+        val flipped = flipVerticalPixels(pixels, width, height)
+        return Bitmap.createBitmap(flipped, width, height, Bitmap.Config.ARGB_8888)
+    }
+
+    fun upscale2x(source: Bitmap): Bitmap {
+        val width = source.width
+        val height = source.height
+        val pixels = IntArray(width * height)
+        source.getPixels(pixels, 0, width, 0, 0, width, height)
+        val upscaled = upscale2xBilinearPixels(pixels, width, height)
+        return Bitmap.createBitmap(upscaled, width * 2, height * 2, Bitmap.Config.ARGB_8888)
+    }
+
+    fun applyEffectToPixels(
+        pixels: IntArray,
+        width: Int,
+        height: Int,
+        effect: ImageFxEffect
+    ): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        if (effect == ImageFxEffect.NONE) {
+            return pixels.copyOf()
+        }
+        if (effect == ImageFxEffect.SHARPEN) {
+            return sharpenPixels(pixels, width, height)
+        }
+
+        val out = IntArray(width * height)
+        for (i in 0 until width * height) {
+            val c = pixels[i]
+            val a = (c ushr 24) and 0xFF
+            val r = (c ushr 16) and 0xFF
+            val g = (c ushr 8) and 0xFF
+            val b = c and 0xFF
+
+            val nr: Int
+            val ng: Int
+            val nb: Int
+            when (effect) {
+                ImageFxEffect.GRAYSCALE -> {
+                    val lum = (0.299 * r + 0.587 * g + 0.114 * b).toInt().coerceIn(0, 255)
+                    nr = lum
+                    ng = lum
+                    nb = lum
+                }
+                ImageFxEffect.SEPIA -> {
+                    nr = (0.393 * r + 0.769 * g + 0.189 * b).toInt().coerceIn(0, 255)
+                    ng = (0.349 * r + 0.686 * g + 0.168 * b).toInt().coerceIn(0, 255)
+                    nb = (0.272 * r + 0.534 * g + 0.131 * b).toInt().coerceIn(0, 255)
+                }
+                ImageFxEffect.INVERT -> {
+                    nr = 255 - r
+                    ng = 255 - g
+                    nb = 255 - b
+                }
+                ImageFxEffect.WARM_CINEMA -> {
+                    nr = (r * 1.12 + 12.0).toInt().coerceIn(0, 255)
+                    ng = (g * 1.02 + 4.0).toInt().coerceIn(0, 255)
+                    nb = (b * 0.86 - 6.0).toInt().coerceIn(0, 255)
+                }
+                ImageFxEffect.COOL_CYBER -> {
+                    nr = (r * 0.85).toInt().coerceIn(0, 255)
+                    ng = (g * 1.04 + 6.0).toInt().coerceIn(0, 255)
+                    nb = (b * 1.18 + 14.0).toInt().coerceIn(0, 255)
+                }
+                ImageFxEffect.NONE, ImageFxEffect.SHARPEN -> {
+                    nr = r
+                    ng = g
+                    nb = b
+                }
+            }
+            out[i] = (a shl 24) or (nr shl 16) or (ng shl 8) or nb
+        }
+        return out
+    }
+
+    fun sharpenPixels(pixels: IntArray, width: Int, height: Int): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val out = IntArray(width * height)
+        for (y in 0 until height) {
+            val yUp = (y - 1).coerceAtLeast(0)
+            val yDown = (y + 1).coerceAtMost(height - 1)
+            for (x in 0 until width) {
+                val xLeft = (x - 1).coerceAtLeast(0)
+                val xRight = (x + 1).coerceAtMost(width - 1)
+
+                val center = pixels[y * width + x]
+                val up = pixels[yUp * width + x]
+                val down = pixels[yDown * width + x]
+                val left = pixels[y * width + xLeft]
+                val right = pixels[y * width + xRight]
+
+                val a = (center ushr 24) and 0xFF
+                val r = (5 * ((center ushr 16) and 0xFF) -
+                    ((up ushr 16) and 0xFF) -
+                    ((down ushr 16) and 0xFF) -
+                    ((left ushr 16) and 0xFF) -
+                    ((right ushr 16) and 0xFF)).coerceIn(0, 255)
+                val g = (5 * ((center ushr 8) and 0xFF) -
+                    ((up ushr 8) and 0xFF) -
+                    ((down ushr 8) and 0xFF) -
+                    ((left ushr 8) and 0xFF) -
+                    ((right ushr 8) and 0xFF)).coerceIn(0, 255)
+                val b = (5 * (center and 0xFF) -
+                    (up and 0xFF) -
+                    (down and 0xFF) -
+                    (left and 0xFF) -
+                    (right and 0xFF)).coerceIn(0, 255)
+
+                out[y * width + x] = (a shl 24) or (r shl 16) or (g shl 8) or b
+            }
+        }
+        return out
+    }
+
+    fun rotate90Pixels(pixels: IntArray, width: Int, height: Int): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val newWidth = height
+        val out = IntArray(width * height)
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                val dstX = height - 1 - y
+                val dstY = x
+                out[dstY * newWidth + dstX] = pixels[y * width + x]
+            }
+        }
+        return out
+    }
+
+    fun flipHorizontalPixels(pixels: IntArray, width: Int, height: Int): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val out = IntArray(width * height)
+        for (y in 0 until height) {
+            val rowOffset = y * width
+            for (x in 0 until width) {
+                out[rowOffset + (width - 1 - x)] = pixels[rowOffset + x]
+            }
+        }
+        return out
+    }
+
+    fun flipVerticalPixels(pixels: IntArray, width: Int, height: Int): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val out = IntArray(width * height)
+        for (y in 0 until height) {
+            val srcOffset = y * width
+            val dstOffset = (height - 1 - y) * width
+            System.arraycopy(pixels, srcOffset, out, dstOffset, width)
+        }
+        return out
+    }
+
+    fun upscale2xBilinearPixels(pixels: IntArray, width: Int, height: Int): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        if (width <= 0 || height <= 0) return IntArray(0)
+        val newW = width * 2
+        val newH = height * 2
+        val out = IntArray(newW * newH)
+
+        for (ny in 0 until newH) {
+            val sy = if (newH > 1) ny.toFloat() * (height - 1) / (newH - 1) else 0f
+            val y0 = floor(sy).toInt().coerceIn(0, height - 1)
+            val y1 = (y0 + 1).coerceAtMost(height - 1)
+            val wy = sy - y0
+
+            for (nx in 0 until newW) {
+                val sx = if (newW > 1) nx.toFloat() * (width - 1) / (newW - 1) else 0f
+                val x0 = floor(sx).toInt().coerceIn(0, width - 1)
+                val x1 = (x0 + 1).coerceAtMost(width - 1)
+                val wx = sx - x0
+
+                val c00 = pixels[y0 * width + x0]
+                val c10 = pixels[y0 * width + x1]
+                val c01 = pixels[y1 * width + x0]
+                val c11 = pixels[y1 * width + x1]
+
+                val a = bilinearChannel(c00 ushr 24, c10 ushr 24, c01 ushr 24, c11 ushr 24, wx, wy)
+                val r = bilinearChannel(c00 ushr 16, c10 ushr 16, c01 ushr 16, c11 ushr 16, wx, wy)
+                val g = bilinearChannel(c00 ushr 8, c10 ushr 8, c01 ushr 8, c11 ushr 8, wx, wy)
+                val b = bilinearChannel(c00, c10, c01, c11, wx, wy)
+
+                out[ny * newW + nx] = (a shl 24) or (r shl 16) or (g shl 8) or b
+            }
+        }
+        return out
+    }
+
+    private fun bilinearChannel(
+        c00: Int,
+        c10: Int,
+        c01: Int,
+        c11: Int,
+        wx: Float,
+        wy: Float
+    ): Int {
+        val v00 = (c00 and 0xFF).toFloat()
+        val v10 = (c10 and 0xFF).toFloat()
+        val v01 = (c01 and 0xFF).toFloat()
+        val v11 = (c11 and 0xFF).toFloat()
+        val top = v00 + (v10 - v00) * wx
+        val bottom = v01 + (v11 - v01) * wx
+        return (top + (bottom - top) * wy).toInt().coerceIn(0, 255)
+    }
+
+    fun saveToDownloads(
+        context: Context,
+        bitmap: Bitmap,
+        format: ImageExportFormat,
+        baseName: String = "psd_fx"
+    ): String {
+        val cleanBase = baseName.replace(Regex("[^a-zA-Z0-9._-]"), "_").ifBlank { "psd_fx" }
+        val fileName = "${cleanBase}_${System.currentTimeMillis()}.${format.extension}"
+        val quality = if (format == ImageExportFormat.PNG) 100 else 92
+        val compressFormat = resolveCompressFormat(format)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val values = ContentValues().apply {
+                put(MediaStore.Downloads.DISPLAY_NAME, fileName)
+                put(MediaStore.Downloads.MIME_TYPE, format.mimeType)
+                put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/PSDStudioPro")
+                put(MediaStore.Downloads.IS_PENDING, 1)
+            }
+            val resolver = context.contentResolver
+            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                ?: throw IllegalStateException("Unable to create MediaStore download entry")
+            resolver.openOutputStream(uri)?.use { out ->
+                compressBitmap(bitmap, compressFormat, quality, out)
+            } ?: throw IllegalStateException("Unable to open output stream for $uri")
+            values.clear()
+            values.put(MediaStore.Downloads.IS_PENDING, 0)
+            resolver.update(uri, values, null, null)
+            return "Downloads/PSDStudioPro/$fileName"
+        }
+
+        @Suppress("DEPRECATION")
+        val publicDownloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+        val targetDir = File(publicDownloads, "PSDStudioPro")
+        val dirReady = targetDir.exists() || targetDir.mkdirs()
+        val finalDir = if (dirReady && targetDir.canWrite()) {
+            targetDir
+        } else {
+            File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "PSDStudioPro").apply { mkdirs() }
+        }
+        val outFile = File(finalDir, fileName)
+        FileOutputStream(outFile).use { out ->
+            compressBitmap(bitmap, compressFormat, quality, out)
+        }
+        return outFile.absolutePath
+    }
+
+    private fun compressBitmap(
+        bitmap: Bitmap,
+        format: Bitmap.CompressFormat,
+        quality: Int,
+        out: OutputStream
+    ) {
+        if (!bitmap.compress(format, quality, out)) {
+            throw IllegalStateException("Bitmap compression failed for format $format")
+        }
+        out.flush()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun resolveCompressFormat(format: ImageExportFormat): Bitmap.CompressFormat {
+        return when (format) {
+            ImageExportFormat.PNG -> Bitmap.CompressFormat.PNG
+            ImageExportFormat.JPEG -> Bitmap.CompressFormat.JPEG
+            ImageExportFormat.WEBP -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    Bitmap.CompressFormat.WEBP_LOSSY
+                } else {
+                    Bitmap.CompressFormat.WEBP
+                }
+            }
+        }
+    }
+}

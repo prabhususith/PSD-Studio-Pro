@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#0B0D12"
-    android:padding="12dp">
+    android:padding="10dp">
 
     <TextView
         android:id="@+id/titleText"
@@ -24,42 +26,492 @@
         android:textSize="11sp"
         android:layout_marginTop="2dp" />
 
-    <androidx.media3.ui.PlayerView
-        android:id="@+id/playerView"
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/workspaceTabs"
         android:layout_width="match_parent"
-        android:layout_height="190dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:background="#05070A" />
+        android:background="#141821"
+        app:tabMode="scrollable"
+        app:tabIndicatorColor="#E5A93C"
+        app:tabSelectedTextColor="#E5A93C"
+        app:tabTextColor="#9AA4B5" />
 
-    <Button
-        android:id="@+id/pickMediaBtn"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="8dp"
-        android:text="Open Video / Audio File" />
-
-    <Spinner
-        android:id="@+id/modeSpinner"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="6dp" />
-
-    <Spinner
-        android:id="@+id/aspectSpinner"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="6dp" />
-
-    <TextView
-        android:id="@+id/statusText"
+    <FrameLayout
+        android:id="@+id/workspaceContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="8dp"
-        android:background="#141821"
-        android:padding="10dp"
-        android:textColor="#F2F4F8"
-        android:textSize="12sp" />
+        android:layout_marginTop="8dp">
+
+        <!-- TAB 1: PLAYER & NLE -->
+        <ScrollView
+            android:id="@+id/tabPlayerNle"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.media3.ui.PlayerView
+                    android:id="@+id/playerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:background="#05070A" />
+
+                <Button
+                    android:id="@+id/pickMediaBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Open Video / Audio File" />
+
+                <Spinner
+                    android:id="@+id/modeSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="6dp" />
+
+                <Spinner
+                    android:id="@+id/aspectSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="6dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <EditText
+                        android:id="@+id/trimStartSecInput"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:hint="Start sec (0)"
+                        android:inputType="numberDecimal"
+                        android:text="0"
+                        android:textColor="#F2F4F8"
+                        android:textColorHint="#9AA4B5"
+                        android:background="#141821"
+                        android:padding="8dp" />
+
+                    <EditText
+                        android:id="@+id/trimEndSecInput"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:hint="End sec (10)"
+                        android:inputType="numberDecimal"
+                        android:text="10"
+                        android:textColor="#F2F4F8"
+                        android:textColorHint="#9AA4B5"
+                        android:background="#141821"
+                        android:padding="8dp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/trimExportBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Trim and Export MP4 (Media3 Transformer)" />
+
+                <TextView
+                    android:id="@+id/statusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="#141821"
+                    android:padding="10dp"
+                    android:textColor="#F2F4F8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 2: DOWNLOADER -->
+        <ScrollView
+            android:id="@+id/tabDownloader"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <EditText
+                    android:id="@+id/downloadUrlInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Paste MP4 / MP3 / M3U8 or webpage URL"
+                    android:inputType="textUri"
+                    android:textColor="#F2F4F8"
+                    android:textColorHint="#9AA4B5"
+                    android:background="#141821"
+                    android:padding="10dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <Button
+                        android:id="@+id/downloadMediaBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:text="Download Video/Audio" />
+
+                    <Button
+                        android:id="@+id/sniffEmbeddedBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="Sniff Embedded" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/downloadProgressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:max="100"
+                    android:progress="0" />
+
+                <TextView
+                    android:id="@+id/downloadOutputText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="#141821"
+                    android:padding="10dp"
+                    android:text="Ready. Downloads save to Downloads/PSDStudioPro."
+                    android:textColor="#F2F4F8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 3: IMAGE FX -->
+        <ScrollView
+            android:id="@+id/tabImageFx"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/pickImageBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:text="Pick Image" />
+
+                <ImageView
+                    android:id="@+id/imageFxPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="8dp"
+                    android:background="#05070A"
+                    android:contentDescription="Image FX Preview"
+                    android:scaleType="fitCenter" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Color and Pixel Effects"
+                    android:textColor="#9AA4B5"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <Button
+                        android:id="@+id/fxGrayscaleBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:textSize="11sp"
+                        android:text="Grayscale" />
+
+                    <Button
+                        android:id="@+id/fxSepiaBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Sepia" />
+
+                    <Button
+                        android:id="@+id/fxInvertBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Invert" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <Button
+                        android:id="@+id/fxWarmCinemaBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:textSize="11sp"
+                        android:text="WarmCinema" />
+
+                    <Button
+                        android:id="@+id/fxCoolCyberBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="CoolCyber" />
+
+                    <Button
+                        android:id="@+id/fxSharpenBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Sharpen" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Geometry and Upscale"
+                    android:textColor="#9AA4B5"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <Button
+                        android:id="@+id/fxRotate90Btn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:textSize="11sp"
+                        android:text="Rotate 90" />
+
+                    <Button
+                        android:id="@+id/fxFlipHBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Flip H" />
+
+                    <Button
+                        android:id="@+id/fxFlipVBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Flip V" />
+
+                    <Button
+                        android:id="@+id/fxUpscale2xBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="2x Upscale" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <Button
+                        android:id="@+id/fxSavePngBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:textSize="11sp"
+                        android:text="Save PNG" />
+
+                    <Button
+                        android:id="@+id/fxSaveJpgBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Save JPG" />
+
+                    <Button
+                        android:id="@+id/fxSaveWebpBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Save WEBP" />
+
+                    <Button
+                        android:id="@+id/fxResetBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Reset" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/imageFxStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="#141821"
+                    android:padding="10dp"
+                    android:text="Pick an image to apply FX or export to Downloads/PSDStudioPro."
+                    android:textColor="#F2F4F8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 4: AUDIO ADR -->
+        <ScrollView
+            android:id="@+id/tabAudioAdr"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/adrCountdownText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#141821"
+                    android:gravity="center"
+                    android:padding="20dp"
+                    android:text="ADR Ready (3-2-1 Countdown)"
+                    android:textColor="#E5A93C"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <Button
+                        android:id="@+id/adrStartBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:text="Start 3-2-1 ADR" />
+
+                    <Button
+                        android:id="@+id/adrStopBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:enabled="false"
+                        android:text="Stop Recording" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/adrPlayBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Play Recorded ADR" />
+
+                <TextView
+                    android:id="@+id/adrStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="#141821"
+                    android:padding="10dp"
+                    android:text="No ADR take recorded yet."
+                    android:textColor="#F2F4F8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 5: THEMES & STUDIO -->
+        <ScrollView
+            android:id="@+id/tabThemesStudio"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Studio Workspace Theme"
+                    android:textColor="#9AA4B5"
+                    android:textSize="12sp" />
+
+                <Spinner
+                    android:id="@+id/themeSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:id="@+id/studioInfoText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="#141821"
+                    android:padding="12dp"
+                    android:text="PSD Studio Pro Mobile\nAuthor: Prabhu Kannan (PSD Technologies)\nSupport: prabhukannanmail@gmail.com\nTarget: Redmi Note 4 (minSdk 23, arm64-v8a / armeabi-v7a)\nChunked streaming, Media3 NLE, Downloader, Image FX, and ADR Dubbing."
+                    android:textColor="#F2F4F8"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
 
     <TextView
         android:id="@+id/aboutText"
