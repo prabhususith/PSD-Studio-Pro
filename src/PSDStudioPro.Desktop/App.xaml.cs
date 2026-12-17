@@ -19,6 +19,7 @@ public partial class App : Application
 {
     public static PortablePathResolver PathResolver { get; private set; } = null!;
     public static StudioPreferences Preferences { get; private set; } = null!;
+    public static RecentProjectsService RecentProjects { get; private set; } = null!;
     public static IExperienceModeService ExperienceModes { get; } = new ExperienceModeService();
     public static IThemeRegistry Themes { get; } = new ThemeRegistry();
     public static LocalizationService Localization { get; } = new LocalizationService();
@@ -49,6 +50,7 @@ public partial class App : Application
         PathResolver = new PortablePathResolver(AppContext.BaseDirectory, e.Args);
         PathResolver.EnsureDirectoriesCreated();
         Preferences = StudioPreferences.Load(PathResolver.SettingsDirectory);
+        RecentProjects = new RecentProjectsService(PathResolver.SettingsDirectory);
 
         if (MediaEngine is MediaEngine me && !string.IsNullOrWhiteSpace(Preferences.CustomFfmpegPath))
             me.CustomFfmpegPath = Preferences.CustomFfmpegPath;

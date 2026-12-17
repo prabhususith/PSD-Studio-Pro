@@ -52,8 +52,16 @@ class MobileStudioEngine {
         }
     }
 
+    var abLoopStartMs: Long? = null
+    var abLoopEndMs: Long? = null
+
     fun evaluateKeyframeEase(t: Double): Double {
         val x = t.coerceIn(0.0, 1.0)
         return if (x < 0.5) 2.0 * x * x else 1.0 - Math.pow(-2.0 * x + 2.0, 2.0) / 2.0
+    }
+
+    fun computeSha256Hex(bytes: ByteArray): String {
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+        return digest.joinToString("") { "%02x".format(it) }
     }
 }

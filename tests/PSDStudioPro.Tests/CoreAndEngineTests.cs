@@ -328,5 +328,16 @@ public class CoreAndEngineTests
         Assert.Contains("format ascii 1.0", f2050.Generate3DGaussianSplatMetadata("Scene", 100));
         Assert.Equal("SetAspectRatio", f2050.ParseNaturalLanguageCommand("imax 1.90").Action);
         Assert.Equal("SetTheme", f2050.ParseNaturalLanguageCommand("windows theme").Action);
+
+        string tmpFile = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(tmpFile, "PSD Studio Pro Integrity Test");
+            Assert.Equal(64, MediaEngine.ComputeFileSha256(tmpFile).Length);
+            var recent = new RecentProjectsService(Path.GetDirectoryName(tmpFile)!);
+            recent.Add(tmpFile);
+            Assert.Contains(tmpFile, recent.Items);
+        }
+        finally { if (File.Exists(tmpFile)) File.Delete(tmpFile); }
     }
 }

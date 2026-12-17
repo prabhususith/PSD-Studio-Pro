@@ -308,7 +308,10 @@
                                 <Button Content="Pause" Margin="0,0,6,4" Click="ProPlayerPause_Click"/>
                                 <Button Content="Stop" Margin="0,0,6,4" Click="ProPlayerStop_Click"/>
                                 <Button Content="Prev" Margin="0,0,6,4" Click="ProPlayerPrev_Click"/>
-                                <Button Content="Next" Margin="0,0,10,4" Click="ProPlayerNext_Click"/>
+                                <Button Content="Next" Margin="0,0,6,4" Click="ProPlayerNext_Click"/>
+                                <Button Content="Set A" Margin="0,0,4,4" Click="ProPlayerSetA_Click" ToolTip="Set A-B Loop Start"/>
+                                <Button Content="Set B" Margin="0,0,4,4" Click="ProPlayerSetB_Click" ToolTip="Set A-B Loop End"/>
+                                <Button Content="Clear A-B" Margin="0,0,8,4" Click="ProPlayerClearAB_Click"/>
                                 <TextBlock Text="Speed:" VerticalAlignment="Center" Margin="0,0,4,4"/>
                                 <ComboBox x:Name="ProPlayerSpeedCombo" Width="76" SelectionChanged="ProPlayerSpeed_Changed" Margin="0,0,10,4">
                                     <ComboBoxItem Content="0.5x" Tag="0.5"/>
@@ -678,6 +681,9 @@
                             <Button Content="Preview 60fps Capture Command" Margin="0,0,0,6" Click="PreviewCapture_Click"/>
                             <Button Content="Preview OBS Multi-Source Scene" Margin="0,0,0,6" Click="PreviewSceneMixer_Click"/>
                             <Button Content="Generate DCI DCP XML (CPL/PKL)" Margin="0,0,0,6" Click="GenerateDcpXml_Click"/>
+                            <Button Content="Convert Video to GIF" Margin="0,0,0,6" Click="ConvertVideoToGif_Click"/>
+                            <Button Content="Extract MP3 (320kbps)" Margin="0,0,0,6" Click="ExtractMp3_Click"/>
+                            <Button Content="Inspect Media + SHA-256" Margin="0,0,0,6" Click="InspectSha256_Click"/>
                             <Button Content="Export Master via FFmpeg" Margin="0,0,0,8" Click="ExportMaster_Click"/>
                             <TextBox x:Name="CaptureLogBox" Height="200" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                         </StackPanel>

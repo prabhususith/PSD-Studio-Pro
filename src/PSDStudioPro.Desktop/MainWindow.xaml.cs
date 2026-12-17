@@ -48,6 +48,8 @@ public partial class MainWindow : Window
     private byte[]? _imageFxCurrentRgba;
     private int _imageFxWidth;
     private int _imageFxHeight;
+    private double? _abLoopA;
+    private double? _abLoopB;
 
     private CancellationTokenSource? _inspectCts;
 
@@ -325,6 +327,7 @@ public partial class MainWindow : Window
         try
         {
             _currentProject = PsdProjectDocument.FromJson(File.ReadAllText(dlg.FileName));
+            App.RecentProjects.Add(dlg.FileName);
             ProjectTitleBanner.Text = $"Project: {_currentProject.Name} ({_currentProject.Fps:F1} fps)";
             SetAspect(_currentProject.AspectMode, _currentProject.AspectMode.ToString());
             RenderTimelineCanvas();
@@ -336,7 +339,7 @@ public partial class MainWindow : Window
     {
         var dlg = new SaveFileDialog { Filter = "PSD Studio Pro Project (*.psdproj)|*.psdproj", FileName = $"{_currentProject.Name}.psdproj" };
         if (dlg.ShowDialog() != true) return;
-        try { File.WriteAllText(dlg.FileName, _currentProject.ToJson()); }
+        try { File.WriteAllText(dlg.FileName, _currentProject.ToJson()); App.RecentProjects.Add(dlg.FileName); }
         catch (Exception ex) { MessageBox.Show($"Failed to save project: {ex.Message}", "Save Project", MessageBoxButton.OK, MessageBoxImage.Warning); }
     }
 
@@ -1479,9 +1482,63 @@ public partial class MainWindow : Window
         if (!ProPlayerMedia.NaturalDuration.HasTimeSpan) return;
         double total = ProPlayerMedia.NaturalDuration.TimeSpan.TotalSeconds;
         double pos = ProPlayerMedia.Position.TotalSeconds;
+        if (_abLoopA is double a && _abLoopB is double b && b > a && pos >= b)
+            ProPlayerMedia.Position = TimeSpan.FromSeconds(a);
         if (total > 0 && ProPlayerSeekTrack.ActualWidth > 0)
             ProPlayerSeekFill.Width = Math.Clamp((pos / total) * ProPlayerSeekTrack.ActualWidth, 0, ProPlayerSeekTrack.ActualWidth);
         ProPlayerTimeText.Text = $"{ProPlayerMedia.Position:mm\\:ss} / {ProPlayerMedia.NaturalDuration.TimeSpan:mm\\:ss}";
+    }
+
+    private void ProPlayerSetA_Click(object sender, RoutedEventArgs e)
+    {
+        _abLoopA = ProPlayerMedia.Position.TotalSeconds;
+        ProPlayerInfoText.Text = $"A-B Loop Start (A): {_abLoopA:F2}s";
+    }
+
+    private void ProPlayerSetB_Click(object sender, RoutedEventArgs e)
+    {
+        _abLoopB = ProPlayerMedia.Position.TotalSeconds;
+        ProPlayerInfoText.Text = $"A-B Loop Active: {_abLoopA ?? 0:F2}s -> {_abLoopB:F2}s";
+    }
+
+    private void ProPlayerClearAB_Click(object sender, RoutedEventArgs e)
+    {
+        _abLoopA = null;
+        _abLoopB = null;
+        ProPlayerInfoText.Text = "A-B Loop cleared.";
+    }
+
+    private async void ConvertVideoToGif_Click(object sender, RoutedEventArgs e)
+    {
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (string.IsNullOrWhiteSpace(input) || !File.Exists(input)) { CaptureLogBox.Text = "Import a video file in Media Pool first."; return; }
+        string outGif = System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, $"{System.IO.Path.GetFileNameWithoutExtension(input)}.gif");
+        CaptureLogBox.Text = "Converting video to animated GIF...";
+        bool ok = App.MediaEngine is PSDStudioPro.Media.MediaEngine me && await me.ConvertVideoToGifAsync(input, outGif);
+        CaptureLogBox.Text = ok ? $"GIF created: {outGif}" : "GIF conversion failed.";
+    }
+
+    private async void ExtractMp3_Click(object sender, RoutedEventArgs e)
+    {
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (string.IsNullOrWhiteSpace(input) || !File.Exists(input)) { CaptureLogBox.Text = "Import a video/audio file in Media Pool first."; return; }
+        string outMp3 = System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, $"{System.IO.Path.GetFileNameWithoutExtension(input)}.mp3");
+        CaptureLogBox.Text = "Extracting 320kbps MP3 audio...";
+        bool ok = App.MediaEngine is PSDStudioPro.Media.MediaEngine me && await me.ExtractAudioMp3Async(input, outMp3, 320);
+        CaptureLogBox.Text = ok ? $"MP3 extracted: {outMp3}" : "MP3 extraction failed.";
+    }
+
+    private async void InspectSha256_Click(object sender, RoutedEventArgs e)
+    {
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (string.IsNullOrWhiteSpace(input) || !File.Exists(input)) { CaptureLogBox.Text = "Import a file in Media Pool first."; return; }
+        string sha = PSDStudioPro.Media.MediaEngine.ComputeFileSha256(input);
+        try
+        {
+            var probe = await App.MediaEngine.ProbeAsync(input);
+            CaptureLogBox.Text = $"File: {input}\nSHA-256: {sha}\nVideo: {probe.VideoCodec} {probe.Width}x{probe.Height} @ {probe.Fps:F2}fps\nAudio: {probe.AudioCodec} {probe.AudioChannels}ch {probe.SampleRate}Hz";
+        }
+        catch (Exception ex) { CaptureLogBox.Text = $"SHA-256: {sha}\nProbe note: {ex.Message}"; }
     }
 
     private void ProPlayerFullscreen_Click(object sender, RoutedEventArgs e) => new PlayerHudWindow(ProPlayerMedia.Source).ShowDialog();

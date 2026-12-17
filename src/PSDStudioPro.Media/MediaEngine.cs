@@ -146,6 +146,41 @@ public sealed class MediaEngine : IMediaEngine
         return proc.ExitCode == 0;
     }
 
+    /// <summary>Converts a video clip into an optimized animated GIF using FFmpeg palettegen/paletteuse.</summary>
+    public async Task<bool> ConvertVideoToGifAsync(string inputPath, string outputGifPath, int fps = 15, int width = 640, CancellationToken ct = default)
+    {
+        string ffmpeg = ResolveFfmpegExecutable();
+        string args = $"-y -i \"{inputPath}\" -vf \"fps={Math.Clamp(fps, 5, 30)},scale={Math.Max(160, width)}:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse\" \"{outputGifPath}\"";
+        var psi = new ProcessStartInfo { FileName = ffmpeg, Arguments = args, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+        using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start ffmpeg.");
+        using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+        Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
+        await proc.WaitForExitAsync(ct);
+        await errTask;
+        return proc.ExitCode == 0;
+    }
+
+    /// <summary>Extracts high-quality MP3 audio from any video file.</summary>
+    public async Task<bool> ExtractAudioMp3Async(string inputPath, string outputMp3Path, int bitrateKbps = 320, CancellationToken ct = default)
+    {
+        string ffmpeg = ResolveFfmpegExecutable();
+        string args = $"-y -i \"{inputPath}\" -vn -c:a libmp3lame -b:a {Math.Clamp(bitrateKbps, 32, 320)}k \"{outputMp3Path}\"";
+        var psi = new ProcessStartInfo { FileName = ffmpeg, Arguments = args, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+        using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start ffmpeg.");
+        using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+        Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
+        await proc.WaitForExitAsync(ct);
+        await errTask;
+        return proc.ExitCode == 0;
+    }
+
+    /// <summary>Computes SHA-256 integrity hash for any media file.</summary>
+    public static string ComputeFileSha256(string filePath)
+    {
+        using var fs = File.OpenRead(filePath);
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fs)).ToLowerInvariant();
+    }
+
     private static double ParseFrameRate(string? rate)
     {
         if (string.IsNullOrWhiteSpace(rate))

@@ -178,6 +178,29 @@ class MainActivity : AppCompatActivity() {
             pickMediaLauncher.launch(arrayOf("video/*", "audio/*"))
         }
 
+        findViewById<Button>(R.id.abSetABtn).setOnClickListener {
+            engine.abLoopStartMs = exoPlayer?.currentPosition ?: 0L
+            statusText.append("\nA-B Loop A: ${engine.abLoopStartMs} ms")
+        }
+        findViewById<Button>(R.id.abSetBBtn).setOnClickListener {
+            engine.abLoopEndMs = exoPlayer?.currentPosition ?: 0L
+            statusText.append("\nA-B Loop B: ${engine.abLoopEndMs} ms")
+        }
+        findViewById<Button>(R.id.abClearBtn).setOnClickListener {
+            engine.abLoopStartMs = null
+            engine.abLoopEndMs = null
+            statusText.append("\nA-B Loop cleared")
+        }
+        findViewById<Button>(R.id.sha256Btn).setOnClickListener {
+            val uri = currentMediaUri
+            if (uri == null) {
+                statusText.append("\nOpen a file first to compute SHA-256.")
+            } else {
+                val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: ByteArray(0)
+                statusText.append("\nSHA-256: ${engine.computeSha256Hex(bytes)}")
+            }
+        }
+
         val modeSpinner = findViewById<Spinner>(R.id.modeSpinner)
         val aspectSpinner = findViewById<Spinner>(R.id.aspectSpinner)
 

@@ -327,6 +327,18 @@ object MobileImageFxProcessor {
         out.flush()
     }
 
+    fun addTextWatermark(bitmap: Bitmap, text: String): Bitmap {
+        val out = bitmap.copy(Bitmap.Config.ARGB_8888, true)
+        val canvas = android.graphics.Canvas(out)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.argb(210, 229, 169, 60)
+            textSize = (out.width * 0.05f).coerceIn(18f, 96f)
+            isFakeBoldText = true
+        }
+        canvas.drawText(text, 24f, out.height - 28f, paint)
+        return out
+    }
+
     @Suppress("DEPRECATION")
     private fun resolveCompressFormat(format: ImageExportFormat): Bitmap.CompressFormat {
         return when (format) {

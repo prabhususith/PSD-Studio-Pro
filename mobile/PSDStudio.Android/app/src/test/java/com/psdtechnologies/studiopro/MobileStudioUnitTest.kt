@@ -42,6 +42,17 @@ class MobileStudioUnitTest {
     }
 
     @Test
+    fun mobileEngine_computesSha256AndAbLoopState() {
+        val engine = MobileStudioEngine()
+        val hash = engine.computeSha256Hex("PSD Studio Pro".toByteArray())
+        assertEquals(64, hash.length)
+        engine.abLoopStartMs = 1000L
+        engine.abLoopEndMs = 5000L
+        assertEquals(1000L, engine.abLoopStartMs)
+        assertEquals(5000L, engine.abLoopEndMs)
+    }
+
+    @Test
     fun imageFxProcessor_appliesColorAndSharpenEffects() {
         val src = intArrayOf(
             (0xFF shl 24) or (200 shl 16) or (100 shl 8) or 50,
