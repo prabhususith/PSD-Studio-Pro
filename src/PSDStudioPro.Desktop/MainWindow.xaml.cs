@@ -50,6 +50,9 @@ public partial class MainWindow : Window
     private int _imageFxHeight;
     private double? _abLoopA;
     private double? _abLoopB;
+    private int _activeLutSize;
+    private float[]? _activeLutRgb;
+    private readonly DispatcherTimer _perfTimer = new() { Interval = TimeSpan.FromSeconds(3) };
 
     private CancellationTokenSource? _inspectCts;
 
@@ -87,6 +90,10 @@ public partial class MainWindow : Window
         ImageTargetExtCombo.SelectedItem = ".png";
         _proPlayerTimer.Tick += (_, _) => UpdateProPlayerSeek();
         _proPlayerTimer.Start();
+        _perfTimer.Tick += (_, _) => UpdateSystemPerfStatus();
+        _perfTimer.Start();
+        RefreshRecentProjectsMenu();
+        UpdateSystemPerfStatus();
         UpdateToolchainStatus();
     }
 
@@ -419,7 +426,12 @@ public partial class MainWindow : Window
         try
         {
             if (App.Compositor.TryParseCubeLut(File.ReadAllText(dlg.FileName), out int size, out float[] rgb))
+            {
+                _activeLutSize = size;
+                _activeLutRgb = rgb;
                 VfxLogBox.Text = $"Loaded .cube 3D LUT: {System.IO.Path.GetFileName(dlg.FileName)} | Size: {size}x{size}x{size} ({rgb.Length / 3} entries)";
+                RenderLiveVfxFrame_Click(sender, e);
+            }
             else
                 VfxLogBox.Text = $"Invalid or unsupported .cube LUT file: {System.IO.Path.GetFileName(dlg.FileName)}";
         }
@@ -1718,8 +1730,71 @@ public partial class MainWindow : Window
     private void Generate3Dgs_Click(object sender, RoutedEventArgs e) =>
         Future2050LogBox.Text = _future2050.Generate3DGaussianSplatMetadata(_currentProject.Name, 50000);
 
+    private void UpdateSystemPerfStatus()
+    {
+        long mb = System.Diagnostics.Process.GetCurrentProcess().WorkingSet64 / (1024 * 1024);
+        StatusPerfText.Text = $"RAM: {mb} MB";
+    }
+
+    private void RefreshRecentProjectsMenu()
+    {
+        RecentProjectsMenu.Items.Clear();
+        if (App.RecentProjects.Items.Count == 0)
+        {
+            RecentProjectsMenu.Items.Add(new MenuItem { Header = "(No recent projects)", IsEnabled = false });
+            return;
+        }
+        foreach (string path in App.RecentProjects.Items)
+        {
+            var mi = new MenuItem { Header = System.IO.Path.GetFileName(path), ToolTip = path, Tag = path };
+            mi.Click += (s, _) =>
+            {
+                if (s is MenuItem { Tag: string p } && File.Exists(p))
+                {
+                    _currentProject = PsdProjectDocument.FromJson(File.ReadAllText(p));
+                    ProjectTitleBanner.Text = $"Project: {_currentProject.Name} ({_currentProject.Fps:F1} fps)";
+                }
+            };
+            RecentProjectsMenu.Items.Add(mi);
+        }
+    }
+
+    private async void ExportSpeedFade_Click(object sender, RoutedEventArgs e)
+    {
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (string.IsNullOrWhiteSpace(input) || !File.Exists(input))
+        {
+            NleOutputLog.Text = "Import a video file in Media Pool first to export 2x Timelapse + Fade.";
+            return;
+        }
+        string outPath = System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, $"{System.IO.Path.GetFileNameWithoutExtension(input)}_2xFade.mp4");
+        NleOutputLog.Text = "Exporting 2x Timelapse + Fade-In/Out...";
+        bool ok = await App.MediaEngine.TranscodeAsync(new MediaExportRequest(
+            input, outPath, 1920, 1080, 24, App.Preferences.PreferredEncoder,
+            ExtraFilterGraph: "setpts=0.5*PTS,fade=t=in:st=0:d=0.5"));
+        NleOutputLog.Text = ok ? $"Exported 2x Timelapse + Fade: {outPath}" : "Export failed.";
+    }
+
+    private void RenderLiveVfxFrame_Click(object sender, RoutedEventArgs e)
+    {
+        const int w = 320, h = 180;
+        byte[] rgba = new byte[w * h * 4];
+        for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++)
+        {
+            int idx = (y * w + x) * 4;
+            rgba[idx] = (byte)(x * 255 / w);
+            rgba[idx + 1] = (byte)(y * 255 / h);
+            rgba[idx + 2] = (byte)(255 - (x * 255 / w));
+            rgba[idx + 3] = 255;
+        }
+        SoftwareFrameProcessor.ApplyGradeAndLut(rgba, (float)LiftSlider.Value, (float)GammaSlider.Value, (float)GainSlider.Value, _activeLutSize, _activeLutRgb);
+        VfxPreviewImage.Source = BitmapSource.Create(w, h, 96, 96, PixelFormats.Bgra32, null, rgba, w * 4);
+    }
+
     protected override void OnClosed(EventArgs e)
     {
+        _perfTimer.Stop();
         _proPlayerTimer.Stop();
         _inspectCts?.Cancel();
         _inspectCts?.Dispose();

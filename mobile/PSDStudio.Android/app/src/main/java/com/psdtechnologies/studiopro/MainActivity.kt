@@ -81,6 +81,19 @@ class MainActivity : AppCompatActivity() {
 
     private var currentTheme: StudioTheme = StudioTheme.IMAX_OBSIDIAN_GOLD
     private var currentTabIndex = 0
+    private var playbackSpeed = 1.0f
+    private val abLoopHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val abLoopRunnable = object : Runnable {
+        override fun run() {
+            val a = engine.abLoopStartMs
+            val b = engine.abLoopEndMs
+            val p = exoPlayer
+            if (p != null && a != null && b != null && b > a && p.isPlaying && p.currentPosition >= b) {
+                p.seekTo(a)
+            }
+            abLoopHandler.postDelayed(this, 200L)
+        }
+    }
 
     private val pickMediaLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
@@ -118,6 +131,7 @@ class MainActivity : AppCompatActivity() {
         setupImageFxModule()
         setupAudioAdrModule()
         setupThemesModule(savedInstanceState)
+        abLoopHandler.post(abLoopRunnable)
     }
 
     private fun setupTabs(savedInstanceState: Bundle?) {
@@ -199,6 +213,17 @@ class MainActivity : AppCompatActivity() {
                 val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: ByteArray(0)
                 statusText.append("\nSHA-256: ${engine.computeSha256Hex(bytes)}")
             }
+        }
+        val speedBtn = findViewById<Button>(R.id.speedToggleBtn)
+        speedBtn.setOnClickListener {
+            playbackSpeed = when (playbackSpeed) {
+                1.0f -> 1.5f
+                1.5f -> 2.0f
+                2.0f -> 0.5f
+                else -> 1.0f
+            }
+            exoPlayer?.setPlaybackSpeed(playbackSpeed)
+            speedBtn.text = "${playbackSpeed}x"
         }
 
         val modeSpinner = findViewById<Spinner>(R.id.modeSpinner)
@@ -478,6 +503,17 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.fxSavePngBtn).setOnClickListener { saveCurrentBitmap(ImageExportFormat.PNG) }
         findViewById<Button>(R.id.fxSaveJpgBtn).setOnClickListener { saveCurrentBitmap(ImageExportFormat.JPEG) }
         findViewById<Button>(R.id.fxSaveWebpBtn).setOnClickListener { saveCurrentBitmap(ImageExportFormat.WEBP) }
+        findViewById<Button>(R.id.fxWatermarkBtn).setOnClickListener {
+            val bmp = workingBitmap
+            if (bmp == null) {
+                fxStatus.text = "Pick an image first."
+            } else {
+                val watermarked = MobileImageFxProcessor.addTextWatermark(bmp, "PSD Studio Pro")
+                workingBitmap = watermarked
+                preview.setImageBitmap(watermarked)
+                fxStatus.text = "Applied PSD Studio Pro watermark"
+            }
+        }
     }
 
     private fun loadImageFromUri(uri: Uri) {
@@ -757,6 +793,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        abLoopHandler.removeCallbacks(abLoopRunnable)
         super.onDestroy()
         adrCountdownTimer?.cancel()
         if (isRecordingAdr) stopAdrRecording()

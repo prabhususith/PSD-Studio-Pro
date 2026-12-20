@@ -21,6 +21,7 @@
             <MenuItem Header="_File">
                 <MenuItem Header="_New Project" InputGestureText="Ctrl+N" Click="NewProject_Click"/>
                 <MenuItem Header="_Open Project (.psdproj)..." InputGestureText="Ctrl+O" Click="OpenProject_Click"/>
+                <MenuItem x:Name="RecentProjectsMenu" Header="Recent Projects"/>
                 <MenuItem Header="_Save Project (.psdproj)..." InputGestureText="Ctrl+S" Click="SaveProject_Click"/>
                 <Separator/>
                 <MenuItem Header="_Import Media..." InputGestureText="Ctrl+I" Click="ImportMedia_Click"/>
@@ -266,6 +267,7 @@
                                         <Button Content="Word Captions" Margin="0,0,4,4" Click="GenerateCaptions_Click"/>
                                         <Button Content="Export .SRT" Margin="0,0,4,4" Click="ExportSrt_Click"/>
                                         <Button Content="YT Chapters" Margin="0,0,4,4" Click="ExportChapters_Click"/>
+                                        <Button Content="2x Timelapse + Fade" Margin="0,0,4,4" Click="ExportSpeedFade_Click"/>
                                     </WrapPanel>
                                     <TextBox x:Name="NleOutputLog" Height="70" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                                 </StackPanel>
@@ -644,15 +646,25 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="110"/>
+                        <RowDefinition Height="100"/>
                     </Grid.RowDefinitions>
                     <WrapPanel Grid.Row="0" Margin="0,0,0,8">
                         <Button Content="Add Sample VFX Graph" Margin="0,0,8,0" Click="VerifyVfxDag_Click"/>
-                        <Button Content="Import .cube 3D LUT" Click="ImportCubeLut_Click"/>
+                        <Button Content="Import .cube 3D LUT" Margin="0,0,8,0" Click="ImportCubeLut_Click"/>
+                        <Button Content="Render Live Graded Frame" Margin="0,0,8,0" Click="RenderLiveVfxFrame_Click"/>
                     </WrapPanel>
-                    <Border Grid.Row="1" Background="#080B10" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4">
-                        <Canvas x:Name="VfxNodeCanvas"/>
-                    </Border>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#080B10" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4" Margin="0,0,8,0">
+                            <Canvas x:Name="VfxNodeCanvas"/>
+                        </Border>
+                        <Border Grid.Column="1" Background="#05070A" BorderBrush="{DynamicResource StudioBorderBrush}" BorderThickness="1" CornerRadius="4">
+                            <Image x:Name="VfxPreviewImage" Stretch="Uniform"/>
+                        </Border>
+                    </Grid>
                     <TextBox x:Name="VfxLogBox" Grid.Row="2" Margin="0,8,0,0" IsReadOnly="True" TextWrapping="Wrap"/>
                 </Grid>
             </TabItem>
@@ -760,6 +772,10 @@
             <Separator/>
             <StatusBarItem>
                 <TextBlock x:Name="StatusToolchainText" Text="Toolchain: Checking..."/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusPerfText" Text="RAM: -- MB"/>
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock Text="Author: Prabhu Kannan (PSD Technologies) | prabhukannanmail@gmail.com"/>

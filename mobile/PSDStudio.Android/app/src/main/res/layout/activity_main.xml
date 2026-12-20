@@ -105,6 +105,14 @@
                         android:layout_weight="1"
                         android:layout_marginStart="4dp"
                         android:text="SHA-256" />
+
+                    <Button
+                        android:id="@+id/speedToggleBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:text="1.0x" />
                 </LinearLayout>
 
                 <Spinner
@@ -388,6 +396,15 @@
                         android:layout_marginStart="4dp"
                         android:textSize="11sp"
                         android:text="2x Upscale" />
+
+                    <Button
+                        android:id="@+id/fxWatermarkBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Watermark" />
                 </LinearLayout>
 
                 <LinearLayout
