@@ -339,6 +339,61 @@ object MobileImageFxProcessor {
         return out
     }
 
+    /**
+     * Computes top/bottom matte bar height in pixels for a 2.39:1 cinema letterbox frame.
+     * Returns 0 if the source is already at or wider than the target aspect ratio.
+     */
+    fun computeCinemaLetterboxBarHeight(
+        width: Int,
+        height: Int,
+        targetAspect: Float = 2.39f
+    ): Int {
+        if (width <= 0 || height <= 0 || targetAspect <= 0f) return 0
+        val aspect = targetAspect.toDouble()
+        if (width.toDouble() / height.toDouble() >= aspect) return 0
+        val activeHeight = width.toDouble() / aspect
+        return ((height - activeHeight) / 2.0).toInt().coerceAtLeast(0)
+    }
+
+    fun addCinemaLetterboxFrame(
+        bitmap: Bitmap,
+        label: String = "PSD STUDIO PRO IMAX"
+    ): Bitmap {
+        val out = bitmap.copy(Bitmap.Config.ARGB_8888, true)
+        val canvas = android.graphics.Canvas(out)
+        val w = out.width.toFloat()
+        val h = out.height.toFloat()
+        val barHeight = computeCinemaLetterboxBarHeight(out.width, out.height)
+
+        if (barHeight > 0) {
+            val mattePaint = android.graphics.Paint().apply {
+                color = android.graphics.Color.BLACK
+                style = android.graphics.Paint.Style.FILL
+            }
+            canvas.drawRect(0f, 0f, w, barHeight.toFloat(), mattePaint)
+            canvas.drawRect(0f, h - barHeight.toFloat(), w, h, mattePaint)
+        }
+
+        if (label.isNotBlank()) {
+            val textPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                color = android.graphics.Color.argb(185, 229, 169, 60)
+                textSize = (w * 0.022f).coerceIn(12f, 34f)
+                letterSpacing = 0.08f
+                isFakeBoldText = true
+            }
+            val margin = (w * 0.025f).coerceIn(14f, 40f)
+            val textWidth = textPaint.measureText(label)
+            val x = (w - textWidth - margin).coerceAtLeast(margin)
+            val y = if (barHeight >= textPaint.textSize + 10f) {
+                h - (barHeight - textPaint.textSize) / 2f - 2f
+            } else {
+                h - margin * 0.6f
+            }
+            canvas.drawText(label, x, y, textPaint)
+        }
+        return out
+    }
+
     @Suppress("DEPRECATION")
     private fun resolveCompressFormat(format: ImageExportFormat): Bitmap.CompressFormat {
         return when (format) {

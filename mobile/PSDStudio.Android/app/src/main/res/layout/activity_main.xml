@@ -168,6 +168,13 @@
                     android:layout_marginTop="8dp"
                     android:text="Trim and Export MP4 (Media3 Transformer)" />
 
+                <Button
+                    android:id="@+id/shareExportBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="6dp"
+                    android:text="Share Last Export / Download" />
+
                 <TextView
                     android:id="@+id/statusText"
                     android:layout_width="match_parent"
@@ -396,15 +403,30 @@
                         android:layout_marginStart="4dp"
                         android:textSize="11sp"
                         android:text="2x Upscale" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
 
                     <Button
                         android:id="@+id/fxWatermarkBtn"
                         android:layout_width="0dp"
                         android:layout_height="40dp"
                         android:layout_weight="1"
-                        android:layout_marginStart="4dp"
                         android:textSize="11sp"
                         android:text="Watermark" />
+
+                    <Button
+                        android:id="@+id/fxCinemaFrameBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Cinema Frame" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -515,6 +537,28 @@
                     android:layout_height="46dp"
                     android:layout_marginTop="8dp"
                     android:text="Play Recorded ADR" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <Button
+                        android:id="@+id/adrBassBoostBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:text="Bass Boost: OFF" />
+
+                    <Button
+                        android:id="@+id/adrReverbBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="Reverb: OFF" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/adrStatusText"

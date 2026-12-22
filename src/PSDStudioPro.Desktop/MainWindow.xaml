@@ -268,6 +268,8 @@
                                         <Button Content="Export .SRT" Margin="0,0,4,4" Click="ExportSrt_Click"/>
                                         <Button Content="YT Chapters" Margin="0,0,4,4" Click="ExportChapters_Click"/>
                                         <Button Content="2x Timelapse + Fade" Margin="0,0,4,4" Click="ExportSpeedFade_Click"/>
+                                        <Button Content="PiP Overlay" Margin="0,0,4,4" Click="PreviewPipOverlay_Click"/>
+                                        <Button Content="Burn .SRT" Margin="0,0,4,4" Click="BurnSrtVideo_Click"/>
                                     </WrapPanel>
                                     <TextBox x:Name="NleOutputLog" Height="70" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                                 </StackPanel>
@@ -616,6 +618,7 @@
                             <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
                                 <TextBlock Text="31-Band 1/3-Octave Graphic EQ (20Hz - 20kHz)" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                 <Button Content="Play EQ Audio (WASAPI)" Margin="0,0,6,0" Click="PlayEqAudio_Click"/>
+                                <Button Content="Play EQ + Echo" Margin="0,0,6,0" Click="PlayEqEchoAudio_Click"/>
                                 <Button Content="Reset EQ" Click="ResetEq_Click"/>
                             </WrapPanel>
                             <Canvas x:Name="FftSpectrumCanvas" DockPanel.Dock="Bottom" Height="64" Background="#080B10" Margin="0,6,0,0"/>
@@ -696,6 +699,7 @@
                             <Button Content="Convert Video to GIF" Margin="0,0,0,6" Click="ConvertVideoToGif_Click"/>
                             <Button Content="Extract MP3 (320kbps)" Margin="0,0,0,6" Click="ExtractMp3_Click"/>
                             <Button Content="Inspect Media + SHA-256" Margin="0,0,0,6" Click="InspectSha256_Click"/>
+                            <Button Content="Generate 3x3 Storyboard Sheet" Margin="0,0,0,6" Click="GenerateStoryboard_Click"/>
                             <Button Content="Export Master via FFmpeg" Margin="0,0,0,8" Click="ExportMaster_Click"/>
                             <TextBox x:Name="CaptureLogBox" Height="200" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                         </StackPanel>

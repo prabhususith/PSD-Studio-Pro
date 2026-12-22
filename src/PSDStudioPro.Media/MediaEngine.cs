@@ -181,6 +181,39 @@ public sealed class MediaEngine : IMediaEngine
         return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fs)).ToLowerInvariant();
     }
 
+    /// <summary>Generates a 3x3 storyboard contact-sheet PNG from any video using FFmpeg.</summary>
+    public async Task<bool> GenerateThumbnailSheetAsync(string inputPath, string outputPngPath, int cols = 3, int rows = 3, CancellationToken ct = default)
+    {
+        string ffmpeg = ResolveFfmpegExecutable();
+        string args = $"-y -i \"{inputPath}\" -vf \"fps=1/5,scale=320:-1,tile={cols}x{rows}\" -frames:v 1 \"{outputPngPath}\"";
+        var psi = new ProcessStartInfo { FileName = ffmpeg, Arguments = args, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+        using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start ffmpeg.");
+        using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+        Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
+        await proc.WaitForExitAsync(ct);
+        await errTask;
+        return proc.ExitCode == 0;
+    }
+
+    /// <summary>Burns an .srt subtitle file directly onto a video via FFmpeg.</summary>
+    public async Task<bool> BurnSubtitlesAsync(string inputPath, string srtPath, string outputPath, CancellationToken ct = default)
+    {
+        string ffmpeg = ResolveFfmpegExecutable();
+        string escapedSrt = srtPath.Replace("\\", "/").Replace(":", "\\:");
+        string args = $"-y -i \"{inputPath}\" -vf \"subtitles='{escapedSrt}'\" -c:v libx264 -preset fast -pix_fmt yuv420p -c:a copy \"{outputPath}\"";
+        var psi = new ProcessStartInfo { FileName = ffmpeg, Arguments = args, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+        using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start ffmpeg.");
+        using var reg = ct.Register(() => { try { if (!proc.HasExited) proc.Kill(true); } catch { } });
+        Task<string> errTask = proc.StandardError.ReadToEndAsync(ct);
+        await proc.WaitForExitAsync(ct);
+        await errTask;
+        return proc.ExitCode == 0;
+    }
+
+    /// <summary>Builds a Picture-in-Picture (PiP) FFmpeg overlay command combining two video files.</summary>
+    public static string BuildPipOverlayArgs(string mainVideoPath, string pipVideoPath, string outputPath, int pipWidth = 420) =>
+        $"-y -i \"{mainVideoPath}\" -i \"{pipVideoPath}\" -filter_complex \"[1:v]scale={pipWidth}:-1[pip];[0:v][pip]overlay=W-w-24:H-h-24[outv]\" -map \"[outv]\" -map 0:a? -c:v libx264 -preset fast -pix_fmt yuv420p -c:a aac \"{outputPath}\"";
+
     private static double ParseFrameRate(string? rate)
     {
         if (string.IsNullOrWhiteSpace(rate))

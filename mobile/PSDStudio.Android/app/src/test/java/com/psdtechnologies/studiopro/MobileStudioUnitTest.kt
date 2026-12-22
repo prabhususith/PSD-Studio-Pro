@@ -142,4 +142,22 @@ class MobileStudioUnitTest {
             MobileDownloader.deriveFileName("https://example.com/videos/sample_clip.mp4?dl=1")
         )
     }
+
+    @Test
+    fun imageFxProcessor_computesCinemaLetterboxMatteBars() {
+        // 1920x1080 (16:9) -> active 2.39:1 height is ~803 px -> barHeight = (1080 - 803.35) / 2 = 138 px
+        val bar1080p = MobileImageFxProcessor.computeCinemaLetterboxBarHeight(1920, 1080)
+        assertEquals(138, bar1080p)
+
+        // 1200x900 (4:3) -> active 2.39:1 height is ~502 px -> barHeight = (900 - 502.09) / 2 = 198 px
+        val bar43 = MobileImageFxProcessor.computeCinemaLetterboxBarHeight(1200, 900)
+        assertEquals(198, bar43)
+
+        // Already 2.39:1 or wider -> 0 px matte bars
+        assertEquals(0, MobileImageFxProcessor.computeCinemaLetterboxBarHeight(2390, 1000))
+        assertEquals(0, MobileImageFxProcessor.computeCinemaLetterboxBarHeight(2560, 1000))
+
+        // Invalid dimensions -> 0
+        assertEquals(0, MobileImageFxProcessor.computeCinemaLetterboxBarHeight(0, 1080))
+    }
 }

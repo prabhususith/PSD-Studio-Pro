@@ -339,5 +339,13 @@ public class CoreAndEngineTests
             Assert.Contains(tmpFile, recent.Items);
         }
         finally { if (File.Exists(tmpFile)) File.Delete(tmpFile); }
+
+        var dsp = new AudioDspGraph(48000);
+        float[] echoBuf = new float[24000];
+        echoBuf[0] = 0.8f;
+        dsp.ApplyEcho(echoBuf, 48000, 0.1, 0.5f);
+        Assert.True(echoBuf[4800] > 0.3f);
+
+        Assert.Contains("overlay=W-w-24:H-h-24", MediaEngine.BuildPipOverlayArgs("a.mp4", "b.mp4", "out.mp4"));
     }
 }

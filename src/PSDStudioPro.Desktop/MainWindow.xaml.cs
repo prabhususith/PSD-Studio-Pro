@@ -692,7 +692,10 @@ public partial class MainWindow : Window
 
     private void ResetEq_Click(object sender, RoutedEventArgs e) { foreach (var s in _eqSliders) s.Value = 0; }
 
-    private void PlayEqAudio_Click(object sender, RoutedEventArgs e)
+    private void PlayEqAudio_Click(object sender, RoutedEventArgs e) => PlaySynthesizedAudio(withEcho: false);
+    private void PlayEqEchoAudio_Click(object sender, RoutedEventArgs e) => PlaySynthesizedAudio(withEcho: true);
+
+    private void PlaySynthesizedAudio(bool withEcho)
     {
         const int sr = 44100;
         float[] buf = new float[sr];
@@ -704,6 +707,8 @@ public partial class MainWindow : Window
 
         float[] gains = _eqSliders.Select(s => (float)s.Value).ToArray();
         App.AudioDsp.Apply31BandEq(buf, sr, gains);
+        if (withEcho && App.AudioDsp is AudioDspGraph graph)
+            graph.ApplyEcho(buf, sr, 0.22, 0.45f);
         RenderFftSpectrum(buf);
 
         byte[] pcm = new byte[buf.Length * 2];
@@ -1773,6 +1778,31 @@ public partial class MainWindow : Window
             input, outPath, 1920, 1080, 24, App.Preferences.PreferredEncoder,
             ExtraFilterGraph: "setpts=0.5*PTS,fade=t=in:st=0:d=0.5"));
         NleOutputLog.Text = ok ? $"Exported 2x Timelapse + Fade: {outPath}" : "Export failed.";
+    }
+
+    private void PreviewPipOverlay_Click(object sender, RoutedEventArgs e) =>
+        NleOutputLog.Text = $"ffmpeg {PSDStudioPro.Media.MediaEngine.BuildPipOverlayArgs("main.mp4", "pip_cam.mp4", System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, "pip_master.mp4"))}";
+
+    private async void BurnSrtVideo_Click(object sender, RoutedEventArgs e)
+    {
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (string.IsNullOrWhiteSpace(input) || !File.Exists(input)) { NleOutputLog.Text = "Import a video in Media Pool first."; return; }
+        var dlg = new OpenFileDialog { Filter = "SubRip Subtitles (*.srt)|*.srt" };
+        if (dlg.ShowDialog() != true) return;
+        string outPath = System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, $"{System.IO.Path.GetFileNameWithoutExtension(input)}_subbed.mp4");
+        NleOutputLog.Text = "Burning .srt subtitles into video...";
+        bool ok = App.MediaEngine is PSDStudioPro.Media.MediaEngine me && await me.BurnSubtitlesAsync(input, dlg.FileName, outPath);
+        NleOutputLog.Text = ok ? $"Burned subtitles -> {outPath}" : "Subtitle burn-in failed.";
+    }
+
+    private async void GenerateStoryboard_Click(object sender, RoutedEventArgs e)
+    {
+        string? input = MediaPoolList.SelectedItem as string ?? (MediaPoolList.Items.Count > 0 ? MediaPoolList.Items[0] as string : null);
+        if (string.IsNullOrWhiteSpace(input) || !File.Exists(input)) { CaptureLogBox.Text = "Import a video in Media Pool first."; return; }
+        string outPng = System.IO.Path.Combine(App.PathResolver.ProjectsDirectory, $"{System.IO.Path.GetFileNameWithoutExtension(input)}_storyboard.png");
+        CaptureLogBox.Text = "Generating 3x3 Storyboard contact sheet...";
+        bool ok = App.MediaEngine is PSDStudioPro.Media.MediaEngine me && await me.GenerateThumbnailSheetAsync(input, outPng);
+        CaptureLogBox.Text = ok ? $"Storyboard sheet saved: {outPng}" : "Storyboard generation failed.";
     }
 
     private void RenderLiveVfxFrame_Click(object sender, RoutedEventArgs e)

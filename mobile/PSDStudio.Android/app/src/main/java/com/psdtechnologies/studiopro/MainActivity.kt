@@ -2,12 +2,15 @@ package com.psdtechnologies.studiopro
 
 import android.Manifest
 import android.content.ContentValues
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.media.MediaPlayer
 import android.media.MediaRecorder
+import android.media.audiofx.BassBoost
+import android.media.audiofx.PresetReverb
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -29,6 +32,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -69,6 +73,8 @@ class MainActivity : AppCompatActivity() {
     private var exoPlayer: ExoPlayer? = null
     private var currentMediaUri: Uri? = null
     private var activeTransformer: Transformer? = null
+    private var lastExportedUri: Uri? = null
+    private var lastExportedMimeType: String = "*/*"
 
     private var originalBitmap: Bitmap? = null
     private var workingBitmap: Bitmap? = null
@@ -78,6 +84,11 @@ class MainActivity : AppCompatActivity() {
     private var adrCountdownTimer: CountDownTimer? = null
     private var lastAdrFilePath: String? = null
     private var isRecordingAdr = false
+
+    private var bassBoost: BassBoost? = null
+    private var presetReverb: PresetReverb? = null
+    private var isBassBoostEnabled = false
+    private var isReverbEnabled = false
 
     private var currentTheme: StudioTheme = StudioTheme.IMAX_OBSIDIAN_GOLD
     private var currentTabIndex = 0
@@ -282,7 +293,30 @@ class MainActivity : AppCompatActivity() {
             startMedia3TrimExport()
         }
 
+        findViewById<Button>(R.id.shareExportBtn).setOnClickListener {
+            shareLastExportedFile()
+        }
+
         refreshStatus()
+    }
+
+    private fun shareLastExportedFile() {
+        val statusText = findViewById<TextView>(R.id.statusText)
+        val uri = lastExportedUri
+        if (uri == null) {
+            statusText.append("\nNo exported or downloaded file to share yet.")
+            return
+        }
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = lastExportedMimeType
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        try {
+            startActivity(Intent.createChooser(shareIntent, "Share Media"))
+        } catch (ex: Exception) {
+            statusText.append("\nShare failed: ${ex.localizedMessage}")
+        }
     }
 
     @OptIn(UnstableApi::class)
@@ -378,6 +412,8 @@ class MainActivity : AppCompatActivity() {
                     progressBar.isIndeterminate = false
                     if (result.success) {
                         progressBar.progress = 100
+                        lastExportedMimeType = result.mimeType ?: "*/*"
+                        lastExportedUri = result.outputUri ?: resolveShareableFileUri(File(result.outputPath))
                         outputText.text = "Saved (${result.bytesDownloaded / 1024} KB):\n${result.outputPath}"
                     } else {
                         progressBar.progress = 0
@@ -514,6 +550,9 @@ class MainActivity : AppCompatActivity() {
                 fxStatus.text = "Applied PSD Studio Pro watermark"
             }
         }
+        findViewById<Button>(R.id.fxCinemaFrameBtn).setOnClickListener {
+            runBitmapTransform("Cinema Frame") { MobileImageFxProcessor.addCinemaLetterboxFrame(it) }
+        }
     }
 
     private fun loadImageFromUri(uri: Uri) {
@@ -595,6 +634,91 @@ class MainActivity : AppCompatActivity() {
             } catch (ex: Exception) {
                 statusText.text = "ADR playback error: ${ex.localizedMessage}"
             }
+        }
+
+        val bassBoostBtn = findViewById<Button>(R.id.adrBassBoostBtn)
+        val reverbBtn = findViewById<Button>(R.id.adrReverbBtn)
+
+        bassBoostBtn.setOnClickListener {
+            toggleBassBoost(bassBoostBtn, statusText)
+        }
+
+        reverbBtn.setOnClickListener {
+            toggleReverb(reverbBtn, statusText)
+        }
+    }
+
+    @OptIn(UnstableApi::class)
+    private fun toggleBassBoost(button: Button, statusText: TextView) {
+        val sessionId = exoPlayer?.audioSessionId ?: 0
+        if (sessionId <= 0) {
+            isBassBoostEnabled = false
+            button.text = "Bass Boost: OFF"
+            statusText.text = "Load and play media in Player & NLE first to attach Bass Boost."
+            return
+        }
+        try {
+            if (!isBassBoostEnabled) {
+                bassBoost?.release()
+                bassBoost = BassBoost(0, sessionId).apply {
+                    if (strengthSupported) {
+                        setStrength(700.toShort())
+                    }
+                    enabled = true
+                }
+                isBassBoostEnabled = true
+                button.text = "Bass Boost: ON"
+                statusText.text = "Bass Boost enabled on audio session $sessionId."
+            } else {
+                bassBoost?.enabled = false
+                bassBoost?.release()
+                bassBoost = null
+                isBassBoostEnabled = false
+                button.text = "Bass Boost: OFF"
+                statusText.text = "Bass Boost disabled."
+            }
+        } catch (ex: Exception) {
+            bassBoost?.release()
+            bassBoost = null
+            isBassBoostEnabled = false
+            button.text = "Bass Boost: OFF"
+            statusText.text = "Bass Boost unavailable on this device: ${ex.localizedMessage}"
+        }
+    }
+
+    @OptIn(UnstableApi::class)
+    private fun toggleReverb(button: Button, statusText: TextView) {
+        val sessionId = exoPlayer?.audioSessionId ?: 0
+        if (sessionId <= 0) {
+            isReverbEnabled = false
+            button.text = "Reverb: OFF"
+            statusText.text = "Load and play media in Player & NLE first to attach Reverb."
+            return
+        }
+        try {
+            if (!isReverbEnabled) {
+                presetReverb?.release()
+                presetReverb = PresetReverb(0, sessionId).apply {
+                    preset = PresetReverb.PRESET_LARGEHALL
+                    enabled = true
+                }
+                isReverbEnabled = true
+                button.text = "Reverb: ON"
+                statusText.text = "Preset Reverb (Large Hall) enabled on audio session $sessionId."
+            } else {
+                presetReverb?.enabled = false
+                presetReverb?.release()
+                presetReverb = null
+                isReverbEnabled = false
+                button.text = "Reverb: OFF"
+                statusText.text = "Reverb disabled."
+            }
+        } catch (ex: Exception) {
+            presetReverb?.release()
+            presetReverb = null
+            isReverbEnabled = false
+            button.text = "Reverb: OFF"
+            statusText.text = "Reverb unavailable on this device: ${ex.localizedMessage}"
         }
     }
 
@@ -757,6 +881,8 @@ class MainActivity : AppCompatActivity() {
             values.clear()
             values.put(MediaStore.Downloads.IS_PENDING, 0)
             contentResolver.update(uri, values, null, null)
+            lastExportedUri = uri
+            lastExportedMimeType = mimeType
             return "Downloads/PSDStudioPro/$fileName"
         }
 
@@ -775,7 +901,17 @@ class MainActivity : AppCompatActivity() {
                 buffer.copyChunked(input, out)
             }
         }
+        lastExportedUri = resolveShareableFileUri(destFile)
+        lastExportedMimeType = mimeType
         return destFile.absolutePath
+    }
+
+    private fun resolveShareableFileUri(file: File): Uri? {
+        return try {
+            FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
+        } catch (_: Exception) {
+            Uri.fromFile(file)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -799,6 +935,10 @@ class MainActivity : AppCompatActivity() {
         if (isRecordingAdr) stopAdrRecording()
         mediaPlayer?.release()
         mediaPlayer = null
+        bassBoost?.release()
+        bassBoost = null
+        presetReverb?.release()
+        presetReverb = null
         activeTransformer?.cancel()
         activeTransformer = null
         exoPlayer?.release()

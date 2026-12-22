@@ -2,6 +2,7 @@ package com.psdtechnologies.studiopro
 
 import android.content.ContentValues
 import android.content.Context
+import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
@@ -17,7 +18,9 @@ data class DownloadResult(
     val success: Boolean,
     val outputPath: String,
     val bytesDownloaded: Long,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val outputUri: Uri? = null,
+    val mimeType: String? = null
 )
 
 /**
@@ -81,7 +84,13 @@ class MobileDownloader(
                     values.clear()
                     values.put(MediaStore.Downloads.IS_PENDING, 0)
                     resolver.update(uri, values, null, null)
-                    return DownloadResult(true, "Downloads/PSDStudioPro/$fileName", downloaded)
+                    return DownloadResult(
+                        success = true,
+                        outputPath = "Downloads/PSDStudioPro/$fileName",
+                        bytesDownloaded = downloaded,
+                        outputUri = uri,
+                        mimeType = mimeType
+                    )
                 } else {
                     @Suppress("DEPRECATION")
                     val publicDownloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
@@ -98,7 +107,12 @@ class MobileDownloader(
                             onProgress?.invoke(bytes, totalBytes)
                         }
                     }
-                    return DownloadResult(true, outFile.absolutePath, downloaded)
+                    return DownloadResult(
+                        success = true,
+                        outputPath = outFile.absolutePath,
+                        bytesDownloaded = downloaded,
+                        mimeType = mimeType
+                    )
                 }
             }
         } catch (ex: Exception) {

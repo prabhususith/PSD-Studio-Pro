@@ -118,4 +118,13 @@ public sealed class AudioDspGraph : IAudioDspGraph
                 samples[i] *= 0.1f;
         }
     }
+
+    /// <summary>Applies a studio delay/echo effect to mono or interleaved samples.</summary>
+    public void ApplyEcho(Span<float> samples, int sampleRate, double delaySeconds = 0.25, float decay = 0.4f)
+    {
+        int delaySamples = Math.Clamp((int)(delaySeconds * sampleRate), 1, Math.Max(1, samples.Length - 1));
+        float clampedDecay = Math.Clamp(decay, 0.05f, 0.85f);
+        for (int i = delaySamples; i < samples.Length; i++)
+            samples[i] = Math.Clamp(samples[i] + samples[i - delaySamples] * clampedDecay, -1f, 1f);
+    }
 }
