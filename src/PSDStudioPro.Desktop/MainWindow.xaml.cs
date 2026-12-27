@@ -1616,6 +1616,13 @@ public partial class MainWindow : Window
         RecomputeImageFx();
     }
 
+    private void CinemaFrameImageFx_Click(object sender, RoutedEventArgs e)
+    {
+        if (_imageFxOriginalRgba is null) return;
+        _imageFxService.AddCinemaLetterboxFrame(_imageFxOriginalRgba, _imageFxWidth, _imageFxHeight, 2.39f);
+        RecomputeImageFx();
+    }
+
     private void ResetImageFx_Click(object sender, RoutedEventArgs e)
     {
         if (_imageFxOriginalRgba is null) return;

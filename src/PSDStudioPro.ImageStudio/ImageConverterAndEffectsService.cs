@@ -97,12 +97,45 @@ public sealed class ImageConverterAndEffectsService
         return dst;
     }
 
+
+
     public byte[] Upscale(byte[] src, int w, int h, int scaleFactor)
     {
         if (scaleFactor < 1)
             throw new ArgumentOutOfRangeException(nameof(scaleFactor), "Scale factor must be at least 1.");
 
         return ResizeNearestOrBilinear(src, w, h, w * scaleFactor, h * scaleFactor, useBilinear: true);
+    }
+
+    /// <summary>
+    /// Applies cinema letterbox matting (for example 2.39:1 anamorphic) in-place on an RGBA buffer.
+    /// </summary>
+    public void AddCinemaLetterboxFrame(byte[] rgba, int w, int h, float targetAspect = 2.39f)
+    {
+        ValidateRgbaBuffer(rgba, w, h);
+        if (targetAspect <= 0f)
+            throw new ArgumentOutOfRangeException(nameof(targetAspect), "Target aspect ratio must be positive.");
+
+        int activeHeight = Math.Clamp((int)MathF.Round(w / targetAspect), 1, h);
+        int barHeight = Math.Max(0, (h - activeHeight) / 2);
+        if (barHeight == 0)
+            return;
+
+        for (int y = 0; y < h; y++)
+        {
+            if (y >= barHeight && y < h - barHeight)
+                continue;
+
+            int rowOffset = y * w * 4;
+            for (int x = 0; x < w; x++)
+            {
+                int idx = rowOffset + x * 4;
+                rgba[idx] = 0;
+                rgba[idx + 1] = 0;
+                rgba[idx + 2] = 0;
+                rgba[idx + 3] = 255;
+            }
+        }
     }
 
     public byte[] ApplyEffect(byte[] rgba, int w, int h, ImageEffectPreset effect, float intensity = 1.0f)
@@ -203,6 +236,8 @@ public sealed class ImageConverterAndEffectsService
 
         return dst;
     }
+
+
 
     public byte[] FlipHorizontal(byte[] rgba, int w, int h)
     {

@@ -18,7 +18,11 @@ enum class ImageFxEffect(val label: String) {
     INVERT("Invert"),
     WARM_CINEMA("WarmCinema"),
     COOL_CYBER("CoolCyber"),
-    SHARPEN("Sharpen")
+    SHARPEN("Sharpen"),
+    BOX_BLUR("Blur"),
+    VIGNETTE("Vignette"),
+    EMBOSS("Emboss"),
+    FILM_GRAIN("FilmGrain")
 }
 
 enum class ImageExportFormat(val extension: String, val mimeType: String) {
@@ -88,8 +92,13 @@ object MobileImageFxProcessor {
         if (effect == ImageFxEffect.NONE) {
             return pixels.copyOf()
         }
-        if (effect == ImageFxEffect.SHARPEN) {
-            return sharpenPixels(pixels, width, height)
+        when (effect) {
+            ImageFxEffect.SHARPEN -> return sharpenPixels(pixels, width, height)
+            ImageFxEffect.BOX_BLUR -> return boxBlurPixels(pixels, width, height)
+            ImageFxEffect.VIGNETTE -> return vignettePixels(pixels, width, height)
+            ImageFxEffect.EMBOSS -> return embossPixels(pixels, width, height)
+            ImageFxEffect.FILM_GRAIN -> return filmGrainPixels(pixels, width, height)
+            else -> Unit
         }
 
         val out = IntArray(width * height)
@@ -130,13 +139,157 @@ object MobileImageFxProcessor {
                     ng = (g * 1.04 + 6.0).toInt().coerceIn(0, 255)
                     nb = (b * 1.18 + 14.0).toInt().coerceIn(0, 255)
                 }
-                ImageFxEffect.NONE, ImageFxEffect.SHARPEN -> {
+                ImageFxEffect.NONE,
+                ImageFxEffect.SHARPEN,
+                ImageFxEffect.BOX_BLUR,
+                ImageFxEffect.VIGNETTE,
+                ImageFxEffect.EMBOSS,
+                ImageFxEffect.FILM_GRAIN -> {
                     nr = r
                     ng = g
                     nb = b
                 }
             }
             out[i] = (a shl 24) or (nr shl 16) or (ng shl 8) or nb
+        }
+        return out
+    }
+
+    /**
+     * Applies a 3x3 box blur to ARGB_8888 pixels while preserving alpha.
+     */
+    fun boxBlurPixels(pixels: IntArray, width: Int, height: Int): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val out = IntArray(width * height)
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                var sumR = 0
+                var sumG = 0
+                var sumB = 0
+                for (dy in -1..1) {
+                    val sy = (y + dy).coerceIn(0, height - 1)
+                    for (dx in -1..1) {
+                        val sx = (x + dx).coerceIn(0, width - 1)
+                        val c = pixels[sy * width + sx]
+                        sumR += (c ushr 16) and 0xFF
+                        sumG += (c ushr 8) and 0xFF
+                        sumB += c and 0xFF
+                    }
+                }
+                val a = (pixels[y * width + x] ushr 24) and 0xFF
+                out[y * width + x] = (a shl 24) or ((sumR / 9) shl 16) or ((sumG / 9) shl 8) or (sumB / 9)
+            }
+        }
+        return out
+    }
+
+    /**
+     * Applies a radial vignette darkening toward the frame corners while preserving alpha.
+     */
+    fun vignettePixels(pixels: IntArray, width: Int, height: Int): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val out = IntArray(width * height)
+        val cx = (width - 1).coerceAtLeast(1) / 2.0
+        val cy = (height - 1).coerceAtLeast(1) / 2.0
+        for (y in 0 until height) {
+            val dy = (y - cy) / cy
+            for (x in 0 until width) {
+                val dx = (x - cx) / cx
+                val distSq = dx * dx + dy * dy
+                val factor = (1.0 - 0.55 * distSq).coerceIn(0.25, 1.0)
+                val c = pixels[y * width + x]
+                val a = (c ushr 24) and 0xFF
+                val r = (((c ushr 16) and 0xFF) * factor).toInt().coerceIn(0, 255)
+                val g = (((c ushr 8) and 0xFF) * factor).toInt().coerceIn(0, 255)
+                val b = ((c and 0xFF) * factor).toInt().coerceIn(0, 255)
+                out[y * width + x] = (a shl 24) or (r shl 16) or (g shl 8) or b
+            }
+        }
+        return out
+    }
+
+    /**
+     * Applies a 3x3 directional emboss convolution with a 128 mid-gray offset.
+     */
+    fun embossPixels(pixels: IntArray, width: Int, height: Int): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val out = IntArray(width * height)
+        for (y in 0 until height) {
+            val yUp = (y - 1).coerceAtLeast(0)
+            val yDown = (y + 1).coerceAtMost(height - 1)
+            for (x in 0 until width) {
+                val xLeft = (x - 1).coerceAtLeast(0)
+                val xRight = (x + 1).coerceAtMost(width - 1)
+
+                val tl = pixels[yUp * width + xLeft]
+                val top = pixels[yUp * width + x]
+                val left = pixels[y * width + xLeft]
+                val center = pixels[y * width + x]
+                val right = pixels[y * width + xRight]
+                val bottom = pixels[yDown * width + x]
+                val br = pixels[yDown * width + xRight]
+
+                val a = (center ushr 24) and 0xFF
+                val r = (128 - 2 * ((tl ushr 16) and 0xFF) - ((top ushr 16) and 0xFF) -
+                    ((left ushr 16) and 0xFF) + ((center ushr 16) and 0xFF) +
+                    ((right ushr 16) and 0xFF) + ((bottom ushr 16) and 0xFF) +
+                    2 * ((br ushr 16) and 0xFF)).coerceIn(0, 255)
+                val g = (128 - 2 * ((tl ushr 8) and 0xFF) - ((top ushr 8) and 0xFF) -
+                    ((left ushr 8) and 0xFF) + ((center ushr 8) and 0xFF) +
+                    ((right ushr 8) and 0xFF) + ((bottom ushr 8) and 0xFF) +
+                    2 * ((br ushr 8) and 0xFF)).coerceIn(0, 255)
+                val b = (128 - 2 * (tl and 0xFF) - (top and 0xFF) -
+                    (left and 0xFF) + (center and 0xFF) +
+                    (right and 0xFF) + (bottom and 0xFF) +
+                    2 * (br and 0xFF)).coerceIn(0, 255)
+
+                out[y * width + x] = (a shl 24) or (r shl 16) or (g shl 8) or b
+            }
+        }
+        return out
+    }
+
+    /**
+     * Applies deterministic pseudo-random film grain noise while preserving alpha.
+     */
+    fun filmGrainPixels(pixels: IntArray, width: Int, height: Int, intensity: Int = 18): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val safeIntensity = intensity.coerceIn(0, 64)
+        val out = IntArray(width * height)
+        val span = safeIntensity * 2 + 1
+        for (i in 0 until width * height) {
+            val hash = ((i * 1103515245 + 12345) ushr 16) and 0x7FFF
+            val delta = (hash % span) - safeIntensity
+            val c = pixels[i]
+            val a = (c ushr 24) and 0xFF
+            val r = (((c ushr 16) and 0xFF) + delta).coerceIn(0, 255)
+            val g = (((c ushr 8) and 0xFF) + delta).coerceIn(0, 255)
+            val b = ((c and 0xFF) + delta).coerceIn(0, 255)
+            out[i] = (a shl 24) or (r shl 16) or (g shl 8) or b
+        }
+        return out
+    }
+
+    /**
+     * Adjusts brightness (-255..255) and contrast (e.g. 1.0f = neutral) on ARGB_8888 pixels.
+     */
+    fun adjustBrightnessContrast(
+        pixels: IntArray,
+        width: Int,
+        height: Int,
+        brightness: Int,
+        contrast: Float
+    ): IntArray {
+        require(pixels.size >= width * height) { "Pixel array smaller than width * height" }
+        val cFactor = contrast.coerceAtLeast(0f)
+        val out = IntArray(width * height)
+        for (i in 0 until width * height) {
+            val c = pixels[i]
+            val a = (c ushr 24) and 0xFF
+            val r = ((((c ushr 16) and 0xFF) - 128f) * cFactor + 128f + brightness).toInt().coerceIn(0, 255)
+            val g = ((((c ushr 8) and 0xFF) - 128f) * cFactor + 128f + brightness).toInt().coerceIn(0, 255)
+            val b = (((c and 0xFF) - 128f) * cFactor + 128f + brightness).toInt().coerceIn(0, 255)
+            out[i] = (a shl 24) or (r shl 16) or (g shl 8) or b
         }
         return out
     }

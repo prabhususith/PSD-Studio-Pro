@@ -160,4 +160,60 @@ class MobileStudioUnitTest {
         // Invalid dimensions -> 0
         assertEquals(0, MobileImageFxProcessor.computeCinemaLetterboxBarHeight(0, 1080))
     }
+
+    @Test
+    fun imageFxProcessor_appliesBlurVignetteEmbossGrainAndBrightnessContrast() {
+        val src = intArrayOf(
+            (0xFF shl 24) or (120 shl 16) or (120 shl 8) or 120,
+            (0xFF shl 24) or (200 shl 16) or (100 shl 8) or 50,
+            (0xFF shl 24) or (40 shl 16) or (80 shl 8) or 160,
+            (0xFF shl 24) or (250 shl 16) or (240 shl 8) or 230,
+            (0xFF shl 24) or (180 shl 16) or (180 shl 8) or 180,
+            (0xFF shl 24) or (60 shl 16) or (90 shl 8) or 120,
+            (0xFF shl 24) or (20 shl 16) or (40 shl 8) or 60,
+            (0xFF shl 24) or (210 shl 16) or (190 shl 8) or 170,
+            (0xFF shl 24) or (100 shl 16) or (150 shl 8) or 200
+        )
+
+        val blurred = MobileImageFxProcessor.applyEffectToPixels(src, 3, 3, ImageFxEffect.BOX_BLUR)
+        assertEquals(9, blurred.size)
+        assertEquals(0xFF, (blurred[4] ushr 24) and 0xFF)
+
+        val vignette = MobileImageFxProcessor.applyEffectToPixels(src, 3, 3, ImageFxEffect.VIGNETTE)
+        assertEquals(9, vignette.size)
+        // Corner pixel (0,0) should be darkened relative to original
+        assertTrue(((vignette[0] ushr 16) and 0xFF) < 120)
+
+        val emboss = MobileImageFxProcessor.applyEffectToPixels(src, 3, 3, ImageFxEffect.EMBOSS)
+        assertEquals(9, emboss.size)
+
+        val grain = MobileImageFxProcessor.applyEffectToPixels(src, 3, 3, ImageFxEffect.FILM_GRAIN)
+        assertEquals(9, grain.size)
+        assertEquals(0xFF, (grain[0] ushr 24) and 0xFF)
+
+        val adjusted = MobileImageFxProcessor.adjustBrightnessContrast(src, 3, 3, 20, 1.2f)
+        assertEquals(9, adjusted.size)
+        assertTrue(((adjusted[0] ushr 16) and 0xFF) > 120)
+    }
+
+    @Test
+    fun mobileEngine_exportsSrtC2paPhonemesAndCopilotCommands() {
+        val engine = MobileStudioEngine()
+
+        val srt = engine.exportSrtSubtitle("Hello Studio", 12.5)
+        assertTrue(srt.startsWith("1\n00:00:00,000 --> 00:00:12,500\nHello Studio"))
+
+        val c2pa = engine.signC2paProvenanceJson("clip_01.mp4", "abcdef123456")
+        assertTrue(c2pa.contains("\"claim_generator\": \"PSD Studio Pro Mobile\""))
+        assertTrue(c2pa.contains("\"title\": \"clip_01.mp4\""))
+        assertTrue(c2pa.contains("\"hash\": \"abcdef123456\""))
+
+        val phonemes = engine.mapLipSyncPhonemes("Map")
+        assertEquals(listOf("M" to "MBP", "a" to "AI", "p" to "MBP"), phonemes)
+
+        assertEquals("APPLY_FX" to "BOX_BLUR", engine.parseCopilotCommand("apply box blur"))
+        assertEquals("TRIM" to "0 10", engine.parseCopilotCommand("Trim 0 10"))
+        assertEquals("SIGN_C2PA" to "reel.mp4", engine.parseCopilotCommand("sign c2pa reel.mp4"))
+        assertEquals("EXPORT_SRT" to "Intro", engine.parseCopilotCommand("export srt Intro"))
+    }
 }

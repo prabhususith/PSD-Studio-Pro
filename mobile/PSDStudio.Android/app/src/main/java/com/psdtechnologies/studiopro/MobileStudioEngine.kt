@@ -64,4 +64,112 @@ class MobileStudioEngine {
         val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
         return digest.joinToString("") { "%02x".format(it) }
     }
+
+    /**
+     * Generates a C2PA-compatible provenance manifest JSON payload for the given media label and SHA-256 hash.
+     */
+    fun signC2paProvenanceJson(mediaLabel: String, sha256: String): String {
+        val safeLabel = escapeJson(mediaLabel.ifBlank { "untitled_media" })
+        val safeHash = escapeJson(sha256.trim())
+        return """
+            {
+              "claim_generator": "PSD Studio Pro Mobile",
+              "format": "c2pa.manifest.v1",
+              "title": "$safeLabel",
+              "assertions": [
+                {
+                  "label": "c2pa.hash.data",
+                  "data": {
+                    "alg": "sha256",
+                    "hash": "$safeHash"
+                  }
+                }
+              ]
+            }
+        """.trimIndent()
+    }
+
+    /**
+     * Exports subtitle text as a standard .SRT cue block spanning 00:00:00,000 to [durationSec].
+     */
+    fun exportSrtSubtitle(text: String, durationSec: Double): String {
+        val cleanText = text.trim().ifEmpty { "PSD Studio Pro Subtitle" }
+        val totalMs = (durationSec.coerceAtLeast(0.1) * 1000.0).toLong()
+        val endTimestamp = formatSrtTimestamp(totalMs)
+        return "1\n00:00:00,000 --> $endTimestamp\n$cleanText\n"
+    }
+
+    /**
+     * Maps input dialogue text to sequential lip-sync viseme tokens for avatar / ADR alignment.
+     */
+    fun mapLipSyncPhonemes(text: String): List<Pair<String, String>> {
+        val result = mutableListOf<Pair<String, String>>()
+        for (ch in text) {
+            val viseme = when (ch.uppercaseChar()) {
+                'M', 'B', 'P' -> "MBP"
+                'F', 'V' -> "FV"
+                'O' -> "O"
+                'U', 'W', 'Q' -> "WQ"
+                'A', 'I' -> "AI"
+                'E' -> "E"
+                'L' -> "L"
+                in 'A'..'Z' -> "etc"
+                else -> "REST"
+            }
+            result += ch.toString() to viseme
+        }
+        return result
+    }
+
+    /**
+     * Parses a natural-language studio Copilot prompt into an (action, arg) pair.
+     */
+    fun parseCopilotCommand(prompt: String): Pair<String, String> {
+        val trimmed = prompt.trim()
+        if (trimmed.isEmpty()) return "NOOP" to ""
+        val lower = trimmed.lowercase()
+
+        return when {
+            lower.startsWith("trim") -> "TRIM" to trimmed.substring(4).trim()
+            lower.contains("blur") -> "APPLY_FX" to "BOX_BLUR"
+            lower.contains("vignette") -> "APPLY_FX" to "VIGNETTE"
+            lower.contains("emboss") -> "APPLY_FX" to "EMBOSS"
+            lower.contains("grain") -> "APPLY_FX" to "FILM_GRAIN"
+            lower.contains("grayscale") -> "APPLY_FX" to "GRAYSCALE"
+            lower.contains("sepia") -> "APPLY_FX" to "SEPIA"
+            lower.contains("invert") -> "APPLY_FX" to "INVERT"
+            lower.contains("sharpen") -> "APPLY_FX" to "SHARPEN"
+            lower.contains("srt") || lower.contains("subtitle") -> {
+                val arg = trimmed.replace(Regex("(?i)^(export\\s+)?(srt|subtitle)\\s*"), "").trim()
+                "EXPORT_SRT" to arg.ifEmpty { "PSD Studio Pro Subtitle" }
+            }
+            lower.contains("c2pa") || lower.contains("provenance") || lower.startsWith("sign") -> {
+                val arg = trimmed.replace(Regex("(?i)^(sign\\s+)?(c2pa|provenance)?\\s*"), "").trim()
+                "SIGN_C2PA" to arg.ifEmpty { "studio_export" }
+            }
+            lower.startsWith("download ") -> "DOWNLOAD" to trimmed.substring(9).trim()
+            lower.startsWith("theme ") -> "SET_THEME" to trimmed.substring(6).trim()
+            lower.startsWith("aspect ") -> "SET_ASPECT" to trimmed.substring(7).trim()
+            else -> "UNKNOWN" to trimmed
+        }
+    }
+
+    private fun formatSrtTimestamp(totalMs: Long): String {
+        val ms = totalMs % 1000L
+        val totalSec = totalMs / 1000L
+        val sec = totalSec % 60L
+        val totalMin = totalSec / 60L
+        val min = totalMin % 60L
+        val hrs = totalMin / 60L
+        return "%02d:%02d:%02d,%03d".format(hrs, min, sec, ms)
+    }
+
+    private fun escapeJson(value: String): String {
+        return value
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+            .replace("\n", "\\n")
+            .replace("\r", "\\r")
+            .replace("\t", "\\t")
+    }
 }

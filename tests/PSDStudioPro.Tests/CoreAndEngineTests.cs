@@ -347,5 +347,11 @@ public class CoreAndEngineTests
         Assert.True(echoBuf[4800] > 0.3f);
 
         Assert.Contains("overlay=W-w-24:H-h-24", MediaEngine.BuildPipOverlayArgs("a.mp4", "b.mp4", "out.mp4"));
+
+        byte[] frameBuf = new byte[160 * 90 * 4];
+        Array.Fill(frameBuf, (byte)200);
+        imgFx.AddCinemaLetterboxFrame(frameBuf, 160, 90, 2.39f);
+        Assert.Equal(0, frameBuf[0]); // Top bar pixel is black
+        Assert.Equal(255, frameBuf[3]); // Alpha opaque
     }
 }

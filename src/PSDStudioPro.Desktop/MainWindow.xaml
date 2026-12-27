@@ -566,6 +566,7 @@
                                 <Button Content="Rotate 90" Margin="0,0,6,4" Click="RotateImageFx_Click"/>
                                 <Button Content="Flip H" Margin="0,0,6,4" Click="FlipHImageFx_Click"/>
                                 <Button Content="Flip V" Margin="0,0,6,4" Click="FlipVImageFx_Click"/>
+                                <Button Content="Cinema Frame (2.39:1)" Margin="0,0,6,4" Click="CinemaFrameImageFx_Click"/>
                                 <Button Content="Reset" Margin="0,0,0,4" Click="ResetImageFx_Click"/>
                             </WrapPanel>
                             <Border Background="#05070A">

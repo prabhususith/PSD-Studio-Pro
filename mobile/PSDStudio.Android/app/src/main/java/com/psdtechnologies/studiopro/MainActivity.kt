@@ -293,6 +293,22 @@ class MainActivity : AppCompatActivity() {
             startMedia3TrimExport()
         }
 
+        findViewById<Button>(R.id.exportSrtBtn).setOnClickListener {
+            val startSec = findViewById<EditText>(R.id.trimStartSecInput).text.toString().toDoubleOrNull() ?: 0.0
+            val endSec = findViewById<EditText>(R.id.trimEndSecInput).text.toString().toDoubleOrNull() ?: 10.0
+            val duration = (endSec - startSec).coerceAtLeast(1.0)
+            val srtContent = engine.exportSrtSubtitle("PSD Studio Pro Mobile (${engine.currentAspect.label})", duration)
+            bgExecutor.execute {
+                val tempSrt = File(cacheDir, "psd_sub_${System.currentTimeMillis()}.srt")
+                tempSrt.writeText(srtContent)
+                val savedLocation = publishFileToDownloads(tempSrt, "psd_sub_${System.currentTimeMillis()}.srt", "application/x-subrip")
+                tempSrt.delete()
+                runOnUiThread {
+                    statusText.append("\nSRT exported to: $savedLocation\n$srtContent")
+                }
+            }
+        }
+
         findViewById<Button>(R.id.shareExportBtn).setOnClickListener {
             shareLastExportedFile()
         }
@@ -494,6 +510,18 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.fxSharpenBtn).setOnClickListener {
             runBitmapTransform("Sharpen") { MobileImageFxProcessor.applyEffect(it, ImageFxEffect.SHARPEN) }
+        }
+        findViewById<Button>(R.id.fxBlurBtn).setOnClickListener {
+            runBitmapTransform("Blur") { MobileImageFxProcessor.applyEffect(it, ImageFxEffect.BOX_BLUR) }
+        }
+        findViewById<Button>(R.id.fxVignetteBtn).setOnClickListener {
+            runBitmapTransform("Vignette") { MobileImageFxProcessor.applyEffect(it, ImageFxEffect.VIGNETTE) }
+        }
+        findViewById<Button>(R.id.fxEmbossBtn).setOnClickListener {
+            runBitmapTransform("Emboss") { MobileImageFxProcessor.applyEffect(it, ImageFxEffect.EMBOSS) }
+        }
+        findViewById<Button>(R.id.fxFilmGrainBtn).setOnClickListener {
+            runBitmapTransform("FilmGrain") { MobileImageFxProcessor.applyEffect(it, ImageFxEffect.FILM_GRAIN) }
         }
         findViewById<Button>(R.id.fxRotate90Btn).setOnClickListener {
             runBitmapTransform("Rotate 90") { MobileImageFxProcessor.rotate90(it) }
@@ -823,6 +851,23 @@ class MainActivity : AppCompatActivity() {
                 applyStudioTheme(StudioTheme.values()[position])
             }
             override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
+        val studioInfoText = findViewById<TextView>(R.id.studioInfoText)
+        findViewById<Button>(R.id.signC2paBtn).setOnClickListener {
+            val bytes = currentMediaUri?.let { uri ->
+                contentResolver.openInputStream(uri)?.use { it.readBytes() }
+            } ?: "PSD Studio Pro Mobile".toByteArray()
+            val sha256 = engine.computeSha256Hex(bytes)
+            val label = currentMediaUri?.lastPathSegment ?: "studio_session"
+            studioInfoText.text = engine.signC2paProvenanceJson(label, sha256)
+        }
+
+        val copilotInput = findViewById<EditText>(R.id.copilotPromptInput)
+        findViewById<Button>(R.id.copilotRunBtn).setOnClickListener {
+            val prompt = copilotInput.text.toString()
+            val (action, arg) = engine.parseCopilotCommand(prompt)
+            studioInfoText.text = "Copilot Action: $action\nArgument: $arg"
         }
     }
 

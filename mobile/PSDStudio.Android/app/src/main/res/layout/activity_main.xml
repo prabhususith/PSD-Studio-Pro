@@ -169,6 +169,13 @@
                     android:text="Trim and Export MP4 (Media3 Transformer)" />
 
                 <Button
+                    android:id="@+id/exportSrtBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="6dp"
+                    android:text="Export .SRT" />
+
+                <Button
                     android:id="@+id/shareExportBtn"
                     android:layout_width="match_parent"
                     android:layout_height="42dp"
@@ -353,6 +360,48 @@
                         android:layout_marginStart="4dp"
                         android:textSize="11sp"
                         android:text="Sharpen" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <Button
+                        android:id="@+id/fxBlurBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:textSize="11sp"
+                        android:text="Blur" />
+
+                    <Button
+                        android:id="@+id/fxVignetteBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Vignette" />
+
+                    <Button
+                        android:id="@+id/fxEmbossBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="Emboss" />
+
+                    <Button
+                        android:id="@+id/fxFilmGrainBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:textSize="11sp"
+                        android:text="FilmGrain" />
                 </LinearLayout>
 
                 <TextView
@@ -597,6 +646,39 @@
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
                     android:layout_marginTop="6dp" />
+
+                <Button
+                    android:id="@+id/signC2paBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Sign C2PA" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <EditText
+                        android:id="@+id/copilotPromptInput"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:hint="Copilot command (e.g. blur, trim 0 10, sign)"
+                        android:inputType="text"
+                        android:textColor="#F2F4F8"
+                        android:textColorHint="#9AA4B5"
+                        android:background="#141821"
+                        android:padding="8dp" />
+
+                    <Button
+                        android:id="@+id/copilotRunBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="6dp"
+                        android:text="Run" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/studioInfoText"
